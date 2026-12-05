@@ -18,3 +18,11 @@ The site is live at https://tokendesk.vercel.app (production).
    - Build command `npm run build`
    - Output directory `www`
    - Framework: Other
+
+## Production redeploy — 2026-12-06 (Asia/Tokyo)
+
+- Deployment: `dpl_41AUvNBRQn7YnYt9Ch7w2vfy2hh1`
+- URL alias: https://tokendesk.vercel.app (target production)
+- Method: Vercel MCP `upload_file` × 31 + `create_deployment` (team `team_yVxWQhg1vhYIfwBCpPtlBSWN`, project `tokendesk`)
+- Git: pushed to https://github.com/zqxliubo0310-collab/TokenDesk `main` @ `a022306`
+- New pages: /docs, /docs/openai-compatible, /docs/verify-model, /enterprise, /resellers, /faq + 4 blog posts
