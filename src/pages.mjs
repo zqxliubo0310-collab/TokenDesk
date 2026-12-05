@@ -1,4 +1,4 @@
-import { BRAND, CHECKED, SOURCES, SUPPLY, VENDORS, CN_MODELS, CONTACT, fmt, pctOf } from "./data.mjs";
+import { BRAND, CHECKED, SITE_URL, SOURCES, SUPPLY, VENDORS, CN_MODELS, CONTACT, fmt, pctOf } from "./data.mjs";
 
 const badge = (k) => `<span class="${SUPPLY[k].cls}">${SUPPLY[k].label}</span>`;
 const badges = (arr) => arr.map(badge).join(" ");
@@ -269,12 +269,17 @@ export function contact() {
   <div>
     ${sectionHead("Get a quote", "Tell us what you need", "We reply with a written quote: channel and supply type per model, rate, contracted TPM/RPM, minimum top-up and payment details.", "h1")}
     <div class="mt-8 space-y-4 text-sm">
-      ${card(`<div class="text-slate-500 text-xs uppercase tracking-wider">Fastest</div><div class="mt-1 text-slate-200">Message <a class="underline text-emerald-300" href="${CONTACT.xUrl}" target="_blank" rel="noopener">@${CONTACT.xHandle}</a> on X</div><p class="mt-2 text-slate-400">Fill in the form, press <em>Prepare request</em>, then paste the copied text into your message.</p>`, "!p-4")}
-      ${card(`<div class="text-slate-500 text-xs uppercase tracking-wider">What happens next</div><p class="mt-1 text-slate-400">We confirm availability for your models and region, then send the quote. Limited test credit is available for qualified business buyers.</p>`, "!p-4")}
+      ${card(`<div class="text-slate-500 text-xs uppercase tracking-wider">Submit the form</div><p class="mt-1 text-slate-400">Your request is emailed to us. We reply with a written quote: channel, rate, contracted TPM/RPM and payment details.</p>`, "!p-4")}
+      ${card(`<div class="text-slate-500 text-xs uppercase tracking-wider">Or write directly</div><div class="mt-1 text-slate-200"><a class="underline text-emerald-300" href="mailto:${CONTACT.email}">${CONTACT.email}</a></div><div class="mt-1 text-slate-200">Message <a class="underline text-emerald-300" href="${CONTACT.xUrl}" target="_blank" rel="noopener">@${CONTACT.xHandle}</a> on X</div>`, "!p-4")}
     </div>
   </div>
   <div class="rounded-2xl border border-white/10 bg-white/[0.02] p-6 md:p-8">
-    <form id="quote" class="grid gap-5 sm:grid-cols-2" novalidate>
+    <form id="quote" class="grid gap-5 sm:grid-cols-2" action="https://formsubmit.co/${CONTACT.email}" method="POST">
+      <input type="hidden" name="_subject" value="${BRAND} quote request">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="${SITE_URL}/contact?sent=1">
+      <input type="text" name="_honey" class="hidden" style="position:absolute;left:-9999px" tabindex="-1" autocomplete="off">
       ${field("Company", "Company", "text", "Company name", true)}
       ${field("Work email", "Email", "email", "you@company.com", true)}
       ${field("Telegram / WhatsApp", "Telegram/WhatsApp", "text", "@handle or +country number")}
@@ -291,33 +296,65 @@ export function contact() {
         <textarea name="Notes" rows="4" class="input mt-1.5" placeholder="e.g. gpt-6.2-sol 80%, claude sonnet 5 20%; want test credit first"></textarea></label>
       <label class="sm:col-span-2 flex gap-3 text-sm text-slate-400"><input type="checkbox" name="ack" required class="mt-1 accent-emerald-400">
         <span>I understand ${BRAND} is an independent supplier, not affiliated with or authorized by OpenAI, Anthropic, Google, Microsoft or AWS.</span></label>
-      <div class="sm:col-span-2"><button type="submit" class="btn-primary">Prepare request</button></div>
+      <div class="sm:col-span-2"><button type="submit" id="quote-submit" class="btn-primary">Send request</button></div>
     </form>
     <div id="quote-out" class="hidden mt-6 rounded-lg border border-emerald-400/30 bg-black/30 p-4">
-      <div class="text-sm text-emerald-200" id="quote-status">Your request is ready.</div>
-      <pre class="mt-3 max-h-72 overflow-auto whitespace-pre-wrap text-xs text-slate-300 font-mono"></pre>
-      <div class="mt-4 flex flex-wrap gap-3">
-        <button type="button" id="copy" class="btn-ghost text-sm">Copy request</button>
-        <a href="${CONTACT.xUrl}" target="_blank" rel="noopener" class="btn-primary text-sm">Open @${CONTACT.xHandle} on X →</a>
-      </div>
+      <div class="text-sm text-emerald-200" id="quote-status"></div>
     </div>
   </div>
 </section>
 <script>
 (() => {
-  const f = document.getElementById("quote"), out = document.getElementById("quote-out"), pre = out.querySelector("pre");
-  f.addEventListener("submit", (e) => {
-    e.preventDefault();
-    if (!f.reportValidity()) return;
-    const d = new FormData(f), lines = ["Quote request — ${BRAND}"];
-    for (const k of new Set(d.keys())) if (k !== "ack") { const v = d.getAll(k).filter(Boolean).join(", "); if (v) lines.push(k + ": " + v); }
-    pre.textContent = lines.join("\\n");
+  const f = document.getElementById("quote");
+  const out = document.getElementById("quote-out");
+  const status = document.getElementById("quote-status");
+  const btn = document.getElementById("quote-submit");
+  const show = (msg, ok) => {
+    status.textContent = msg;
+    out.className = "mt-6 rounded-lg border p-4 " + (ok ? "border-emerald-400/30 bg-black/30" : "border-amber-400/30 bg-black/30");
+    status.className = "text-sm " + (ok ? "text-emerald-200" : "text-amber-200");
     out.classList.remove("hidden");
     out.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  });
-  document.getElementById("copy").addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(pre.textContent); document.getElementById("quote-status").textContent = "Copied. Paste it into your message on X."; }
-    catch { document.getElementById("quote-status").textContent = "Select the text below and copy it manually."; }
+  };
+  if (new URLSearchParams(location.search).get("sent") === "1") {
+    f.classList.add("hidden");
+    show("Thanks. Your request has been sent. We will reply by email.", true);
+  }
+  f.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!f.reportValidity()) return;
+    const d = new FormData(f);
+    if (d.get("_honey")) return;
+    const payload = { _subject: "${BRAND} quote request", _template: "table", _captcha: "false" };
+    for (const k of new Set(d.keys())) {
+      if (k === "ack" || k.startsWith("_")) continue;
+      const v = d.getAll(k).filter(Boolean).join(", ");
+      if (v) payload[k] = v;
+    }
+    if (payload.Email) { payload.email = payload.Email; payload._replyto = payload.Email; }
+    btn.disabled = true;
+    btn.textContent = "Sending…";
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/${CONTACT.email}", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && (data.success === "true" || data.success === true)) {
+        f.reset();
+        show("Thanks. Your request has been sent to us by email. We will reply to the address you entered.", true);
+      } else {
+        show("The form could not be sent automatically. The page will now try the backup method.", false);
+        setTimeout(() => f.submit(), 600);
+      }
+    } catch (err) {
+      show("The form could not be sent automatically. The page will now try the backup method.", false);
+      setTimeout(() => f.submit(), 600);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Send request";
+    }
   });
 })();
 </script>`;
@@ -337,11 +374,11 @@ export function legal(kind) {
       ["Liability", "The service is provided as available. To the extent permitted by law, our liability is limited to the unused prepaid balance on your account. Your contract may contain additional terms, which take precedence."],
     ]],
     privacy: ["Privacy Policy", [
-      ["What we collect", "Contact and company details you give us, payment references, and per-request usage metadata (model, token counts, timestamps, key ID) needed for billing and abuse prevention."],
+      ["What we collect", "Contact and company details you give us through the quote form or by email, payment references, and per-request usage metadata (model, token counts, timestamps, key ID) needed for billing and abuse prevention. Quote form submissions are emailed to us so we can reply."],
       ["Prompts and outputs", "We do not sell your prompts or outputs. Requests are forwarded to the upstream provider that serves them and are subject to that provider's data handling."],
       ["Sharing", "We share data only with the upstream providers and payment partners needed to deliver the service, or where required by law."],
       ["Retention", "Billing and usage records are kept as long as needed for accounting and legal obligations."],
-      ["Your choices", `To ask about, correct or delete your data, contact us via @${CONTACT.xHandle} on X.`],
+      ["Your choices", `To ask about, correct or delete your data, email <a class="underline" href="mailto:${CONTACT.email}">${CONTACT.email}</a> or message @${CONTACT.xHandle} on X.`],
     ]],
     refund: ["Refund & Balance Policy", [
       ["Prepaid balance", "Top-ups by USDT or corporate bank transfer are credited to your prepaid balance. Usage is deducted per request at your contracted rates."],
@@ -349,7 +386,7 @@ export function legal(kind) {
       ["Used balance", "Balance consumed by API usage is not refundable."],
       ["Service problems", "If contracted capacity is not delivered or a channel becomes unavailable and no acceptable alternative is offered, the unused balance for that channel is refundable."],
       ["Test credit", "Test credit has no cash value and cannot be refunded or transferred."],
-      ["How to request", `Contact us via @${CONTACT.xHandle} on X with your company name and account details.`],
+      ["How to request", `Email <a class="underline" href="mailto:${CONTACT.email}">${CONTACT.email}</a> or message @${CONTACT.xHandle} on X, with your company name and account details.`],
     ]],
   };
   const [title, items] = docs[kind];

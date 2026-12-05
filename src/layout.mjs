@@ -57,7 +57,7 @@ ${body}
     <div class="md:col-span-2">
       <div class="font-semibold text-white">${BRAND}</div>
       <p class="mt-3 text-sm text-slate-400 max-w-md">Prepaid API capacity for businesses and resellers: GPT, Claude, Gemini and leading Chinese models, with the supply type stated for every channel. Payment by USDT or corporate bank transfer.</p>
-      <p class="mt-3 text-sm text-slate-400">Contact: <a class="underline hover:text-white" href="${CONTACT.xUrl}" rel="noopener" target="_blank">@${CONTACT.xHandle} on X</a> · <a class="underline hover:text-white" href="/contact">quote form</a></p>
+      <p class="mt-3 text-sm text-slate-400">Contact: <a class="underline hover:text-white" href="mailto:${CONTACT.email}">${CONTACT.email}</a> · <a class="underline hover:text-white" href="${CONTACT.xUrl}" rel="noopener" target="_blank">@${CONTACT.xHandle} on X</a> · <a class="underline hover:text-white" href="/contact">quote form</a></p>
     </div>
     <div>
       <div class="text-xs uppercase tracking-wider text-slate-500">Site</div>

@@ -9,7 +9,7 @@ export const CONTACT = {
   xUrl: "https://x.com/yamada573147",
   telegram: null, // e.g. "https://t.me/yourhandle" — set when available
   whatsapp: null,
-  email: null,
+  email: "zqx0310liubo@gmail.com",
 };
 
 export const SOURCES = {
