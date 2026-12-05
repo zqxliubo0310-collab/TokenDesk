@@ -1,0 +1,19 @@
+{
+  "name": "tokendesk-preview",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "node src/build.mjs && npx @tailwindcss/cli -i src/styles.css -o www/styles.css --minify && cp vercel.json www/vercel.json",
+    "serve": "npx serve www -l 48731"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  },
+  "private": true
+}
