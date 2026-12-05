@@ -1,17 +1,20 @@
-# Deploy notes (2026-12-05, Asia/Singapore)
+# Deploy notes (updated 2026-12-05 23:00, Asia/Singapore)
 
-The site was deployed through the Vercel connector. The files were uploaded with `upload_file`, then `create_deployment` made the deployment. There is no Git integration and no GitHub repo.
+The site is live at https://tokendesk.vercel.app (production).
 
-- Team: yamada-project (team_yVxWQhg1vhYIfwBCpPtlBSWN)
-- Project: tokendesk-preview (prj_g6wGwDciMTRLktdExOl5986v6Zyd)
-- Preview deployment: https://tokendesk-preview-nn9ala9dn-yamada-project.vercel.app (dpl_CqowzumrHaf8ZVcSKdVyeWmhEhNp)
-- First deployment: dpl_2sAFFBUkiT37jBtCLAJrCmiyKpEB
-  - Vercel auto-targeted it at production because it was the project's first deployment.
-  - It received the alias https://tokendesk-preview-yamada-project.vercel.app. That is a vercel.app subdomain, not a custom domain.
-- No custom domain is attached.
-- Vercel Deployment Protection (Vercel Authentication) is on. Visitors who are not logged in get a 302 to the vercel.com login.
+- Vercel team: yamada-project (team_yVxWQhg1vhYIfwBCpPtlBSWN)
+- Project: `tokendesk` (prj_g6wGwDciMTRLktdExOl5986v6Zyd), renamed from `tokendesk-preview`.
+- Domains: `tokendesk.vercel.app` (free vercel.app subdomain). The auto alias is `tokendesk-yamada-project.vercel.app`. There is no custom domain.
+- Vercel Authentication (SSO protection) is OFF for this project only.
+- Production deployment: dpl_5dFSPA8piCEw7kVqZDxVk4Hwc78p
+- Deploy method: Vercel connector, `upload_file` for each file in `www/`, then `create_deployment` with target `production`. No Git integration.
+- The older deployments dpl_2sAFFBUkiT37jBtCLAJrCmiyKpEB and dpl_CqowzumrHaf8ZVcSKdVyeWmhEhNp still serve the old preview copy at their tokendesk-preview-* URLs.
+  - Those pages are noindex.
+  - Delete them in the Vercel dashboard if they are not wanted.
 
-To redeploy:
-1. Run `npm run build`.
-2. Upload every file in `www/` (sha1 + size).
-3. Call `create_deployment` with project `tokendesk-preview` and no target. That makes a preview deployment.
+## Redeploy
+1. Run `npm install && npm run build`. That writes `www/`. Set `SITE_URL` if the domain changes.
+2. Recommended: once the GitHub repo exists, connect it to the Vercel project with these settings:
+   - Build command `npm run build`
+   - Output directory `www`
+   - Framework: Other
