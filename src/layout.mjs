@@ -2,10 +2,10 @@ import { BRAND, SITE_URL, CONTACT } from "./data.mjs";
 
 const NAV = [
   ["/pricing", "Pricing"],
-  ["/chinese-models", "Chinese models"],
-  ["/#supply", "Supply types"],
+  ["/docs", "Docs"],
+  ["/enterprise", "Enterprise"],
   ["/blog", "Blog"],
-  ["/#faq", "FAQ"],
+  ["/faq", "FAQ"],
 ];
 
 export const DISCLAIMER = `${BRAND} is an independent supplier. We are not affiliated with, endorsed by, sponsored by, or authorized by OpenAI, Anthropic, Google, Microsoft, Amazon Web Services, or any other model provider. Product and model names are trademarks of their respective owners and are used only to describe compatibility and supply. Buying from ${BRAND} does not give you any partnership, authorization or resale rights from those companies.`;
@@ -63,8 +63,12 @@ ${body}
       <div class="text-xs uppercase tracking-wider text-slate-500">Site</div>
       <ul class="mt-3 space-y-2 text-sm">
         <li><a class="text-slate-300 hover:text-white" href="/pricing">Pricing</a></li>
+        <li><a class="text-slate-300 hover:text-white" href="/docs">Docs</a></li>
+        <li><a class="text-slate-300 hover:text-white" href="/enterprise">Enterprise</a></li>
+        <li><a class="text-slate-300 hover:text-white" href="/resellers">Resellers</a></li>
         <li><a class="text-slate-300 hover:text-white" href="/chinese-models">Chinese models</a></li>
         <li><a class="text-slate-300 hover:text-white" href="/blog">Blog</a></li>
+        <li><a class="text-slate-300 hover:text-white" href="/faq">FAQ</a></li>
         <li><a class="text-slate-300 hover:text-white" href="/contact">Get a quote</a></li>
       </ul>
     </div>

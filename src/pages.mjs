@@ -183,6 +183,14 @@ export function home(posts) {
   <ol class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">${steps}</ol>
 </section>
 
+<section class="mx-auto max-w-6xl px-5 pt-24">
+  <div class="grid gap-5 md:grid-cols-3">
+    <a href="/docs" class="rounded-2xl border border-white/10 bg-white/[0.02] p-6 hover:border-emerald-400/40 transition"><div class="text-xs text-emerald-400 uppercase tracking-wider">Docs</div><h3 class="mt-2 font-semibold text-white">Getting started</h3><p class="mt-2 text-sm text-slate-400">Quote → prepay → key → first call.</p></a>
+    <a href="/enterprise" class="rounded-2xl border border-white/10 bg-white/[0.02] p-6 hover:border-emerald-400/40 transition"><div class="text-xs text-emerald-400 uppercase tracking-wider">Enterprise</div><h3 class="mt-2 font-semibold text-white">Volume buyers</h3><p class="mt-2 text-sm text-slate-400">Contracts, invoices, contracted TPM/RPM.</p></a>
+    <a href="/resellers" class="rounded-2xl border border-white/10 bg-white/[0.02] p-6 hover:border-emerald-400/40 transition"><div class="text-xs text-emerald-400 uppercase tracking-wider">Resellers</div><h3 class="mt-2 font-semibold text-white">Platforms &amp; agencies</h3><p class="mt-2 text-sm text-slate-400">Per-customer keys and spend caps.</p></a>
+  </div>
+</section>
+
 <section id="faq" class="mx-auto max-w-3xl px-5 pt-24">
   ${sectionHead("FAQ", "Questions buyers ask")}
   <div class="mt-8 space-y-3">${faqHtml}</div>
@@ -428,5 +436,164 @@ export function article(p, others) {
   <div class="mt-12 rounded-xl border border-white/10 bg-white/[0.02] p-5 text-sm text-slate-400">${BRAND} is an independent API supplier and is not affiliated with or authorized by any model provider named in this article. Prices and limits change; always confirm on the official pages linked above.</div>
   <div class="mt-12"><h2 class="text-lg font-semibold text-white">More guides</h2><ul class="mt-4 space-y-2">${others.map((o) => `<li><a class="text-emerald-300 hover:text-emerald-200" href="/blog/${o.slug}">${o.title}</a></li>`).join("")}</ul></div>
 </article>
+${ctaBlock()}`;
+}
+
+// ---------- DOCS ----------
+export function docsHome() {
+  return `
+<section class="mx-auto max-w-3xl px-5 pt-16 md:pt-24">
+  ${sectionHead("Docs", "Getting started", "How TokenDesk works from quote to first API call. The exact base URL and key are issued after you prepay.", "h1")}
+  <ol class="mt-10 space-y-6">
+    ${[
+      ["Request a quote", "Use the <a class='underline text-emerald-300' href='/contact'>quote form</a> or email. Include models, supply type, monthly volume, peak TPM/RPM, region and payment method (USDT or corporate bank transfer)."],
+      ["Agree the channel in writing", "We confirm channel, official-relay supply type, % of list, contracted TPM/RPM per model, minimum top-up and whether test credit is available."],
+      ["Prepay", "Top up by USDT or corporate bank transfer. Unused balance is refundable per the <a class='underline text-emerald-300' href='/refund'>Refund &amp; Balance Policy</a>."],
+      ["Receive key + base URL", "You get an API key, a base URL and the model ids for your channel. Keep them like passwords."],
+      ["Call the API", "Point your OpenAI-compatible client at the base URL. See <a class='underline text-emerald-300' href='/docs/openai-compatible'>OpenAI-compatible setup</a>."],
+      ["Monitor usage", "Usage is deducted from your prepaid balance. Ask for a usage statement by key and model anytime."],
+    ].map(([t,d],i)=>`<li class="rounded-2xl border border-white/10 bg-white/[0.02] p-6"><div class="font-mono text-sm text-emerald-400">0${i+1}</div><h2 class="mt-2 text-lg font-semibold text-white">${t}</h2><p class="mt-2 text-sm text-slate-400 leading-relaxed">${d}</p></li>`).join("")}
+  </ol>
+  <div class="mt-12 grid gap-4 sm:grid-cols-2">
+    <a href="/docs/openai-compatible" class="rounded-2xl border border-white/10 bg-white/[0.02] p-6 hover:border-emerald-400/40 transition"><div class="text-xs text-emerald-400 uppercase tracking-wider">Guide</div><div class="mt-2 font-semibold text-white">OpenAI-compatible setup</div><p class="mt-2 text-sm text-slate-400">Base URL, key, model ids, curl and Python examples.</p></a>
+    <a href="/docs/verify-model" class="rounded-2xl border border-white/10 bg-white/[0.02] p-6 hover:border-emerald-400/40 transition"><div class="text-xs text-emerald-400 uppercase tracking-wider">Guide</div><div class="mt-2 font-semibold text-white">Verify the model</div><p class="mt-2 text-sm text-slate-400">How to check the upstream is what you paid for.</p></a>
+    <a href="/pricing" class="rounded-2xl border border-white/10 bg-white/[0.02] p-6 hover:border-emerald-400/40 transition"><div class="text-xs text-emerald-400 uppercase tracking-wider">Reference</div><div class="mt-2 font-semibold text-white">Pricing by channel</div><p class="mt-2 text-sm text-slate-400">% of list and per-model prices.</p></a>
+    <a href="/faq" class="rounded-2xl border border-white/10 bg-white/[0.02] p-6 hover:border-emerald-400/40 transition"><div class="text-xs text-emerald-400 uppercase tracking-wider">Reference</div><div class="mt-2 font-semibold text-white">FAQ</div><p class="mt-2 text-sm text-slate-400">Supply types, limits, payment, refunds.</p></a>
+  </div>
+</section>
+${ctaBlock()}`;
+}
+
+export function docsOpenai() {
+  return `
+<section class="mx-auto max-w-3xl px-5 pt-16 md:pt-24">
+  <a href="/docs" class="text-sm text-emerald-300 hover:text-emerald-200">← Docs</a>
+  <h1 class="mt-6 text-3xl md:text-5xl font-semibold tracking-tight text-white">OpenAI-compatible setup</h1>
+  <p class="mt-4 text-slate-400 leading-relaxed">TokenDesk channels speak the OpenAI Chat Completions shape (and, where quoted, Anthropic Messages). After you prepay you receive a <strong class="text-slate-200">base URL</strong>, an <strong class="text-slate-200">API key</strong> and the <strong class="text-slate-200">model ids</strong> for your channel. Replace the placeholders below with those values.</p>
+
+  <h2 class="mt-12 text-xl font-semibold text-white">1. Curl</h2>
+  <pre class="mt-4 overflow-x-auto rounded-xl border border-white/10 bg-black/40 p-4 text-sm text-emerald-100 font-mono">curl https://BASE_URL/v1/chat/completions \\
+  -H "Authorization: Bearer YOUR_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "model": "gpt-6.2-sol",
+    "messages": [{"role":"user","content":"Say hello in one sentence."}]
+  }'</pre>
+
+  <h2 class="mt-12 text-xl font-semibold text-white">2. Python (official OpenAI SDK)</h2>
+  <pre class="mt-4 overflow-x-auto rounded-xl border border-white/10 bg-black/40 p-4 text-sm text-emerald-100 font-mono">from openai import OpenAI
+
+client = OpenAI(
+    api_key="YOUR_API_KEY",
+    base_url="https://BASE_URL/v1",
+)
+
+r = client.chat.completions.create(
+    model="gpt-6.2-sol",
+    messages=[{"role": "user", "content": "Say hello in one sentence."}],
+)
+print(r.choices[0].message.content)
+print("model returned:", r.model)</pre>
+
+  <h2 class="mt-12 text-xl font-semibold text-white">3. Environment variables for agents</h2>
+  <p class="mt-3 text-slate-400 text-sm leading-relaxed">Coding agents (Claude Code, Codex CLIs, Cursor) usually read a base URL and key from the environment. Exact variable names differ by tool — set whatever your agent documents to the values from your quote. See <a class="underline text-emerald-300" href="/blog/claude-code-api-setup-cheaper">Using Claude Code with a cheaper Claude channel</a>.</p>
+
+  <h2 class="mt-12 text-xl font-semibold text-white">4. What to check on the first response</h2>
+  <ul class="mt-3 list-disc pl-6 space-y-2 text-slate-400 text-sm">
+    <li>HTTP 200 and a normal completion.</li>
+    <li>The returned <code class="text-emerald-200">model</code> field matches what you requested (no silent swap).</li>
+    <li>Token usage in the response looks plausible for your prompt.</li>
+    <li>Streaming works if you need it (<code class="text-emerald-200">stream: true</code>).</li>
+  </ul>
+  <p class="mt-6 text-sm text-slate-500">Base URLs are issued per account and can change if we migrate infrastructure. Always use the value in your latest quote or welcome message — do not hard-code a hostname from this page.</p>
+</section>
+${ctaBlock()}`;
+}
+
+export function docsVerify() {
+  return `
+<section class="mx-auto max-w-3xl px-5 pt-16 md:pt-24">
+  <a href="/docs" class="text-sm text-emerald-300 hover:text-emerald-200">← Docs</a>
+  <h1 class="mt-6 text-3xl md:text-5xl font-semibold tracking-tight text-white">Verify the model</h1>
+  <p class="mt-4 text-slate-400 leading-relaxed">Before you put production traffic on any supplier — including us — spend an hour proving the upstream is what you paid for. This is the same checklist we recommend in <a class="underline text-emerald-300" href="/blog/official-api-key-vs-relay-vs-pool">official key vs relay vs pool</a>.</p>
+  <ol class="mt-10 list-decimal pl-6 space-y-4 text-slate-300">
+    <li><strong class="text-white">Freeze a prompt set</strong> of 50–200 real requests from your logs, including long context, tools and JSON mode.</li>
+    <li><strong class="text-white">Get a baseline</strong> from a small official account (OpenAI, Anthropic, Azure, Bedrock or Google) on the same model id.</li>
+    <li><strong class="text-white">Replay through TokenDesk</strong> with the same parameters. Compare the returned <code class="text-emerald-200">model</code> field and token counts.</li>
+    <li><strong class="text-white">Spot-check quality</strong> on tasks where a weaker model would fail (hard reasoning, exact formatting).</li>
+    <li><strong class="text-white">Ramp to your real peak TPM/RPM</strong> for 30–60 minutes. Record error rates and latency.</li>
+    <li><strong class="text-white">Reconcile the bill</strong> against tokens reported at your contracted rate.</li>
+  </ol>
+  <p class="mt-8 text-sm text-slate-400">Limited test credit is available for qualified business buyers so you can run this before a large top-up. Ask for it on the <a class="underline text-emerald-300" href="/contact">quote form</a>.</p>
+</section>
+${ctaBlock()}`;
+}
+
+export function enterprise() {
+  return `
+<section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
+  ${sectionHead("Enterprise", "API capacity for teams that buy in volume", "Written quotes, prepaid USDT or corporate bank transfer, contracted TPM/RPM per model, and every channel labelled by supply type.", "h1")}
+  <div class="mt-12 grid gap-5 md:grid-cols-3">
+    ${[
+      ["Named channels", "Azure OpenAI, OpenAI, AWS Bedrock and Google Cloud relays — each with a published % of official list price."],
+      ["Contracted capacity", "TPM/RPM per model agreed in writing. We do not advertise “no limits”; upstream limits still apply."],
+      ["Finance-friendly payment", "USDT or company-to-company bank transfer. Invoices available (6% tax on GPT/Claude/Gemini)."],
+      ["Reseller-ready", "Separate keys per project or end customer, with per-key spend caps on request."],
+      ["Test before you scale", "Limited test credit for qualified business buyers."],
+      ["Independent supplier", "Not affiliated with or authorized by OpenAI, Anthropic, Google, Microsoft or AWS."],
+    ].map(([t,d])=>`<div class="rounded-2xl border border-white/10 bg-white/[0.02] p-6"><h2 class="font-semibold text-white">${t}</h2><p class="mt-2 text-sm text-slate-400 leading-relaxed">${d}</p></div>`).join("")}
+  </div>
+  <div class="mt-14 grid gap-8 lg:grid-cols-2 items-start">
+    <div>
+      <h2 class="text-2xl font-semibold text-white">What you get in a quote</h2>
+      <ul class="mt-4 space-y-2 text-sm text-slate-400">
+        <li class="flex gap-2"><span class="text-emerald-400">✓</span>Channel and supply type per model family</li>
+        <li class="flex gap-2"><span class="text-emerald-400">✓</span>Rate as % of official list (and worked $ / 1M where we have verified list prices)</li>
+        <li class="flex gap-2"><span class="text-emerald-400">✓</span>Contracted TPM/RPM per model</li>
+        <li class="flex gap-2"><span class="text-emerald-400">✓</span>Minimum top-up, USDT network or bank details</li>
+        <li class="flex gap-2"><span class="text-emerald-400">✓</span>Refund rule for unused balance</li>
+      </ul>
+    </div>
+    <div class="rounded-2xl border border-emerald-400/30 bg-emerald-400/[0.05] p-8">
+      <h2 class="text-xl font-semibold text-white">Typical buyers</h2>
+      <p class="mt-3 text-sm text-slate-400 leading-relaxed">Product teams shipping LLM features, agencies running client workloads, and platforms that resell capacity to their own users. Monthly volume usually starts in the low thousands of USD at list price and scales from there.</p>
+      <a href="/contact" class="btn-primary mt-6">Request an enterprise quote →</a>
+    </div>
+  </div>
+</section>
+${ctaBlock()}`;
+}
+
+export function resellers() {
+  return `
+<section class="mx-auto max-w-3xl px-5 pt-16 md:pt-24">
+  ${sectionHead("Resellers", "Keys for platforms that serve their own customers", "Many TokenDesk buyers are platforms, agencies and resellers — not only end-user companies. Here is what we support.", "h1")}
+  <div class="mt-10 space-y-6 text-slate-400 leading-relaxed">
+    <p>You can request <strong class="text-slate-200">separate keys per end customer or project</strong>, with per-key spend caps where needed. Usage statements can be exported by key and model so you can bill your own customers.</p>
+    <p>Supply type stays labelled: overseas GPT, Claude and Gemini channels are <strong class="text-slate-200">official relay</strong>. Chinese-model channels are listed on <a class="underline text-emerald-300" href="/chinese-models">/chinese-models</a> with their own supply types.</p>
+    <p>Payment remains prepaid (USDT or corporate bank transfer). You are responsible for your own customer agreements; TokenDesk's relationship is with you. Buying from us does not grant you OpenAI, Anthropic or Google resale rights — see the footer disclaimer and <a class="underline text-emerald-300" href="/terms">Terms</a>.</p>
+    <h2 class="text-xl font-semibold text-white pt-4">What to include in a reseller quote</h2>
+    <ul class="list-disc pl-6 space-y-2 text-sm">
+      <li>Expected number of end-customer keys</li>
+      <li>Model mix and peak TPM/RPM across all keys</li>
+      <li>Whether you need per-key hard caps</li>
+      <li>Payment method and invoice needs</li>
+    </ul>
+  </div>
+</section>
+${ctaBlock()}`;
+}
+
+export function faqPage(faqs) {
+  const items = faqs.map(([q,a]) => `
+    <details class="group rounded-xl border border-white/10 bg-white/[0.02] px-5 py-4 open:bg-white/[0.04]">
+      <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-white">${q}<span class="text-slate-500 transition group-open:rotate-45 text-xl leading-none">+</span></summary>
+      <p class="mt-3 text-sm text-slate-400 leading-relaxed">${a}</p>
+    </details>`).join("");
+  return `
+<section class="mx-auto max-w-3xl px-5 pt-16 md:pt-24">
+  ${sectionHead("FAQ", "Questions buyers ask", "Short answers. For setup steps see <a class='underline text-emerald-300' href='/docs'>Docs</a>; for rates see <a class='underline text-emerald-300' href='/pricing'>Pricing</a>.", "h1")}
+  <div class="mt-10 space-y-3">${items}</div>
+</section>
 ${ctaBlock()}`;
 }
