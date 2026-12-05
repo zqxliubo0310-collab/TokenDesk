@@ -1,266 +1,209 @@
-import {
-  BRAND, PRICES_CHECKED, PRICE_SOURCE, DISCOUNT, GPT_MODELS, HOME_MODELS,
-  OTHER_MODELS, TIERS, NTC, fmt,
-} from "./data.mjs";
+import { BRAND, CHECKED, SOURCES, SUPPLY, VENDORS, CN_MODELS, CONTACT, fmt, pctOf } from "./data.mjs";
 
-const pct = Math.round(DISCOUNT * 100);
-const off = 100 - pct;
+const badge = (k) => `<span class="${SUPPLY[k].cls}">${SUPPLY[k].label}</span>`;
+const badges = (arr) => arr.map(badge).join(" ");
 
-const priceCell = (list) => `
-  <div class="flex flex-col items-end leading-tight">
-    <span class="text-white font-medium">${fmt(list * DISCOUNT)}</span>
-    <span class="text-xs text-slate-500 line-through">${fmt(list)}</span>
-  </div>`;
-
-function gptTable(models, { compact = false } = {}) {
-  const rows = models.map((m) => `
-    <tr class="border-t border-white/5 hover:bg-white/[0.02]">
-      <td class="py-3.5 pl-4 pr-3">
-        <div class="font-mono text-sm text-white">${m.id}</div>
-        ${m.note ? `<div class="text-xs text-slate-500">${m.note}</div>` : ""}
-      </td>
-      <td class="px-3 py-3.5 text-right">${priceCell(m.input)}</td>
-      ${compact ? "" : `<td class="px-3 py-3.5 text-right">${priceCell(m.cached)}</td>`}
-      <td class="px-3 py-3.5 text-right">${priceCell(m.output)}</td>
-      <td class="px-3 py-3.5 text-right"><span class="badge-green">−${off}%</span></td>
-      ${compact ? "" : `<td class="px-3 py-3.5 pr-4 text-right"><span class="badge-blue">Official direct key</span></td>`}
-    </tr>`).join("");
-  return `
-  <div class="overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.02]">
-    <table class="w-full min-w-[640px] text-sm">
-      <thead class="text-left text-xs uppercase tracking-wider text-slate-400">
-        <tr>
-          <th class="py-3 pl-4 pr-3 font-medium">Model</th>
-          <th class="px-3 py-3 font-medium text-right">Input / 1M</th>
-          ${compact ? "" : `<th class="px-3 py-3 font-medium text-right">Cached input / 1M</th>`}
-          <th class="px-3 py-3 font-medium text-right">Output / 1M</th>
-          <th class="px-3 py-3 font-medium text-right">vs official</th>
-          ${compact ? "" : `<th class="px-3 py-3 pr-4 font-medium text-right">Supply type</th>`}
-        </tr>
-      </thead>
-      <tbody>${rows}</tbody>
-    </table>
-  </div>
-  <p class="mt-3 text-xs text-slate-500 leading-relaxed">
-    Our price in white; OpenAI's official list price struck through. USD per 1M tokens, OpenAI Standard processing, short-context rates.
-    <strong class="text-slate-300">Prices checked on ${PRICES_CHECKED}</strong> against <a class="underline hover:text-slate-300" href="${PRICE_SOURCE}" rel="nofollow noopener" target="_blank">OpenAI's official pricing page</a>.
-    Discount = 1 − our price ÷ official list price. If OpenAI changes its list price, our price follows at ${pct}% of the new list price. Notice period: ${NTC("days")}.
-  </p>`;
-}
-
-function otherTable() {
-  const rows = OTHER_MODELS.map((m) => `
-    <tr class="border-t border-white/5">
-      <td class="py-3.5 pl-4 pr-3 text-white">${m.family}</td>
-      <td class="px-3 py-3.5"><span class="badge-amber">${m.supply}</span></td>
-      <td class="px-3 py-3.5 text-slate-300">Quote on request ${NTC("Claude/Gemini prices")}</td>
-      <td class="px-3 py-3.5 pr-4 text-slate-400">${m.note}</td>
-    </tr>`).join("");
-  return `
-  <div class="overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.02]">
-    <table class="w-full min-w-[640px] text-sm">
-      <thead class="text-left text-xs uppercase tracking-wider text-slate-400">
-        <tr><th class="py-3 pl-4 pr-3 font-medium">Model family</th><th class="px-3 py-3 font-medium">Supply type</th><th class="px-3 py-3 font-medium">Price</th><th class="px-3 py-3 pr-4 font-medium">Notes</th></tr>
-      </thead>
-      <tbody>${rows}</tbody>
-    </table>
-  </div>
-  <p class="mt-3 text-xs text-slate-500">Claude and Gemini are <strong class="text-slate-300">not</strong> sold as official direct keys. They are supplied through relay or pool capacity, and the supply type is stated on every quote.</p>`;
-}
-
-const sectionHead = (eyebrow, title, sub = "") => `
+export const sectionHead = (eyebrow, title, sub = "", h = "h2") => `
   <div class="max-w-2xl">
     <div class="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-400">${eyebrow}</div>
-    <h2 class="mt-3 text-3xl md:text-4xl font-semibold tracking-tight text-white">${title}</h2>
+    <${h} class="mt-3 text-3xl md:text-4xl font-semibold tracking-tight text-white">${title}</${h}>
     ${sub ? `<p class="mt-4 text-slate-400 leading-relaxed">${sub}</p>` : ""}
   </div>`;
 
+const card = (inner, extra = "") => `<div class="rounded-2xl border border-white/10 bg-white/[0.02] p-6 ${extra}">${inner}</div>`;
+
+// ---- vendor blocks ----
+function channelTable(v) {
+  return `
+  <div class="overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.02]">
+    <table class="w-full min-w-[680px] text-sm">
+      <thead class="text-left text-xs uppercase tracking-wider text-slate-400"><tr>
+        <th class="py-3 pl-4 pr-3 font-medium">Channel</th><th class="px-3 py-3 font-medium">Supply type</th>
+        <th class="px-3 py-3 font-medium text-right">You pay</th><th class="px-3 py-3 pr-4 font-medium">Models &amp; notes</th></tr></thead>
+      <tbody>${v.channels.map((c) => `
+        <tr class="border-t border-white/5 align-top">
+          <td class="py-3.5 pl-4 pr-3 text-white font-medium">${c.label}</td>
+          <td class="px-3 py-3.5 whitespace-nowrap">${badges(c.supply)}</td>
+          <td class="px-3 py-3.5 text-right"><div class="text-lg font-semibold text-emerald-300">${pctOf(c.pct)}</div><div class="text-xs text-slate-500">of official list</div></td>
+          <td class="px-3 py-3.5 pr-4 text-slate-400"><div class="text-slate-300">${c.covers}</div><div class="mt-1 text-xs">${c.note}</div></td>
+        </tr>`).join("")}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+function modelTable(v, limit) {
+  const models = limit ? v.models.slice(0, limit) : v.models;
+  const head = v.channels.map((c) => `<th class="px-3 py-3 font-medium text-right whitespace-nowrap">${c.label.replace(/ — /, "<br>")}<div class="normal-case tracking-normal text-emerald-300/80">${pctOf(c.pct)}</div></th>`).join("");
+  const rows = models.map((m) => {
+    const cells = v.channels.map((c) => {
+      if (m.only && !m.only.includes(c.id)) return `<td class="px-3 py-3 text-right text-slate-600">—</td>`;
+      return `<td class="px-3 py-3 text-right whitespace-nowrap"><span class="text-white">${fmt(m.in * c.pct)}</span><span class="text-slate-500"> / </span><span class="text-white">${fmt(m.out * c.pct)}</span></td>`;
+    }).join("");
+    return `<tr class="border-t border-white/5 hover:bg-white/[0.02]">
+      <td class="py-3 pl-4 pr-3"><div class="font-mono text-[13px] text-white">${m.id}</div>${m.note ? `<div class="text-xs text-slate-500">${m.note}</div>` : ""}</td>
+      <td class="px-3 py-3 text-right whitespace-nowrap text-slate-500"><span class="line-through">${fmt(m.in)} / ${fmt(m.out)}</span></td>${cells}</tr>`;
+  }).join("");
+  return `
+  <div class="overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.02]">
+    <table class="w-full min-w-[720px] text-sm">
+      <thead class="text-left text-xs uppercase tracking-wider text-slate-400 align-bottom"><tr>
+        <th class="py-3 pl-4 pr-3 font-medium">Model</th><th class="px-3 py-3 font-medium text-right">Official list<div class="normal-case tracking-normal text-slate-500">in / out</div></th>${head}</tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+  </div>
+  <p class="mt-3 text-xs text-slate-500 leading-relaxed">USD per 1M tokens, input / output, rounded. Official list struck through. ${v.footnote}
+  <strong class="text-slate-300">Official prices checked on ${CHECKED}</strong> on <a class="underline hover:text-slate-300" href="${SOURCES[v.source]}" target="_blank" rel="nofollow noopener">${v.sourceName}</a>. Our rate is a fixed percentage of the official list price, so it follows official price changes.</p>`;
+}
+
+const taxNote = `<div class="rounded-xl border border-white/10 bg-white/[0.02] px-5 py-4 text-sm text-slate-400">
+  <strong class="text-slate-200">Billing notes.</strong> Prices for GPT, Claude and Gemini exclude tax; if you need an invoice, 6% tax is added. Chinese-model prices include 6% tax. All plans are prepaid: your balance is deducted by usage. Pay by USDT or corporate bank transfer.</div>`;
+
 // ---------- HOME ----------
-export function home() {
-  const homeModels = HOME_MODELS.map((id) => GPT_MODELS.find((m) => m.id === id));
-  const supply = [
-    {
-      title: "Official direct key", badge: "badge-blue", tag: "GPT",
-      body: "An OpenAI API key issued directly by OpenAI — not a shared account and not a pooled login. Requests go to OpenAI's API.",
-      points: ["How the key is issued and billed: " + NTC("exact wording"), "Contracted TPM/RPM per model", "Same OpenAI endpoints and model IDs"],
-      hl: true,
-    },
-    {
-      title: "Relay", badge: "badge-amber", tag: "Claude · Gemini",
-      body: "Requests pass through an intermediary gateway that forwards them to the model provider.",
-      points: ["Supply type stated on the quote", "Capacity agreed per model", "Pricing per quote"],
-    },
-    {
-      title: "Pool", badge: "badge-slate", tag: "Claude · Gemini",
-      body: "Capacity drawn from a pool of accounts behind one gateway. Usually the cheapest option, with the most variability.",
-      points: ["Labelled as pool on the quote", "Best for non-critical or batch work", "Pricing per quote"],
-    },
-  ].map((c) => `
-    <div class="rounded-2xl border ${c.hl ? "border-emerald-400/40 bg-emerald-400/[0.04]" : "border-white/10 bg-white/[0.02]"} p-6">
-      <div class="flex items-center justify-between gap-3">
-        <h3 class="text-lg font-semibold text-white">${c.title}</h3>
-        <span class="${c.badge}">${c.tag}</span>
-      </div>
-      <p class="mt-3 text-sm text-slate-400 leading-relaxed">${c.body}</p>
-      <ul class="mt-5 space-y-2 text-sm text-slate-300">${c.points.map((p) => `<li class="flex gap-2"><span class="text-emerald-400">✓</span><span>${p}</span></li>`).join("")}</ul>
+export function home(posts) {
+  const board = [
+    ["GPT", "Azure OpenAI channel", ["relay", "key"], 0.40],
+    ["GPT", "OpenAI official relay", ["relay"], 0.65],
+    ["Claude", "AWS Bedrock relay", ["relay"], 0.65],
+    ["Gemini", "Google Cloud relay", ["relay"], 0.45],
+    ["GPT", "OpenAI pool", ["pool"], 0.12],
+    ["Claude", "Claude Max capacity", ["pool"], 0.30],
+  ];
+  const supplyCards = ["key", "relay", "pool"].map((k) => card(`
+      <div class="flex items-center justify-between gap-3"><h3 class="text-lg font-semibold text-white">${SUPPLY[k].label}</h3>${badge(k)}</div>
+      <p class="mt-3 text-sm text-slate-400 leading-relaxed">${SUPPLY[k].desc}</p>
+      <ul class="mt-5 space-y-2 text-sm text-slate-300">${({
+        key: ["Available on the Azure OpenAI channel and selected Chinese models", "Typically for larger volumes", "Usage billed from your prepaid balance"],
+        relay: ["GPT (Azure, OpenAI), Claude (AWS Bedrock), Gemini (Google Cloud)", "OpenAI-compatible and native endpoints", "Contracted TPM/RPM per model"],
+        pool: ["GPT pool from 12%, Claude Max capacity at 30%", "Best for cost-sensitive or batch workloads", "More variability than official channels"],
+      })[k].map((p) => `<li class="flex gap-2"><span class="text-emerald-400">✓</span><span>${p}</span></li>`).join("")}</ul>`, k === "key" ? "!border-emerald-400/40 !bg-emerald-400/[0.04]" : "")).join("");
+
+  const vendorsOverview = VENDORS.map((v) => `
+    <div class="mt-12">
+      <div class="flex flex-wrap items-baseline justify-between gap-3"><h3 class="text-xl font-semibold text-white">${v.name}</h3>
+      <a href="/pricing#${v.id}" class="text-sm text-emerald-300 hover:text-emerald-200">All ${v.name.split(" ").pop()} model prices →</a></div>
+      <div class="mt-4">${channelTable(v)}</div>
     </div>`).join("");
 
-  const tiers = TIERS.map((t) => `
-    <div class="rounded-2xl border border-white/10 bg-white/[0.02] p-6 flex flex-col">
-      <div class="flex items-baseline justify-between">
-        <div class="text-3xl font-semibold text-white">${t.name}</div>
-        <span class="text-xs text-slate-500">account tier</span>
-      </div>
-      <p class="mt-3 text-sm text-slate-400">${t.blurb}</p>
-      <dl class="mt-5 space-y-3 text-sm flex-1">
-        <div><dt class="text-slate-500 text-xs uppercase tracking-wider">Maps to</dt><dd class="text-slate-300">${NTC(t.confirm || "OpenAI usage tier mapping")}</dd></div>
-        <div><dt class="text-slate-500 text-xs uppercase tracking-wider">Contracted TPM/RPM per model</dt><dd class="text-slate-300">${NTC("figures")}</dd></div>
-        <div><dt class="text-slate-500 text-xs uppercase tracking-wider">Price</dt><dd class="text-slate-300">${pct}% of official list ${NTC("same on every tier?")}</dd></div>
-        <div><dt class="text-slate-500 text-xs uppercase tracking-wider">Minimum top-up</dt><dd class="text-slate-300">${NTC()}</dd></div>
-      </dl>
-      <a href="/contact?tier=${t.name}" class="mt-6 btn-ghost text-sm justify-center">Quote ${t.name}</a>
-    </div>`).join("");
-
-  const pay = [
-    { t: "USDT", d: "Top up your prepaid balance in USDT.", rows: [["Networks", NTC("e.g. TRC20 / ERC20 / BEP20")], ["Minimum top-up", NTC()], ["Credited", "After network confirmations " + NTC("timing")]] },
-    { t: "Corporate bank transfer", d: "Company-to-company transfer (对公转账) against our quote.", rows: [["Receiving entity", NTC("company name & bank")], ["Currency", NTC()], ["Invoice", NTC("issued on request?")]] },
-    { t: "Prepaid balance", d: "Usage is deducted from your balance per request at your contracted rates.", rows: [["Statements", "Usage statement per key / per model"], ["Low-balance alert", NTC()], ["Unused balance", "See <a class='underline' href='/refund'>Refund &amp; Balance Policy</a>"]] },
-  ].map((c) => `
-    <div class="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
-      <h3 class="text-lg font-semibold text-white">${c.t}</h3>
-      <p class="mt-2 text-sm text-slate-400">${c.d}</p>
-      <dl class="mt-5 divide-y divide-white/5 text-sm">${c.rows.map(([k, v]) => `<div class="flex justify-between gap-4 py-2.5"><dt class="text-slate-500">${k}</dt><dd class="text-right text-slate-300">${v}</dd></div>`).join("")}</dl>
-    </div>`).join("");
+  const tiers = [["T3", "4,000,000", "4,000"], ["T4", "7,000,000", "7,000"], ["T5", "10,000,000", "10,000"], ["T6", "15,000,000", "15,000"]].map(([t, tpm, rpm]) => card(`
+      <div class="text-3xl font-semibold text-white">${t}</div>
+      <div class="mt-1 text-xs text-slate-500">Azure quota tier ${t.slice(1)}</div>
+      <dl class="mt-5 space-y-2 text-sm"><div class="flex justify-between"><dt class="text-slate-500">Default TPM*</dt><dd class="text-slate-200">${tpm}</dd></div>
+      <div class="flex justify-between"><dt class="text-slate-500">Default RPM*</dt><dd class="text-slate-200">${rpm}</dd></div></dl>`)).join("");
 
   const steps = [
     ["Request a quote", "Tell us the models, supply type, monthly volume and peak TPM/RPM you need."],
-    ["Agree terms", "We confirm price, tier, contracted TPM/RPM per model and the minimum top-up in writing."],
-    ["Prepay", "Top up by USDT or corporate bank transfer. Limited test credit is available for qualified buyers."],
-    ["Receive keys", "Keys are delivered with the base URL and model list. Usage is deducted from your balance."],
-  ].map(([t, d], i) => `
-    <li class="relative rounded-2xl border border-white/10 bg-white/[0.02] p-6">
-      <div class="font-mono text-sm text-emerald-400">0${i + 1}</div>
-      <h3 class="mt-2 font-semibold text-white">${t}</h3>
-      <p class="mt-2 text-sm text-slate-400 leading-relaxed">${d}</p>
-    </li>`).join("");
+    ["Agree terms", "We confirm channel, supply type, rate, contracted TPM/RPM per model and the minimum top-up in writing."],
+    ["Prepay", "Top up by USDT or corporate bank transfer. Limited test credit is available for qualified business buyers."],
+    ["Go live", "Receive your key and endpoint. Usage is deducted from your balance; unused balance is refundable."],
+  ].map(([t, d], i) => `<li class="rounded-2xl border border-white/10 bg-white/[0.02] p-6"><div class="font-mono text-sm text-emerald-400">0${i + 1}</div><h3 class="mt-2 font-semibold text-white">${t}</h3><p class="mt-2 text-sm text-slate-400 leading-relaxed">${d}</p></li>`).join("");
 
   const faqs = [
-    ["What does “official direct key” mean?", `It means an OpenAI API key issued by OpenAI itself, rather than access through a shared account or an account pool. How the key is issued and billed is stated in your quote. ${NTC("exact wording")}`],
-    ["Why is GPT ${pct}% of the official price?".replace("${pct}", pct), `${NTC("Nik to supply an honest explanation of the sourcing")} We will not publish a reason we cannot stand behind.`],
-    ["Are you an OpenAI partner or reseller?", `No. ${BRAND} is independent and is not affiliated with, endorsed by, or authorized by OpenAI, Anthropic, Google or Microsoft.`],
-    ["Is there a TPM or RPM limit?", "Every key has limits. We agree a contracted TPM/RPM per model in your quote, based on your tier and needs, and state it in writing. OpenAI's own limits for the key's tier also apply."],
-    ["Which regions can you serve?", `${NTC("region availability")} Tell us where your requests originate and we will confirm before you pay.`],
-    ["Are Claude and Gemini also official keys?", "No. Claude and Gemini are supplied via relay or pool capacity. Each quote names the supply type for every model."],
-    ["How do payment and billing work?", "You prepay by USDT or corporate bank transfer. Usage is deducted from your balance at your contracted per-model rates, and you receive usage statements."],
-    ["Can I test before committing?", `Yes — limited test credit is available for qualified business buyers. Amount and conditions: ${NTC()}`],
-    ["Do you work with resellers?", `Yes. Resellers can request separate keys per end customer with per-key spend caps. Terms: ${NTC("reseller terms")}`],
-    ["Are top-ups refundable?", "See our Refund & Balance Policy. The policy text is still a placeholder and will be confirmed before launch."],
-  ].map(([q, a]) => `
+    ["What is the difference between an official key, an official relay and a pool?", `An <strong>official key</strong> is issued on the official platform (for example an Azure OpenAI resource key) and handed to you. An <strong>official relay</strong> forwards your requests to the official API or cloud endpoint through our gateway. A <strong>pool</strong> spreads your traffic over shared accounts or subscription-plan capacity. Every channel on our price list states which one it is. <a class="underline" href="/blog/official-api-key-vs-relay-vs-pool">Read the full guide</a>.`],
+    ["Why are your prices below the official list price?", "Our rates reflect the channel: cloud-platform capacity (Azure, AWS Bedrock, Google Cloud), volume purchasing, and pooled capacity for the lowest tiers. Lower prices usually mean more variability, which is why we label the supply type of every channel instead of hiding it."],
+    ["Are you an OpenAI, Anthropic or Google partner?", `No. ${BRAND} is an independent supplier and is not affiliated with, endorsed by, or authorized by OpenAI, Anthropic, Google, Microsoft or AWS. Buying from us does not give you resale rights from those companies.`],
+    ["Is there a TPM or RPM limit?", "Yes — every channel has limits. We agree a contracted TPM/RPM per model in your quote and put it in writing. Upstream provider limits also apply."],
+    ["Which regions can you serve?", "Tell us where your requests originate when you ask for a quote. We confirm availability for your region and use case before you pay."],
+    ["How does billing work?", "Prepaid. You top up by USDT or corporate bank transfer and usage is deducted per request at your contracted rates. GPT, Claude and Gemini prices exclude tax (add 6% if you need an invoice); Chinese-model prices include 6% tax."],
+    ["Can I test before committing?", "Yes. Limited test credit is available for qualified business buyers — ask for it in your quote request."],
+    ["Do you work with resellers and platforms?", "Yes. Many buyers are platforms that serve their own customers. Ask for separate keys per project or customer when you request a quote."],
+    ["Is unused balance refundable?", `Yes, unused prepaid balance is refundable on request. See the <a class="underline" href="/refund">Refund &amp; Balance Policy</a>.`],
+  ];
+  const faqHtml = faqs.map(([q, a]) => `
     <details class="group rounded-xl border border-white/10 bg-white/[0.02] px-5 py-4 open:bg-white/[0.04]">
       <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-white">${q}<span class="text-slate-500 transition group-open:rotate-45 text-xl leading-none">+</span></summary>
       <p class="mt-3 text-sm text-slate-400 leading-relaxed">${a}</p>
     </details>`).join("");
 
-  return `
+  const postCards = posts.slice(0, 3).map((p) => `<a href="/blog/${p.slug}" class="block rounded-2xl border border-white/10 bg-white/[0.02] p-6 hover:border-emerald-400/40 transition"><div class="text-xs text-slate-500">${p.date}</div><h3 class="mt-2 font-semibold text-white leading-snug">${p.title}</h3><p class="mt-2 text-sm text-slate-400 line-clamp-3">${p.description}</p></a>`).join("");
+
+  return { faqs, html: `
 <section class="relative overflow-hidden">
   <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(16,185,129,0.18),transparent_60%)]"></div>
-  <div class="relative mx-auto max-w-6xl px-5 pt-20 pb-16 md:pt-28 grid gap-12 lg:grid-cols-[1.15fr_1fr] items-center">
+  <div class="relative mx-auto max-w-6xl px-5 pt-20 pb-14 md:pt-28 grid gap-12 lg:grid-cols-[1.15fr_1fr] items-center">
     <div>
-      <span class="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-300">
-        <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>Official direct key · not an account pool
-      </span>
-      <h1 class="mt-6 text-4xl md:text-6xl font-semibold tracking-tight text-white leading-[1.05]">
-        GPT official direct keys at <span class="bg-gradient-to-r from-emerald-300 to-cyan-300 bg-clip-text text-transparent">${pct}% of list price.</span>
-      </h1>
-      <p class="mt-6 text-lg text-slate-400 leading-relaxed max-w-xl">
-        OpenAI API keys at account tiers T3–T6, with contracted TPM/RPM per model. Prepaid by USDT or corporate bank transfer. Claude and Gemini also available, with supply type labelled per model.
-      </p>
-      <div class="mt-8 flex flex-wrap gap-3">
-        <a href="/contact" class="btn-primary">Get a quote →</a>
-        <a href="/pricing" class="btn-ghost">See pricing &amp; tiers</a>
-      </div>
-      <p class="mt-5 text-xs text-slate-500">Independent supplier. Not affiliated with or authorized by OpenAI. Limited test credit for qualified business buyers.</p>
+      <span class="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-300"><span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>Supply type stated for every channel</span>
+      <h1 class="mt-6 text-4xl md:text-6xl font-semibold tracking-tight text-white leading-[1.05]">GPT official channels from <span class="bg-gradient-to-r from-emerald-300 to-cyan-300 bg-clip-text text-transparent">40% of list price.</span></h1>
+      <p class="mt-6 text-lg text-slate-400 leading-relaxed max-w-xl">Claude and Gemini too: Claude via AWS Bedrock relay from 65%, Gemini via Google Cloud relay at 45%. Pool capacity from 12% when cost matters most. Prepaid by USDT or corporate bank transfer.</p>
+      <div class="mt-8 flex flex-wrap gap-3"><a href="/contact" class="btn-primary">Get a quote →</a><a href="/pricing" class="btn-ghost">See all prices</a></div>
+      <p class="mt-5 text-xs text-slate-500">Independent supplier — not affiliated with or authorized by OpenAI, Anthropic or Google. Limited test credit for qualified business buyers.</p>
     </div>
     <div class="rounded-2xl border border-white/10 bg-[#0b1120] shadow-2xl shadow-emerald-500/5 overflow-hidden">
-      <div class="flex items-center gap-1.5 border-b border-white/5 px-4 py-3">
-        <span class="h-2.5 w-2.5 rounded-full bg-white/15"></span><span class="h-2.5 w-2.5 rounded-full bg-white/15"></span><span class="h-2.5 w-2.5 rounded-full bg-white/15"></span>
-        <span class="ml-3 text-xs text-slate-500 font-mono">price check · ${PRICES_CHECKED}</span>
-      </div>
-      <div class="p-5 font-mono text-sm space-y-3">
-        ${homeModels.map((m) => `
+      <div class="flex items-center gap-1.5 border-b border-white/5 px-4 py-3"><span class="h-2.5 w-2.5 rounded-full bg-white/15"></span><span class="h-2.5 w-2.5 rounded-full bg-white/15"></span><span class="h-2.5 w-2.5 rounded-full bg-white/15"></span><span class="ml-3 text-xs text-slate-500 font-mono">channels · you pay % of official list</span></div>
+      <div class="p-4 space-y-2">${board.map(([fam, ch, sup, p]) => `
         <div class="flex items-center justify-between gap-3 rounded-lg bg-white/[0.03] px-3 py-2.5">
-          <span class="text-slate-200">${m.id}</span>
-          <span class="flex items-center gap-3"><span class="text-slate-500 line-through text-xs">${fmt(m.input)}</span><span class="text-emerald-300">${fmt(m.input * DISCOUNT)}</span><span class="badge-green">−${off}%</span></span>
-        </div>`).join("")}
-        <div class="pt-1 text-xs text-slate-500">input · USD per 1M tokens · official list struck through</div>
+          <div class="min-w-0"><div class="text-sm text-slate-200 truncate"><span class="text-slate-500 font-mono text-xs mr-2">${fam}</span>${ch}</div><div class="mt-1 flex gap-1">${badges(sup)}</div></div>
+          <div class="text-xl font-semibold text-emerald-300 tabular-nums">${pctOf(p)}</div></div>`).join("")}
       </div>
     </div>
   </div>
-  <div class="relative mx-auto max-w-6xl px-5 pb-6">
+  <div class="relative mx-auto max-w-6xl px-5 pb-4">
     <div class="grid grid-cols-2 md:grid-cols-4 gap-px rounded-2xl overflow-hidden border border-white/10 bg-white/10 text-center">
-      ${[["${pct}% of list", "GPT price"], ["T3 – T6", "Account tiers"], ["USDT · Bank wire", "Prepaid balance"], ["Per model", "Contracted TPM/RPM"]].map(([a, b]) => `<div class="bg-[#0a0f1a] px-4 py-5"><div class="text-white font-semibold">${a.replace("${pct}", pct)}</div><div class="text-xs text-slate-500 mt-1">${b}</div></div>`).join("")}
+      ${[["From 40%", "GPT official channels"], ["3 supply types", "labelled per channel"], ["USDT · bank wire", "prepaid balance"], ["Excl. tax", "+6% with invoice"]].map(([a, b]) => `<div class="bg-[#0a0f1a] px-4 py-5"><div class="text-white font-semibold">${a}</div><div class="text-xs text-slate-500 mt-1">${b}</div></div>`).join("")}
     </div>
   </div>
 </section>
 
 <section id="supply" class="mx-auto max-w-6xl px-5 pt-20">
-  ${sectionHead("Supply types", "Know exactly what you are buying", "Three kinds of API supply are sold on the market. We label every model with its supply type so you can match it to your risk and budget.")}
-  <div class="mt-10 grid gap-5 md:grid-cols-3">${supply}</div>
+  ${sectionHead("Supply types", "Know exactly what you are buying", "API capacity is sold in three very different ways. We name the supply type of every channel so you can match it to your risk, compliance needs and budget.")}
+  <div class="mt-10 grid gap-5 md:grid-cols-3">${supplyCards}</div>
 </section>
 
 <section id="prices" class="mx-auto max-w-6xl px-5 pt-24">
-  <div class="flex flex-wrap items-end justify-between gap-6">
-    ${sectionHead("GPT pricing", `${pct}% of OpenAI's official list price`, "Popular models below. The full list, with cached-input rates, is on the pricing page.")}
-    <a href="/pricing" class="btn-ghost text-sm">Full price list →</a>
-  </div>
-  <div class="mt-8">${gptTable(homeModels, { compact: true })}</div>
-  <div class="mt-10">
-    <h3 class="text-lg font-semibold text-white">Claude &amp; Gemini</h3>
-    <div class="mt-4">${otherTable()}</div>
+  <div class="flex flex-wrap items-end justify-between gap-6">${sectionHead("Pricing", "Channels and rates", "You pay a fixed percentage of the official list price. Per-model prices are on the pricing page.")}<a href="/pricing" class="btn-ghost text-sm">Per-model prices →</a></div>
+  ${vendorsOverview}
+  <div class="mt-8">${taxNote}</div>
+</section>
+
+<section class="mx-auto max-w-6xl px-5 pt-24">
+  <div class="rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.04] to-transparent p-8 md:p-10 grid gap-8 md:grid-cols-[1.2fr_1fr] items-center">
+    <div><div class="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-400">Chinese models</div>
+      <h2 class="mt-3 text-2xl md:text-3xl font-semibold text-white">GLM, DeepSeek, Kimi, Qwen, Seedance and Wan</h2>
+      <p class="mt-4 text-slate-400">Through Zhipu, Volcano Engine, Alibaba Cloud and Moonshot channels, from 35% of list. Prices include 6% tax.</p>
+      <a href="/chinese-models" class="btn-ghost text-sm mt-6">See Chinese models →</a></div>
+    <ul class="grid grid-cols-2 gap-3 text-sm">${[["DeepSeek V4", "from 40%"], ["Kimi K3 / K3.1", "from 40%"], ["GLM-5.3 / 5.4", "from 35%"], ["Qwen MAX", "40%"], ["Seedance 2.x", "from 75%"], ["Wan3", "from 50%"]].map(([m, p]) => `<li class="rounded-lg border border-white/10 bg-black/20 px-3 py-2.5"><div class="text-slate-200">${m}</div><div class="text-emerald-300 text-xs mt-0.5">${p} of list</div></li>`).join("")}</ul>
   </div>
 </section>
 
 <section id="tiers" class="mx-auto max-w-6xl px-5 pt-24">
-  ${sectionHead("Account tiers", "T3 – T6 account tiers", `Choose the tier that matches your throughput. Contracted TPM/RPM per model is confirmed in writing with every quote. ${NTC("T3–T6 definitions and T6 mapping")}`)}
+  ${sectionHead("Account tiers", "Azure OpenAI quota tiers T3 – T6", "On the Azure OpenAI channel, quota depends on the subscription's quota tier. Tier availability is confirmed in your quote, and your contracted TPM/RPM per model is written into it.")}
   <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">${tiers}</div>
+  <p class="mt-4 text-xs text-slate-500">*Microsoft's published default Global Standard quota for <span class="font-mono">gpt-5.5</span> at each tier, per <a class="underline" target="_blank" rel="nofollow noopener" href="https://learn.microsoft.com/en-us/azure/foundry/openai/quotas-limits">Azure OpenAI quotas and limits</a> (checked ${CHECKED}). Other models have different defaults. Shown for reference; not a guarantee of capacity.</p>
 </section>
 
 <section id="payment" class="mx-auto max-w-6xl px-5 pt-24">
-  ${sectionHead("Payment", "USDT or corporate bank transfer", "Prepaid only. No cards, no subscriptions. Your balance is deducted by usage.")}
-  <div class="mt-10 grid gap-5 md:grid-cols-3">${pay}</div>
+  ${sectionHead("Payment", "USDT or corporate bank transfer", "Prepaid only. No cards, no subscriptions.")}
+  <div class="mt-10 grid gap-5 md:grid-cols-3">
+    ${card(`<h3 class="text-lg font-semibold text-white">USDT</h3><p class="mt-2 text-sm text-slate-400">Top up your prepaid balance in USDT. Supported networks and the minimum top-up are confirmed in your quote.</p>`)}
+    ${card(`<h3 class="text-lg font-semibold text-white">Corporate bank transfer</h3><p class="mt-2 text-sm text-slate-400">Company-to-company transfer against a written quote and contract. Invoices available (6% tax added for GPT, Claude and Gemini).</p>`)}
+    ${card(`<h3 class="text-lg font-semibold text-white">Prepaid balance</h3><p class="mt-2 text-sm text-slate-400">Usage is deducted per request at your contracted rates. Unused balance is refundable on request.</p>`)}
+  </div>
 </section>
 
 <section id="how" class="mx-auto max-w-6xl px-5 pt-24">
-  ${sectionHead("How it works", "From quote to keys in four steps")}
+  ${sectionHead("How it works", "From quote to live traffic in four steps")}
   <ol class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">${steps}</ol>
-</section>
-
-<section id="resellers" class="mx-auto max-w-6xl px-5 pt-24">
-  <div class="rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.04] to-transparent p-8 md:p-10 grid gap-8 md:grid-cols-2 items-center">
-    <div>
-      <div class="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-400">For B2B buyers &amp; resellers</div>
-      <h2 class="mt-3 text-2xl md:text-3xl font-semibold text-white">Built for teams that buy API capacity in volume</h2>
-      <p class="mt-4 text-slate-400">Separate keys per project or end customer, per-key spend caps, and usage statements by key and model. ${NTC("reseller terms")}</p>
-    </div>
-    <ul class="space-y-3 text-sm text-slate-300">
-      <li class="flex gap-2"><span class="text-emerald-400">✓</span>Written quote with per-model rates and contracted TPM/RPM</li>
-      <li class="flex gap-2"><span class="text-emerald-400">✓</span>Prepaid balance — no surprise invoices</li>
-      <li class="flex gap-2"><span class="text-emerald-400">✓</span>Supply type stated for every model</li>
-      <li class="flex gap-2"><span class="text-emerald-400">✓</span>Limited test credit for qualified buyers</li>
-    </ul>
-  </div>
 </section>
 
 <section id="faq" class="mx-auto max-w-3xl px-5 pt-24">
   ${sectionHead("FAQ", "Questions buyers ask")}
-  <div class="mt-8 space-y-3">${faqs}</div>
+  <div class="mt-8 space-y-3">${faqHtml}</div>
 </section>
 
 <section class="mx-auto max-w-6xl px-5 pt-24">
+  <div class="flex flex-wrap items-end justify-between gap-6">${sectionHead("Guides", "From the blog")}<a href="/blog" class="btn-ghost text-sm">All articles →</a></div>
+  <div class="mt-8 grid gap-5 md:grid-cols-3">${postCards}</div>
+</section>
+
+${ctaBlock()}` };
+}
+
+export function ctaBlock() {
+  return `<section class="mx-auto max-w-6xl px-5 pt-24">
   <div class="rounded-3xl border border-emerald-400/30 bg-[radial-gradient(ellipse_at_top_left,rgba(16,185,129,0.2),transparent_60%)] p-10 md:p-14 text-center">
     <h2 class="text-3xl md:text-4xl font-semibold text-white">Get a written quote</h2>
-    <p class="mt-4 text-slate-400 max-w-xl mx-auto">Tell us your models, volume and peak TPM/RPM. We reply with rates, tier, contracted capacity and the minimum top-up. ${NTC("reply time")}</p>
-    <a href="/contact" class="btn-primary mt-8">Request a quote →</a>
+    <p class="mt-4 text-slate-400 max-w-xl mx-auto">Tell us your models, supply type, monthly volume and peak TPM/RPM. We reply with the channel, rate, contracted capacity and minimum top-up.</p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3"><a href="/contact" class="btn-primary">Request a quote →</a><a href="${CONTACT.xUrl}" target="_blank" rel="noopener" class="btn-ghost">Message @${CONTACT.xHandle} on X</a></div>
   </div>
 </section>`;
 }
@@ -269,21 +212,47 @@ export function home() {
 export function pricing() {
   return `
 <section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
-  ${sectionHead("Pricing", `GPT at ${pct}% of official list price`, "Prepaid, deducted by usage. GPT models are supplied as official direct keys. Claude and Gemini are supplied via relay or pool and quoted on request.")}
-  <div class="mt-10">${gptTable(GPT_MODELS)}</div>
-  <p class="mt-4 text-sm text-slate-400">Long-context, batch, priority, audio, image and tool pricing: quote on request. Model you need is not listed? <a class="underline" href="/contact">Ask us</a>.</p>
+  ${sectionHead("Pricing", "API prices by channel", "Each channel is a fixed percentage of the model maker's official list price. Pick the supply type that fits your workload; the per-model tables show what that means in dollars.", "h1")}
+  <nav class="mt-8 flex flex-wrap gap-2 text-sm">${VENDORS.map((v) => `<a class="chip" href="#${v.id}">${v.name}</a>`).join("")}<a class="chip" href="/chinese-models">Chinese models</a></nav>
+  <div class="mt-8">${taxNote}</div>
 </section>
-<section class="mx-auto max-w-6xl px-5 pt-16">
-  <h2 class="text-2xl font-semibold text-white">Claude &amp; Gemini</h2>
-  <div class="mt-6">${otherTable()}</div>
+${VENDORS.map((v) => `
+<section id="${v.id}" class="mx-auto max-w-6xl px-5 pt-16 scroll-mt-24">
+  <h2 class="text-2xl md:text-3xl font-semibold text-white">${v.name}</h2>
+  <div class="mt-6">${channelTable(v)}</div>
+  <h3 class="mt-10 text-lg font-semibold text-white">Per-model prices</h3>
+  <div class="mt-4">${modelTable(v)}</div>
+</section>`).join("")}
+<section class="mx-auto max-w-6xl px-5 pt-12"><p class="text-sm text-slate-400">Need long-context, batch, audio or a model not listed? <a class="underline" href="/contact">Ask for a quote</a>. Limited test credit is available for qualified business buyers.</p></section>
+${ctaBlock()}`;
+}
+
+// ---------- CHINESE MODELS ----------
+export function chinese() {
+  const rows = CN_MODELS.map((m) => `
+    <tr class="border-t border-white/5 align-top hover:bg-white/[0.02]">
+      <td class="py-3 pl-4 pr-3 text-slate-400 whitespace-nowrap">${m.vendor}</td>
+      <td class="px-3 py-3 text-white">${m.model}</td>
+      <td class="px-3 py-3 text-slate-300">${m.channel}</td>
+      <td class="px-3 py-3 whitespace-nowrap">${badge(m.supply)}</td>
+      <td class="px-3 py-3 text-right font-semibold text-emerald-300">${pctOf(m.pct)}</td>
+      <td class="px-3 py-3 pr-4 text-xs text-slate-400">${m.note || "—"}</td>
+    </tr>`).join("");
+  return `
+<section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
+  ${sectionHead("Chinese models", "GLM, DeepSeek, Kimi, Qwen, Seedance and Wan", "Leading Chinese models through official cloud channels (Zhipu, Volcano Engine, Alibaba Cloud, China Mobile Cloud, Moonshot), plan capacity and self-hosted deployments. You pay the percentage shown of the model's official list price.", "h1")}
+  <div class="mt-10 overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.02]">
+    <table class="w-full min-w-[820px] text-sm">
+      <thead class="text-left text-xs uppercase tracking-wider text-slate-400"><tr>
+        <th class="py-3 pl-4 pr-3 font-medium">Maker</th><th class="px-3 py-3 font-medium">Model</th><th class="px-3 py-3 font-medium">Channel</th><th class="px-3 py-3 font-medium">Supply type</th><th class="px-3 py-3 font-medium text-right">You pay</th><th class="px-3 py-3 pr-4 font-medium">Notes</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+  </div>
+  <div class="mt-6 rounded-xl border border-white/10 bg-white/[0.02] px-5 py-4 text-sm text-slate-400">
+    <strong class="text-slate-200">Notes.</strong> Percentages are of each model's official list price on its maker's platform. Chinese-model prices <strong class="text-slate-200">include 6% tax</strong>. Prepaid only. "Plan capacity" means pooled capacity from the maker's coding or agent plans; "Self-hosted" means the open-weight model served on dedicated or third-party infrastructure. Indicative capacity figures are confirmed per quote.
+  </div>
 </section>
-<section class="mx-auto max-w-6xl px-5 pt-16 grid gap-5 md:grid-cols-3">
-  ${[
-    ["Account tiers T3–T6", `Price and contracted TPM/RPM per model depend on tier. ${NTC("tier pricing")}`, "/#tiers", "See tiers"],
-    ["Payment", "USDT or corporate bank transfer into a prepaid balance.", "/#payment", "Payment details"],
-    ["Test credit", `Limited test credit for qualified business buyers. ${NTC("amount")}`, "/contact", "Ask for test credit"],
-  ].map(([t, d, h, c]) => `<div class="rounded-2xl border border-white/10 bg-white/[0.02] p-6"><h3 class="font-semibold text-white">${t}</h3><p class="mt-2 text-sm text-slate-400">${d}</p><a class="mt-4 inline-block text-sm text-emerald-300 hover:text-emerald-200" href="${h}">${c} →</a></div>`).join("")}
-</section>`;
+${ctaBlock()}`;
 }
 
 // ---------- CONTACT ----------
@@ -300,99 +269,96 @@ export function contact() {
   return `
 <section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24 grid gap-12 lg:grid-cols-[1fr_1.4fr]">
   <div>
-    ${sectionHead("Get a quote", "Tell us what you need", "We reply with a written quote: per-model rates, supply type, account tier, contracted TPM/RPM per model, and the minimum top-up.")}
+    ${sectionHead("Get a quote", "Tell us what you need", "We reply with a written quote: channel and supply type per model, rate, contracted TPM/RPM, minimum top-up and payment details.", "h1")}
     <div class="mt-8 space-y-4 text-sm">
-      <div class="rounded-xl border border-white/10 bg-white/[0.02] p-4"><div class="text-slate-500 text-xs uppercase tracking-wider">Email</div><div class="mt-1 text-slate-300">${NTC("sales email")}</div></div>
-      <div class="rounded-xl border border-white/10 bg-white/[0.02] p-4"><div class="text-slate-500 text-xs uppercase tracking-wider">Telegram</div><div class="mt-1 text-slate-300">${NTC("Telegram handle")}</div></div>
-      <div class="rounded-xl border border-white/10 bg-white/[0.02] p-4"><div class="text-slate-500 text-xs uppercase tracking-wider">WhatsApp</div><div class="mt-1 text-slate-300">${NTC("WhatsApp number")}</div></div>
+      ${card(`<div class="text-slate-500 text-xs uppercase tracking-wider">Fastest</div><div class="mt-1 text-slate-200">Message <a class="underline text-emerald-300" href="${CONTACT.xUrl}" target="_blank" rel="noopener">@${CONTACT.xHandle}</a> on X</div><p class="mt-2 text-slate-400">Fill in the form, press <em>Prepare request</em>, then paste the copied text into your message.</p>`, "!p-4")}
+      ${card(`<div class="text-slate-500 text-xs uppercase tracking-wider">What happens next</div><p class="mt-1 text-slate-400">We confirm availability for your models and region, then send the quote. Limited test credit is available for qualified business buyers.</p>`, "!p-4")}
     </div>
   </div>
   <div class="rounded-2xl border border-white/10 bg-white/[0.02] p-6 md:p-8">
-    <div class="mb-6 rounded-lg border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-sm text-amber-200">
-      <strong>Preview only — this form is not wired up yet.</strong> Nothing you enter is sent or stored. Submitting shows a summary you could copy.
-    </div>
     <form id="quote" class="grid gap-5 sm:grid-cols-2" novalidate>
-      ${field("Company", "company", "text", "Company name", true)}
-      ${field("Work email", "email", "email", "you@company.com", true)}
-      ${field("Telegram / WhatsApp", "im", "text", "@handle or +country number")}
-      ${select("Region (where requests originate)", "region", ["Asia-Pacific", "Europe", "North America", "Middle East", "Latin America", "Africa", "Other"])}
-      <div class="sm:col-span-2">${checks("Models", "models", ["GPT", "Claude", "Gemini", "Other"])}</div>
-      <div class="sm:col-span-2">${checks("Supply type", "supply", ["Official direct key (GPT)", "Relay", "Pool", "Not sure"])}</div>
-      ${select("Monthly volume (USD at official list price)", "volume", ["< $1,000", "$1,000 – $5,000", "$5,000 – $20,000", "$20,000 – $100,000", "> $100,000"], true)}
-      ${select("Account tier", "tier", ["T3", "T4", "T5", "T6", "Not sure"])}
-      ${field("Peak TPM", "tpm", "text", "e.g. 2,000,000")}
-      ${field("Peak RPM", "rpm", "text", "e.g. 5,000")}
-      ${select("Payment method", "payment", ["USDT", "Corporate bank transfer"], true)}
-      ${select("Buyer type", "buyer", ["End user (company)", "Reseller / platform"])}
+      ${field("Company", "Company", "text", "Company name", true)}
+      ${field("Work email", "Email", "email", "you@company.com", true)}
+      ${field("Telegram / WhatsApp", "Telegram/WhatsApp", "text", "@handle or +country number")}
+      ${select("Region (where requests originate)", "Region", ["Asia-Pacific", "Europe", "North America", "Middle East", "Latin America", "Africa", "Other"])}
+      <div class="sm:col-span-2">${checks("Models", "Models", ["GPT", "Claude", "Gemini", "DeepSeek", "Kimi", "GLM", "Qwen", "Seedance / Wan", "Other"])}</div>
+      <div class="sm:col-span-2">${checks("Supply type", "Supply type", ["Official key", "Official relay", "Pool", "Not sure"])}</div>
+      ${select("Monthly volume (USD at official list price)", "Monthly volume", ["< $1,000", "$1,000 – $5,000", "$5,000 – $20,000", "$20,000 – $100,000", "> $100,000"], true)}
+      ${select("Payment method", "Payment", ["USDT", "Corporate bank transfer"], true)}
+      ${field("Peak TPM", "Peak TPM", "text", "e.g. 2,000,000")}
+      ${field("Peak RPM", "Peak RPM", "text", "e.g. 5,000")}
+      ${select("Buyer type", "Buyer type", ["End user (company)", "Reseller / platform"])}
+      ${select("Need an invoice?", "Invoice", ["No", "Yes (6% tax added)"])}
       <label class="block sm:col-span-2"><span class="text-sm text-slate-300">Model IDs and notes</span>
-        <textarea name="notes" rows="4" class="input mt-1.5" placeholder="e.g. gpt-6.2-sol 80%, gpt-6-luna 20%; need test credit first"></textarea></label>
+        <textarea name="Notes" rows="4" class="input mt-1.5" placeholder="e.g. gpt-6.2-sol 80%, claude sonnet 5 20%; want test credit first"></textarea></label>
       <label class="sm:col-span-2 flex gap-3 text-sm text-slate-400"><input type="checkbox" name="ack" required class="mt-1 accent-emerald-400">
-        <span>I understand ${BRAND} is an independent supplier, not affiliated with or authorized by OpenAI, Anthropic, Google or Microsoft.</span></label>
-      <div class="sm:col-span-2 flex flex-wrap items-center gap-4">
-        <button type="submit" class="btn-primary">Request quote (preview)</button>
-        <span class="text-xs text-slate-500">Not sent — form not wired up yet.</span>
-      </div>
+        <span>I understand ${BRAND} is an independent supplier, not affiliated with or authorized by OpenAI, Anthropic, Google, Microsoft or AWS.</span></label>
+      <div class="sm:col-span-2"><button type="submit" class="btn-primary">Prepare request</button></div>
     </form>
-    <div id="quote-out" class="hidden mt-6 rounded-lg border border-white/10 bg-black/30 p-4">
-      <div class="text-sm text-amber-200">Preview: nothing was sent. This is the summary the live form would send:</div>
-      <pre class="mt-3 whitespace-pre-wrap text-xs text-slate-300 font-mono"></pre>
+    <div id="quote-out" class="hidden mt-6 rounded-lg border border-emerald-400/30 bg-black/30 p-4">
+      <div class="text-sm text-emerald-200" id="quote-status">Your request is ready.</div>
+      <pre class="mt-3 max-h-72 overflow-auto whitespace-pre-wrap text-xs text-slate-300 font-mono"></pre>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <button type="button" id="copy" class="btn-ghost text-sm">Copy request</button>
+        <a href="${CONTACT.xUrl}" target="_blank" rel="noopener" class="btn-primary text-sm">Open @${CONTACT.xHandle} on X →</a>
+      </div>
     </div>
   </div>
 </section>
 <script>
 (() => {
-  const f = document.getElementById("quote"), out = document.getElementById("quote-out");
-  const p = new URLSearchParams(location.search).get("tier");
-  if (p && f.tier) f.tier.value = p;
+  const f = document.getElementById("quote"), out = document.getElementById("quote-out"), pre = out.querySelector("pre");
   f.addEventListener("submit", (e) => {
     e.preventDefault();
     if (!f.reportValidity()) return;
-    const d = new FormData(f), lines = [];
-    for (const k of new Set(d.keys())) lines.push(k + ": " + d.getAll(k).join(", "));
-    out.querySelector("pre").textContent = lines.join("\\n");
+    const d = new FormData(f), lines = ["Quote request — ${BRAND}"];
+    for (const k of new Set(d.keys())) if (k !== "ack") { const v = d.getAll(k).filter(Boolean).join(", "); if (v) lines.push(k + ": " + v); }
+    pre.textContent = lines.join("\\n");
     out.classList.remove("hidden");
     out.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+  document.getElementById("copy").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(pre.textContent); document.getElementById("quote-status").textContent = "Copied. Paste it into your message on X."; }
+    catch { document.getElementById("quote-status").textContent = "Select the text below and copy it manually."; }
   });
 })();
 </script>`;
 }
 
-// ---------- LEGAL PLACEHOLDERS ----------
+// ---------- LEGAL ----------
 export function legal(kind) {
   const docs = {
     terms: ["Terms of Service", [
-      ["Who we are", `${BRAND} (placeholder name) is operated by ${NTC("legal entity, registration number, address")}.`],
-      ["Independence", `${BRAND} is an independent supplier. We are not affiliated with, endorsed by, or authorized by OpenAI, Anthropic, Google or Microsoft. Your purchase gives you no rights from those companies.`],
-      ["Service", "Prepaid API access. GPT is supplied as official direct keys; Claude and Gemini via relay or pool, as stated per model on your quote."],
-      ["Capacity", "Each key has a contracted TPM/RPM per model, stated in your quote. Upstream provider limits also apply."],
-      ["Acceptable use & regions", `You must follow the usage policies of the model providers and applicable law. Region availability: ${NTC("supported regions / restricted regions")}`],
-      ["Suspension", NTC("what happens if an upstream key is suspended or revoked")],
-      ["Liability", NTC("limitation of liability — to be drafted by counsel")],
+      ["Who we are", `${BRAND} supplies prepaid API capacity to businesses. The contracting company and its registration details are stated in your quote and contract.`],
+      ["Independence", `${BRAND} is an independent supplier. We are not affiliated with, endorsed by, or authorized by OpenAI, Anthropic, Google, Microsoft, AWS or any other model provider. A purchase gives you no rights from those companies, including no resale rights.`],
+      ["Service and supply type", "We supply API access through the channel and supply type named in your quote (official key, official relay, pool or self-hosted). Different supply types carry different levels of stability; choose the one that fits your workload."],
+      ["Capacity", "Each key has a contracted TPM/RPM per model, stated in your quote. Upstream provider limits, outages and policy changes also apply and are outside our control."],
+      ["Acceptable use", "You must comply with applicable law and with the usage policies of the model providers. We may suspend keys used for abuse, illegal content or activity that puts the upstream channel at risk."],
+      ["Prices and billing", "Prices are a percentage of the model maker's official list price and follow official price changes. Billing is prepaid and usage is deducted from your balance. GPT, Claude and Gemini prices exclude tax (6% added when an invoice is issued); Chinese-model prices include 6% tax."],
+      ["Upstream changes", "If an upstream channel becomes unavailable, we will offer an alternative channel where possible or refund unused balance under our Refund & Balance Policy."],
+      ["Liability", "The service is provided as available. To the extent permitted by law, our liability is limited to the unused prepaid balance on your account. Your contract may contain additional terms, which take precedence."],
     ]],
     privacy: ["Privacy Policy", [
-      ["What we collect", "Contact and company details you give us, payment references, and per-request usage metadata (model, token counts, timestamps, key ID) needed for billing."],
-      ["Prompts and outputs", NTC("state whether prompts/outputs are logged or stored, and for how long")],
-      ["Sharing", "Requests are forwarded to the model provider that serves them. We do not sell personal data."],
-      ["Retention", NTC("retention periods")],
-      ["Contact", NTC("privacy contact email")],
+      ["What we collect", "Contact and company details you give us, payment references, and per-request usage metadata (model, token counts, timestamps, key ID) needed for billing and abuse prevention."],
+      ["Prompts and outputs", "We do not sell your prompts or outputs. Requests are forwarded to the upstream provider that serves them and are subject to that provider's data handling."],
+      ["Sharing", "We share data only with the upstream providers and payment partners needed to deliver the service, or where required by law."],
+      ["Retention", "Billing and usage records are kept as long as needed for accounting and legal obligations."],
+      ["Your choices", `To ask about, correct or delete your data, contact us via @${CONTACT.xHandle} on X.`],
     ]],
     refund: ["Refund & Balance Policy", [
-      ["Prepaid balance", "Top-ups by USDT or corporate bank transfer are credited to a prepaid balance. Usage is deducted per request at your contracted rates."],
-      ["Minimum top-up", NTC()],
-      ["Balance expiry", NTC()],
-      ["Refunds of unused balance", NTC("refund rule, fees, and timing")],
-      ["Service failure", NTC("credit or refund if contracted capacity is not delivered")],
-      ["Test credit", `Limited test credit is non-transferable and has no cash value. ${NTC("amount and conditions")}`],
+      ["Prepaid balance", "Top-ups by USDT or corporate bank transfer are credited to your prepaid balance. Usage is deducted per request at your contracted rates."],
+      ["Refunds of unused balance", "Unused prepaid balance is refundable on request. Bank, network or currency-conversion fees incurred on the refund may be deducted. Refunds are paid back by the original payment method where possible."],
+      ["Used balance", "Balance consumed by API usage is not refundable."],
+      ["Service problems", "If contracted capacity is not delivered or a channel becomes unavailable and no acceptable alternative is offered, the unused balance for that channel is refundable."],
+      ["Test credit", "Test credit has no cash value and cannot be refunded or transferred."],
+      ["How to request", `Contact us via @${CONTACT.xHandle} on X with your company name and account details.`],
     ]],
   };
   const [title, items] = docs[kind];
   return `
 <section class="mx-auto max-w-3xl px-5 pt-16 md:pt-24">
-  <div class="rounded-lg border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-sm text-amber-200">
-    <strong>Placeholder document.</strong> This page outlines topics only and is not a legal agreement. Final text to be drafted and reviewed by counsel before launch. ${NTC()}
-  </div>
-  <h1 class="mt-8 text-4xl font-semibold tracking-tight text-white">${title}</h1>
-  <p class="mt-2 text-sm text-slate-500">Last updated: ${NTC("date")}</p>
+  <h1 class="text-4xl font-semibold tracking-tight text-white">${title}</h1>
+  <p class="mt-2 text-sm text-slate-500">Last updated: ${CHECKED}. Your signed contract, if any, takes precedence over this page.</p>
   <div class="mt-10 space-y-8">
     ${items.map(([h, t], i) => `<div><h2 class="text-lg font-semibold text-white">${i + 1}. ${h}</h2><p class="mt-2 text-slate-400 leading-relaxed">${t}</p></div>`).join("")}
   </div>
@@ -401,4 +367,31 @@ export function legal(kind) {
 
 export function notFound() {
   return `<section class="mx-auto max-w-xl px-5 py-32 text-center"><h1 class="text-5xl font-semibold text-white">404</h1><p class="mt-4 text-slate-400">Page not found.</p><a href="/" class="btn-primary mt-8">Back home</a></section>`;
+}
+
+// ---------- BLOG ----------
+export function blogIndex(posts) {
+  return `
+<section class="mx-auto max-w-4xl px-5 pt-16 md:pt-24">
+  ${sectionHead("Blog", "Guides for API buyers", "Practical, sourced guides on API pricing, rate limits and supply types.", "h1")}
+  <div class="mt-10 space-y-5">${posts.map((p) => `
+    <a href="/blog/${p.slug}" class="block rounded-2xl border border-white/10 bg-white/[0.02] p-6 hover:border-emerald-400/40 transition">
+      <div class="text-xs text-slate-500">${p.date} · ${p.minutes} min read</div>
+      <h2 class="mt-2 text-xl font-semibold text-white">${p.title}</h2>
+      <p class="mt-2 text-sm text-slate-400">${p.description}</p>
+    </a>`).join("")}</div>
+</section>`;
+}
+
+export function article(p, others) {
+  return `
+<article class="mx-auto max-w-3xl px-5 pt-16 md:pt-20">
+  <a href="/blog" class="text-sm text-emerald-300 hover:text-emerald-200">← All articles</a>
+  <h1 class="mt-6 text-3xl md:text-5xl font-semibold tracking-tight text-white leading-tight">${p.title}</h1>
+  <div class="mt-4 text-sm text-slate-500">${p.date} · ${p.minutes} min read · Official prices checked ${CHECKED}</div>
+  <div class="prose-td mt-10">${p.html}</div>
+  <div class="mt-12 rounded-xl border border-white/10 bg-white/[0.02] p-5 text-sm text-slate-400">${BRAND} is an independent API supplier and is not affiliated with or authorized by any model provider named in this article. Prices and limits change; always confirm on the official pages linked above.</div>
+  <div class="mt-12"><h2 class="text-lg font-semibold text-white">More guides</h2><ul class="mt-4 space-y-2">${others.map((o) => `<li><a class="text-emerald-300 hover:text-emerald-200" href="/blog/${o.slug}">${o.title}</a></li>`).join("")}</ul></div>
+</article>
+${ctaBlock()}`;
 }
