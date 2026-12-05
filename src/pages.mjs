@@ -62,20 +62,18 @@ const taxNote = `<div class="rounded-xl border border-white/10 bg-white/[0.02] p
 // ---------- HOME ----------
 export function home(posts) {
   const board = [
-    ["GPT", "Azure OpenAI channel", ["relay", "key"], 0.40],
+    ["GPT", "Azure OpenAI channel", ["relay"], 0.40],
     ["GPT", "OpenAI official relay", ["relay"], 0.65],
     ["Claude", "AWS Bedrock relay", ["relay"], 0.65],
     ["Gemini", "Google Cloud relay", ["relay"], 0.45],
-    ["GPT", "OpenAI pool", ["pool"], 0.12],
-    ["Claude", "Claude Max capacity", ["pool"], 0.30],
   ];
   const supplyCards = ["key", "relay", "pool"].map((k) => card(`
       <div class="flex items-center justify-between gap-3"><h3 class="text-lg font-semibold text-white">${SUPPLY[k].label}</h3>${badge(k)}</div>
       <p class="mt-3 text-sm text-slate-400 leading-relaxed">${SUPPLY[k].desc}</p>
       <ul class="mt-5 space-y-2 text-sm text-slate-300">${({
-        key: ["Available on the Azure OpenAI channel and selected Chinese models", "Typically for larger volumes", "Usage billed from your prepaid balance"],
+        key: ["Available on selected Chinese-model channels", "Typically for larger volumes", "Usage billed from your prepaid balance"],
         relay: ["GPT (Azure, OpenAI), Claude (AWS Bedrock), Gemini (Google Cloud)", "OpenAI-compatible and native endpoints", "Contracted TPM/RPM per model"],
-        pool: ["GPT pool from 12%, Claude Max capacity at 30%", "Best for cost-sensitive or batch workloads", "More variability than official channels"],
+        pool: ["Used on some Chinese-model channels", "Best for cost-sensitive or batch workloads", "More variability than official channels"],
       })[k].map((p) => `<li class="flex gap-2"><span class="text-emerald-400">✓</span><span>${p}</span></li>`).join("")}</ul>`, k === "key" ? "!border-emerald-400/40 !bg-emerald-400/[0.04]" : "")).join("");
 
   const vendorsOverview = VENDORS.map((v) => `
@@ -100,7 +98,7 @@ export function home(posts) {
 
   const faqs = [
     ["What is the difference between an official key, an official relay and a pool?", `An <strong>official key</strong> is issued on the official platform (for example an Azure OpenAI resource key) and handed to you. An <strong>official relay</strong> forwards your requests to the official API or cloud endpoint through our gateway. A <strong>pool</strong> spreads your traffic over shared accounts or subscription-plan capacity. Every channel on our price list states which one it is. <a class="underline" href="/blog/official-api-key-vs-relay-vs-pool">Read the full guide</a>.`],
-    ["Why are your prices below the official list price?", "Our rates reflect the channel: cloud-platform capacity (Azure, AWS Bedrock, Google Cloud), volume purchasing, and pooled capacity for the lowest tiers. Lower prices usually mean more variability, which is why we label the supply type of every channel instead of hiding it."],
+    ["Why are your prices below the official list price?", "Our rates reflect the channel: cloud-platform capacity (Azure, AWS Bedrock, Google Cloud) and volume purchasing. We label the supply type of every channel instead of hiding it."],
     ["Are you an OpenAI, Anthropic or Google partner?", `No. ${BRAND} is an independent supplier and is not affiliated with, endorsed by, or authorized by OpenAI, Anthropic, Google, Microsoft or AWS. Buying from us does not give you resale rights from those companies.`],
     ["Is there a TPM or RPM limit?", "Yes — every channel has limits. We agree a contracted TPM/RPM per model in your quote and put it in writing. Upstream provider limits also apply."],
     ["Which regions can you serve?", "Tell us where your requests originate when you ask for a quote. We confirm availability for your region and use case before you pay."],
@@ -124,7 +122,7 @@ export function home(posts) {
     <div>
       <span class="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-300"><span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>Supply type stated for every channel</span>
       <h1 class="mt-6 text-4xl md:text-6xl font-semibold tracking-tight text-white leading-[1.05]">GPT official channels from <span class="bg-gradient-to-r from-emerald-300 to-cyan-300 bg-clip-text text-transparent">40% of list price.</span></h1>
-      <p class="mt-6 text-lg text-slate-400 leading-relaxed max-w-xl">Claude and Gemini too: Claude via AWS Bedrock relay from 65%, Gemini via Google Cloud relay at 45%. Pool capacity from 12% when cost matters most. Prepaid by USDT or corporate bank transfer.</p>
+      <p class="mt-6 text-lg text-slate-400 leading-relaxed max-w-xl">Claude and Gemini too: Claude via AWS Bedrock relay from 65%, Gemini via Google Cloud relay at 45%. Prepaid by USDT or corporate bank transfer.</p>
       <div class="mt-8 flex flex-wrap gap-3"><a href="/contact" class="btn-primary">Get a quote →</a><a href="/pricing" class="btn-ghost">See all prices</a></div>
       <p class="mt-5 text-xs text-slate-500">Independent supplier — not affiliated with or authorized by OpenAI, Anthropic or Google. Limited test credit for qualified business buyers.</p>
     </div>

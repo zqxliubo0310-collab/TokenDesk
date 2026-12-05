@@ -17,7 +17,7 @@ const home = P.home(posts);
 const out = [
   ["index.html", "/", `${BRAND} — GPT official channels from 40% of list price · Claude & Gemini API`, "Prepaid GPT, Claude and Gemini API capacity for businesses: Azure OpenAI channel from 40% of list, Claude via AWS Bedrock relay, Gemini via Google Cloud relay. USDT or corporate bank transfer.", home.html,
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: home.faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: strip(a) } })) }],
-  ["pricing.html", "/pricing", `API pricing by channel: GPT, Claude, Gemini — ${BRAND}`, `GPT from 12% (pool) and 40% (Azure OpenAI channel), Claude from 30%, Gemini 45% of official list price. Per-model prices, supply type stated. Checked ${CHECKED}.`, P.pricing()],
+  ["pricing.html", "/pricing", `API pricing by channel: GPT, Claude, Gemini — ${BRAND}`, `GPT from 40% (Azure OpenAI channel) and 65% (OpenAI official relay), Claude from 65%, Gemini 45% of official list price. Per-model prices, supply type stated. Checked ${CHECKED}.`, P.pricing()],
   ["chinese-models.html", "/chinese-models", `Chinese model APIs: DeepSeek, Kimi, GLM, Qwen, Seedance, Wan — ${BRAND}`, "DeepSeek V4, Kimi K3, GLM-5.3, Qwen MAX, Seedance and Wan3 through Volcano Engine, Alibaba Cloud, Zhipu and Moonshot channels, from 35% of list price.", P.chinese()],
   ["contact.html", "/contact", `Get a quote — ${BRAND}`, "Request a written quote for GPT, Claude, Gemini or Chinese-model API capacity. Prepaid by USDT or corporate bank transfer.", P.contact()],
   ["blog.html", "/blog", `Blog: guides for AI API buyers — ${BRAND}`, "Sourced guides on OpenAI, Claude and Gemini API pricing, rate limits and supply types.", P.blogIndex(posts)],

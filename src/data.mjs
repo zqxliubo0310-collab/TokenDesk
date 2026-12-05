@@ -31,9 +31,8 @@ export const VENDORS = [
   {
     id: "gpt", name: "OpenAI GPT", source: "openai", sourceName: "OpenAI API pricing",
     channels: [
-      { id: "az", internal: "AZ官转", label: "Azure OpenAI channel", supply: ["relay", "key"], pct: 0.40, covers: "Full GPT text family + gpt-image-2", note: "Official relay; a dedicated key can be issued." },
+      { id: "az", internal: "AZ官转", label: "Azure OpenAI channel", supply: ["relay"], pct: 0.40, covers: "Full GPT text family + gpt-image-2", note: "Official relay to Azure OpenAI." },
       { id: "oai", internal: "OpenAI官转", label: "OpenAI official relay", supply: ["relay"], pct: 0.65, covers: "Full GPT text family + gpt-image-2 / 2.5", note: "Requests forwarded to OpenAI's API." },
-      { id: "pool", internal: "OpenAI资源池", label: "OpenAI pool", supply: ["pool"], pct: 0.12, covers: "gpt-5.4, gpt-5.5, gpt-5.6 (luna / sol / terra), gpt-6 text family, gpt-image-2", note: "Bills input, output and cache reads. gpt-image-2: n=1, max 1254×1254." },
     ],
     models: [
       { id: "gpt-6.2-astra", in: 8, out: 40, cache: 0.4 },
@@ -47,7 +46,7 @@ export const VENDORS = [
       { id: "gpt-5.6-luna", in: 0.2, out: 1.2, cache: 0.02 },
       { id: "gpt-5.5", in: 5, out: 30, cache: 0.5, note: "<272K context" },
       { id: "gpt-5.4", in: 2.5, out: 15, cache: 0.25, note: "<272K context" },
-      { id: "gpt-image-2", in: 8, out: 30, cache: 2, note: "image tokens", only: ["az", "oai", "pool"] },
+      { id: "gpt-image-2", in: 8, out: 30, cache: 2, note: "image tokens", only: ["az", "oai"] },
       { id: "gpt-image-2.5", in: 8, out: 30, cache: 2, note: "image tokens (sunburst / flare)", only: ["oai"] },
     ],
     footnote: "Official list = OpenAI Standard processing, short-context rates. Cached-input tokens are billed at the same percentage of their official rate.",
@@ -57,13 +56,12 @@ export const VENDORS = [
     channels: [
       { id: "bra", internal: "AWS官转", label: "AWS Bedrock relay — channel A", supply: ["relay"], pct: 0.65, covers: "All Claude models except Fable 5 / 5.1", note: "Suitable for coding agents." },
       { id: "brb", internal: "AWSB官转", label: "AWS Bedrock relay — channel B", supply: ["relay"], pct: 0.70, covers: "All Claude models and versions", note: "Suitable for coding agents." },
-      { id: "max", internal: "Anthropic CCMAX", label: "Claude Max capacity", supply: ["pool"], pct: 0.30, covers: "Sonnet 4.6, Opus 4.6 / 4.7 / 4.8, Sonnet 5, Opus 5, Fable 5 / 5.1", note: "Pooled subscription-plan capacity. Fable 5 / 5.1 in limited quantity." },
     ],
     models: [
       { id: "Claude Opus 5", in: 5, out: 25, cache: 0.5 },
       { id: "Claude Sonnet 5", in: 2, out: 10, cache: 0.2 },
-      { id: "Claude Fable 5.1", in: 10, out: 50, cache: 0.25, only: ["brb", "max"], note: "limited" },
-      { id: "Claude Fable 5", in: 10, out: 50, cache: 1, only: ["brb", "max"], note: "limited" },
+      { id: "Claude Fable 5.1", in: 10, out: 50, cache: 0.25, only: ["brb"], note: "limited" },
+      { id: "Claude Fable 5", in: 10, out: 50, cache: 1, only: ["brb"], note: "limited" },
       { id: "Claude Opus 4.8", in: 5, out: 25, cache: 0.5 },
       { id: "Claude Opus 4.7", in: 5, out: 25, cache: 0.5 },
       { id: "Claude Opus 4.6", in: 5, out: 25, cache: 0.5 },
