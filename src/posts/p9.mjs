@@ -29,7 +29,7 @@ export default {
 <li>Is prompt caching passed through to the upstream?</li>
 <li>Are cache-write and cache-hit tokens billed at the same % of Anthropic's list as ordinary input?</li>
 </ul>
-<p>On TokenDesk's Claude channels (AWS Bedrock relay), caching is supported and billed at the same percentage of the official rate. See <a href="/pricing#claude">Claude pricing</a> and our longer <a href="/blog/claude-api-pricing-2026">Claude pricing guide</a>.</p>
+<p>On TokenDesk's Claude AWS Bedrock official-relay channels, caching is supported and billed at the same percentage of the official rate. See <a href="/pricing#claude">Claude pricing</a> and our longer <a href="/blog/claude-api-pricing-2026">Claude pricing guide</a>.</p>
 
 <h2>Pointing Claude Code at a relay</h2>
 <p>Exact env var names change with agent versions, but the pattern is always:</p>
@@ -51,7 +51,7 @@ export default {
 <p>Do not rely on “no limit” marketing. Every upstream has limits; good suppliers put contracted capacity in writing. See <a href="/blog/openai-api-rate-limits-usage-tiers">rate limits explained</a> for how OpenAI and Azure tiers work when your agents also call GPT.</p>
 
 <h2>Claude on Bedrock vs Claude on the Anthropic API</h2>
-<p>TokenDesk's public Claude channels are <strong>AWS Bedrock relays</strong>. Anthropic's own pricing page notes that Bedrock and Google Cloud have their own price lists, and that regional endpoints can carry a premium over global ones. When we say “65% of list”, we mean 65% of Anthropic's published Claude API base rates unless your quote states otherwise. If you need a specific Bedrock region or data-residency setup, say so in the quote — it can change both availability and price.</p>
+<p>TokenDesk's public Claude channels include <strong>AWS Bedrock official relays</strong> at 65% and 70% of Anthropic's published Claude API base rates, an <strong>Anthropic enterprise-subscription official relay</strong> at 85%, and an <strong>Anthropic ccmax official relay</strong> at 30%, unless your quote states otherwise. Anthropic's own pricing page notes that Bedrock and Google Cloud have their own price lists, and that regional endpoints can carry a premium over global ones. If you need a specific Bedrock region or data-residency setup, say so in the quote — it can change both availability and price.</p>
 <h2>Common integration mistakes</h2>
 <ul>
 <li><strong>Wrong model id.</strong> Agents sometimes default to an old Sonnet or Opus id. Use the ids in your welcome message.</li>

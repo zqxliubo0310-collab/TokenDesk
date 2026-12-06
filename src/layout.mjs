@@ -3,8 +3,10 @@ import { BRAND, SITE_URL, CONTACT } from "./data.mjs";
 const NAV = [
   ["/pricing", "Pricing"],
   ["/models", "Models"],
+  ["/chinese-models", "CN models"],
   ["/docs", "Docs"],
   ["/enterprise", "Enterprise"],
+  ["/resellers", "Resellers"],
   ["/blog", "Blog"],
   ["/faq", "FAQ"],
 ];
@@ -13,9 +15,50 @@ export const DISCLAIMER = `${BRAND} is an independent supplier. We are not affil
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
-export function page({ title, description, path, body, type = "website", jsonld = null, lang = "en" }) {
+function organizationLd() {
+  const org = {
+    "@type": "Organization",
+    "@id": `${SITE_URL}/#organization`,
+    name: BRAND,
+    url: SITE_URL,
+    logo: `${SITE_URL}/favicon.svg`,
+  };
+  if (CONTACT.email) org.email = CONTACT.email;
+  if (CONTACT.xUrl) org.sameAs = [CONTACT.xUrl];
+  return org;
+}
+
+/** Strip page-level @context so we can nest under a shared @graph. */
+function asGraphNodes(jsonld) {
+  if (!jsonld) return [];
+  const list = Array.isArray(jsonld) ? jsonld : [jsonld];
+  return list.map((node) => {
+    if (!node || typeof node !== "object") return node;
+    const { "@context": _ctx, ...rest } = node;
+    return rest;
+  });
+}
+
+export function page({ title, description, path, body, type = "website", jsonld = null, lang = "en", altUrls = null }) {
   const url = SITE_URL + (path === "/" ? "/" : path);
   const nav = NAV.map(([href, label]) => `<a href="${href}" class="text-sm text-slate-300 hover:text-white transition whitespace-nowrap">${label}</a>`).join("");
+  const ogLocale = String(lang).toLowerCase().startsWith("zh") ? "zh_CN" : "en_US";
+
+  const hreflangTags = altUrls
+    ? Object.entries(altUrls)
+        .map(([hreflang, href]) => {
+          const abs = href.startsWith("http") ? href : SITE_URL + (href === "/" ? "/" : href);
+          return `<link rel="alternate" hreflang="${esc(hreflang)}" href="${abs}">`;
+        })
+        .join("\n")
+    : "";
+
+  const graph = [organizationLd(), ...asGraphNodes(jsonld)];
+  const schemaScript = `<script type="application/ld+json">${JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": graph,
+  }).replace(/</g, "\\u003c")}</script>`;
+
   return `<!doctype html>
 <html lang="${lang}" class="scroll-smooth">
 <head>
@@ -24,7 +67,9 @@ export function page({ title, description, path, body, type = "website", jsonld 
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${url}">
+${hreflangTags ? hreflangTags + "\n" : ""}<link rel="alternate" type="text/plain" title="LLMs.txt" href="${SITE_URL}/llms.txt">
 <meta property="og:type" content="${type}">
+<meta property="og:locale" content="${ogLocale}">
 <meta property="og:site_name" content="${BRAND}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
@@ -38,19 +83,19 @@ export function page({ title, description, path, body, type = "website", jsonld 
 <link rel="stylesheet" href="/styles.css">
 <meta name="google-site-verification" content="ZJZIjrzjG-TNIhk6ngLUqfFr3UtDx_d5n5FzO9z4zAU">
 <meta name="msvalidate.01" content="B6C6438DDA7235AAF2E848E08DB87F0D">
-${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>` : ""}
+${schemaScript}
 </head>
 <body class="bg-[#070a12] text-slate-200 antialiased font-sans">
 <header class="sticky top-0 z-40 backdrop-blur bg-[#070a12]/85 border-b border-white/5">
-  <div class="mx-auto max-w-6xl px-5 h-16 flex items-center justify-between gap-6">
-    <a href="/" class="flex items-center gap-2 font-semibold text-white">
+  <div class="mx-auto max-w-6xl px-5 h-16 flex items-center justify-between gap-4 md:gap-6">
+    <a href="/" class="flex items-center gap-2 font-semibold text-white shrink-0">
       <span class="grid place-items-center h-8 w-8 rounded-lg bg-gradient-to-br from-emerald-400 to-cyan-500 text-[#04110c] text-sm font-bold">TD</span>
       <span>${BRAND}</span>
     </a>
-    <nav class="hidden md:flex items-center gap-7">${nav}</nav>
-    <a href="/contact" class="btn-primary text-sm">Get a quote</a>
+    <nav class="hidden md:flex items-center gap-5 lg:gap-6" aria-label="Primary">${nav}</nav>
+    <a href="/contact" class="btn-primary text-sm shrink-0">Get a quote</a>
   </div>
-  <nav class="md:hidden flex gap-5 overflow-x-auto px-5 pb-3 -mt-1">${nav}</nav>
+  <nav class="md:hidden flex gap-5 overflow-x-auto px-5 pb-3 -mt-1" aria-label="Mobile">${nav}</nav>
 </header>
 <main>
 ${body}

@@ -86,7 +86,7 @@ export default {
 <h2>Paying less than list</h2>
 <p>Beyond caching and batch, the other route is buying capacity below list from a supplier. Know what you are buying:</p>
 <ul>
-<li><strong>Official relay via AWS Bedrock</strong> — the real model served by AWS, forwarded through the supplier's gateway. On our <a href="/pricing#claude">Claude price list</a> these channels are 65% and 70% of Anthropic's list price.</li>
+<li><strong>Official relay via AWS Bedrock</strong> — the real model served by AWS, forwarded through the supplier's gateway. On our <a href="/pricing#claude">Claude price list</a> the AWS Bedrock official-relay channels are 65% and 70% of Anthropic's list price; we also list an Anthropic enterprise-subscription official relay at 85% and a ccmax official relay at 30%.</li>
 <li><strong>Pooled plan capacity</strong> — traffic spread across subscription-plan capacity. Much cheaper (30% of list on our price list) but more variable, and the newest models may be limited.</li>
 </ul>
 <p>Read <a href="/blog/official-api-key-vs-relay-vs-pool">official key vs relay vs pool</a> for the trade-offs, then <a href="/contact">request a quote</a> with your model mix and peak TPM.</p>

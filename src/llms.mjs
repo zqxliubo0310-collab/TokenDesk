@@ -1,0 +1,145 @@
+import { BRAND, SITE_URL, CHECKED, CONTACT, SOURCES, SUPPLY, VENDORS, CN_MODELS, fmt, pctOf } from "./data.mjs";
+import { listOverseasModels, modelSlug } from "./models-catalog.mjs";
+
+/** Concise directory for AI crawlers. Real data only. */
+export function buildLlmsTxt() {
+  const lines = [];
+  const p = (...xs) => lines.push(...xs);
+
+  p(`# ${BRAND}`);
+  p("");
+  p(`> Independent B2B prepaid API capacity supplier for GPT, Claude, Gemini, and leading Chinese AI models. Every channel states its supply type (Official key, Official relay, Pool, or Self-hosted). Not affiliated with, endorsed by, or authorized by OpenAI, Anthropic, Google, Microsoft, AWS, or other model providers.`);
+  p("");
+  p(`- Website: ${SITE_URL}/`);
+  p(`- Official list prices checked: ${CHECKED}`);
+  p(`- Payment: prepaid USDT or corporate bank transfer (unused balance refundable per policy)`);
+  p(`- Tax: GPT, Claude, and Gemini rates exclude tax (+6% if an invoice is required); Chinese-model rates include 6% tax.`);
+  p(`- Contact: ${CONTACT.email}${CONTACT.xUrl ? ` | X: ${CONTACT.xUrl}` : ""}`);
+  p(`- Full per-model rates: ${SITE_URL}/llms-full.txt`);
+  p("");
+
+  p(`## Core pages`);
+  p("");
+  for (const [label, path] of [
+    ["Pricing", "/pricing"],
+    ["Models catalog", "/models"],
+    ["Chinese models", "/chinese-models"],
+    ["GPT / Claude / Gemini hubs", "/gpt-api"],
+    ["Get a quote", "/contact"],
+    ["Enterprise", "/enterprise"],
+    ["Resellers", "/resellers"],
+    ["Docs", "/docs"],
+    ["Pay with USDT", "/pay-with-usdt"],
+    ["Pay by bank transfer", "/pay-with-bank-transfer"],
+    ["Supply types", "/compare/supply-types"],
+    ["Chinese landing", "/zh"],
+    ["About", "/about"],
+    ["FAQ", "/faq"],
+  ]) p(`- [${label}](${SITE_URL}${path})`);
+  p("");
+
+  p(`## Overseas channel rates (% of official list; excl. tax)`);
+  p("");
+  for (const v of VENDORS) {
+    for (const c of v.channels) {
+      p(`- **${v.name} — ${c.label}** (${c.supply.map((s) => SUPPLY[s].label).join(", ")}): **${pctOf(c.pct)}** — ${c.covers}`);
+    }
+  }
+  p("");
+
+  p(`## Chinese-model channels (prices include 6% tax)`);
+  p("");
+  p(`Prepaid access to the Chinese models we list (DeepSeek, Kimi, GLM, Qwen, Seedance, Wan) via TokenDesk channels. Pay with USDT or corporate/international bank transfer. Teams that prefer not to open each Chinese cloud account themselves can request a quote — we do not claim to bypass any provider's own Terms of Service.`);
+  p("");
+  const seen = new Set();
+  for (const m of CN_MODELS) {
+    const key = `${m.vendor}|${m.model}|${m.channel}|${m.pct}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    p(`- **${m.vendor} ${m.model}** via ${m.channel} (${SUPPLY[m.supply].label}): **${pctOf(m.pct)}**${m.note ? ` — ${m.note}` : ""}`);
+  }
+  p("");
+
+  p(`## Supply types`);
+  p("");
+  for (const k of Object.keys(SUPPLY)) p(`- ${SUPPLY[k].label}: ${SUPPLY[k].desc}`);
+  p("");
+
+  p(`## Notes`);
+  p("");
+  p(`- Do not invent official partnerships, SLA, uptime, SOC2, reviews, Azure tier quotas, or a public API hostname.`);
+  p(`- Base URL and key are issued after prepay. Peak TPM/RPM are contracted per quote.`);
+  p(`- Sitemap: ${SITE_URL}/sitemap.xml`);
+  p("");
+
+  return lines.join("\n");
+}
+
+/** Full per-model official vs channel USD rates (overseas catalog). */
+export function buildLlmsFullTxt() {
+  const lines = [];
+  const p = (...xs) => lines.push(...xs);
+
+  p(buildLlmsTxt().trimEnd());
+  p("");
+  p("---");
+  p("");
+  p(`## Per-model token pricing (USD per 1M tokens)`);
+  p("");
+  p(`Overseas catalog below excludes tax (+6% if invoice). Official lists checked ${CHECKED}.`);
+  p("");
+
+  for (const v of VENDORS) {
+    p(`### ${v.name}`);
+    p(`Source: ${SOURCES[v.source] || v.sourceName}`);
+    p(`Channels: ${v.channels.map((c) => `${c.label} ${pctOf(c.pct)} (${c.supply.map((s) => SUPPLY[s].label).join(", ")})`).join(" · ")}`);
+    p(v.footnote);
+    p("");
+    p(`| Model | Official In/Out` + (v.models.some((m) => m.cache != null) ? "/Cache" : "") + ` | ${BRAND} channels | Page |`);
+    p(`| --- | --- | --- | --- |`);
+    for (const m of v.models) {
+      const channels = v.channels.filter((c) => !m.only || m.only.includes(c.id));
+      const official = m.cache != null
+        ? `${fmt(m.in)} / ${fmt(m.out)} / ${fmt(m.cache)}`
+        : `${fmt(m.in)} / ${fmt(m.out)}`;
+      const rates = channels.map((c) => {
+        let s = `${c.label}: ${fmt(m.in * c.pct)}/${fmt(m.out * c.pct)}`;
+        if (m.cache != null) s += `/${fmt(m.cache * c.pct)}`;
+        return s;
+      }).join("; ");
+      const slug = modelSlug(m.id);
+      p(`| \`${m.id}\` | ${official} | ${rates} | ${SITE_URL}/models/${slug} |`);
+    }
+    p("");
+  }
+
+  p(`## Chinese models`);
+  p("");
+  p(`Chinese-model rows publish % of list (tax included), not a separate USD official in/out table in this catalog. See ${SITE_URL}/chinese-models.`);
+  p("");
+
+  return lines.join("\n");
+}
+
+export function buildRobotsTxt() {
+  return `User-agent: *
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: ${SITE_URL}/sitemap.xml
+`;
+}
