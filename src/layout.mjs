@@ -2,6 +2,7 @@ import { BRAND, SITE_URL, CONTACT } from "./data.mjs";
 
 const NAV = [
   ["/pricing", "Pricing"],
+  ["/models", "Models"],
   ["/docs", "Docs"],
   ["/enterprise", "Enterprise"],
   ["/blog", "Blog"],
@@ -12,11 +13,11 @@ export const DISCLAIMER = `${BRAND} is an independent supplier. We are not affil
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
-export function page({ title, description, path, body, type = "website", jsonld = null }) {
+export function page({ title, description, path, body, type = "website", jsonld = null, lang = "en" }) {
   const url = SITE_URL + (path === "/" ? "/" : path);
   const nav = NAV.map(([href, label]) => `<a href="${href}" class="text-sm text-slate-300 hover:text-white transition whitespace-nowrap">${label}</a>`).join("");
   return `<!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="${lang}" class="scroll-smooth">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -65,10 +66,13 @@ ${body}
       <div class="text-xs uppercase tracking-wider text-slate-500">Site</div>
       <ul class="mt-3 space-y-2 text-sm">
         <li><a class="text-slate-300 hover:text-white" href="/pricing">Pricing</a></li>
+        <li><a class="text-slate-300 hover:text-white" href="/models">Models</a></li>
         <li><a class="text-slate-300 hover:text-white" href="/docs">Docs</a></li>
         <li><a class="text-slate-300 hover:text-white" href="/enterprise">Enterprise</a></li>
         <li><a class="text-slate-300 hover:text-white" href="/resellers">Resellers</a></li>
         <li><a class="text-slate-300 hover:text-white" href="/chinese-models">Chinese models</a></li>
+        <li><a class="text-slate-300 hover:text-white" href="/about">About</a></li>
+        <li><a class="text-slate-300 hover:text-white" href="/zh">中文</a></li>
         <li><a class="text-slate-300 hover:text-white" href="/blog">Blog</a></li>
         <li><a class="text-slate-300 hover:text-white" href="/faq">FAQ</a></li>
         <li><a class="text-slate-300 hover:text-white" href="/contact">Get a quote</a></li>

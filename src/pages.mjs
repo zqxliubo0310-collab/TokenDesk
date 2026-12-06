@@ -1,7 +1,7 @@
 import { BRAND, CHECKED, SITE_URL, SOURCES, SUPPLY, VENDORS, CN_MODELS, CONTACT, fmt, pctOf } from "./data.mjs";
 
-const badge = (k) => `<span class="${SUPPLY[k].cls}">${SUPPLY[k].label}</span>`;
-const badges = (arr) => arr.map(badge).join(" ");
+export const badge = (k) => `<span class="${SUPPLY[k].cls}">${SUPPLY[k].label}</span>`;
+export const badges = (arr) => arr.map(badge).join(" ");
 
 export const sectionHead = (eyebrow, title, sub = "", h = "h2") => `
   <div class="max-w-2xl">
@@ -13,7 +13,7 @@ export const sectionHead = (eyebrow, title, sub = "", h = "h2") => `
 const card = (inner, extra = "") => `<div class="rounded-2xl border border-white/10 bg-white/[0.02] p-6 ${extra}">${inner}</div>`;
 
 // ---- vendor blocks ----
-function channelTable(v) {
+export function channelTable(v) {
   return `
   <div class="overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.02]">
     <table class="w-full min-w-[680px] text-sm">
@@ -32,7 +32,7 @@ function channelTable(v) {
   </div>`;
 }
 
-function modelTable(v, limit) {
+export function modelTable(v, limit) {
   const models = limit ? v.models.slice(0, limit) : v.models;
   const head = v.channels.map((c) => `<th class="px-3 py-3 font-medium text-right whitespace-nowrap">${c.label.replace(/ — /, "<br>")}<div class="normal-case tracking-normal text-emerald-300/80">${pctOf(c.pct)}</div></th>`).join("");
   const rows = models.map((m) => {
@@ -455,7 +455,11 @@ export function docsHome() {
     ].map(([t,d],i)=>`<li class="rounded-2xl border border-white/10 bg-white/[0.02] p-6"><div class="font-mono text-sm text-emerald-400">0${i+1}</div><h2 class="mt-2 text-lg font-semibold text-white">${t}</h2><p class="mt-2 text-sm text-slate-400 leading-relaxed">${d}</p></li>`).join("")}
   </ol>
   <div class="mt-12 grid gap-4 sm:grid-cols-2">
+    <a href="/docs/quickstart" class="rounded-2xl border border-white/10 bg-white/[0.02] p-6 hover:border-emerald-400/40 transition"><div class="text-xs text-emerald-400 uppercase tracking-wider">Guide</div><div class="mt-2 font-semibold text-white">Quickstart</div><p class="mt-2 text-sm text-slate-400">Quote → prepay → first successful call.</p></a>
     <a href="/docs/openai-compatible" class="rounded-2xl border border-white/10 bg-white/[0.02] p-6 hover:border-emerald-400/40 transition"><div class="text-xs text-emerald-400 uppercase tracking-wider">Guide</div><div class="mt-2 font-semibold text-white">OpenAI-compatible setup</div><p class="mt-2 text-sm text-slate-400">Base URL, key, model ids, curl and Python examples.</p></a>
+    <a href="/docs/claude-code" class="rounded-2xl border border-white/10 bg-white/[0.02] p-6 hover:border-emerald-400/40 transition"><div class="text-xs text-emerald-400 uppercase tracking-wider">Guide</div><div class="mt-2 font-semibold text-white">Claude Code</div><p class="mt-2 text-sm text-slate-400">Point Claude Code at a prepaid Claude channel.</p></a>
+    <a href="/docs/cursor" class="rounded-2xl border border-white/10 bg-white/[0.02] p-6 hover:border-emerald-400/40 transition"><div class="text-xs text-emerald-400 uppercase tracking-wider">Guide</div><div class="mt-2 font-semibold text-white">Cursor</div><p class="mt-2 text-sm text-slate-400">Custom OpenAI-compatible base URL in Cursor.</p></a>
+    <a href="/docs/codex" class="rounded-2xl border border-white/10 bg-white/[0.02] p-6 hover:border-emerald-400/40 transition"><div class="text-xs text-emerald-400 uppercase tracking-wider">Guide</div><div class="mt-2 font-semibold text-white">Codex CLI</div><p class="mt-2 text-sm text-slate-400">Wire Codex to a prepaid GPT channel.</p></a>
     <a href="/docs/verify-model" class="rounded-2xl border border-white/10 bg-white/[0.02] p-6 hover:border-emerald-400/40 transition"><div class="text-xs text-emerald-400 uppercase tracking-wider">Guide</div><div class="mt-2 font-semibold text-white">Verify the model</div><p class="mt-2 text-sm text-slate-400">How to check the upstream is what you paid for.</p></a>
     <a href="/pricing" class="rounded-2xl border border-white/10 bg-white/[0.02] p-6 hover:border-emerald-400/40 transition"><div class="text-xs text-emerald-400 uppercase tracking-wider">Reference</div><div class="mt-2 font-semibold text-white">Pricing by channel</div><p class="mt-2 text-sm text-slate-400">% of list and per-model prices.</p></a>
     <a href="/faq" class="rounded-2xl border border-white/10 bg-white/[0.02] p-6 hover:border-emerald-400/40 transition"><div class="text-xs text-emerald-400 uppercase tracking-wider">Reference</div><div class="mt-2 font-semibold text-white">FAQ</div><p class="mt-2 text-sm text-slate-400">Supply types, limits, payment, refunds.</p></a>
