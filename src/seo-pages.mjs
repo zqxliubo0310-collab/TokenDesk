@@ -1,0 +1,738 @@
+import { BRAND, CHECKED, SOURCES, SUPPLY, VENDORS, CONTACT, pctOf } from "./data.mjs";
+import { sectionHead, ctaBlock, channelTable, modelTable, badge, badges } from "./pages.mjs";
+
+const vendor = (id) => VENDORS.find((v) => v.id === id);
+
+const faqBlock = (items) => items.map(([q, a]) => `
+  <details class="group rounded-xl border border-white/10 bg-white/[0.02] px-5 py-4 open:bg-white/[0.04]">
+    <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-white">${q}<span class="text-slate-500 transition group-open:rotate-45 text-xl leading-none">+</span></summary>
+    <p class="mt-3 text-sm text-slate-400 leading-relaxed">${a}</p>
+  </details>`).join("");
+
+const secondaryCta = (href, label) =>
+  `<div class="mt-8 flex flex-wrap gap-3"><a href="/contact" class="btn-primary">Get a quote →</a><a href="${href}" class="btn-ghost">${label}</a></div>`;
+
+const linkCard = (href, eyebrow, title, blurb) =>
+  `<a href="${href}" class="rounded-2xl border border-white/10 bg-white/[0.02] p-6 hover:border-emerald-400/40 transition"><div class="text-xs text-emerald-400 uppercase tracking-wider">${eyebrow}</div><h3 class="mt-2 font-semibold text-white">${title}</h3><p class="mt-2 text-sm text-slate-400">${blurb}</p></a>`;
+
+const proseWrap = (inner) => `<div class="prose-td mt-8">${inner}</div>`;
+
+// ---------- 1. GPT API ----------
+export function gptApi() {
+  const v = vendor("gpt");
+  return `
+<section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
+  ${sectionHead("GPT API", "GPT API channels for B2B teams", `Prepaid GPT capacity through labelled channels. Azure OpenAI channel from ${pctOf(v.channels[0].pct)} of list; OpenAI official relay from ${pctOf(v.channels[1].pct)}. Supply type is stated on every row — we are not affiliated with OpenAI or Microsoft.`, "h1")}
+  ${secondaryCta("/pricing", "Full pricing tables")}
+</section>
+
+<section class="mx-auto max-w-6xl px-5 pt-16">
+  ${sectionHead("What you get", "Prepaid GPT capacity, not a self-serve marketplace")}
+  <div class="mt-8 grid gap-5 md:grid-cols-3">
+    ${[
+      ["Written quote", "Channel, % of list, contracted TPM/RPM and minimum top-up are confirmed before you pay."],
+      ["Key + base URL", "Issued after USDT or corporate bank transfer. Point OpenAI-compatible clients at the base URL."],
+      ["Supply labelled", "Every channel shows Official key, Official relay or Pool — no vague “official partnership” claims."],
+    ].map(([t,d]) => `<div class="rounded-2xl border border-white/10 bg-white/[0.02] p-6"><h3 class="font-semibold text-white">${t}</h3><p class="mt-2 text-sm text-slate-400 leading-relaxed">${d}</p></div>`).join("")}
+  </div>
+</section>
+
+<section class="mx-auto max-w-6xl px-5 pt-16">
+  <h2 class="text-2xl md:text-3xl font-semibold text-white">GPT channels</h2>
+  <p class="mt-3 text-slate-400 max-w-2xl">Rates are a fixed percentage of <a class="underline text-emerald-300" href="${SOURCES.openai}" rel="noopener" target="_blank">OpenAI's published list</a>. Checked ${CHECKED}. Tax and invoice notes are on <a class="underline text-emerald-300" href="/pricing">Pricing</a>.</p>
+  <div class="mt-6">${channelTable(v)}</div>
+  <h3 class="mt-10 text-lg font-semibold text-white">Sample per-model prices</h3>
+  <div class="mt-4">${modelTable(v, 6)}</div>
+  <p class="mt-4 text-sm text-slate-500">Full model list and footnotes: <a class="underline text-emerald-300" href="/pricing#gpt">/pricing#gpt</a>. Deeper channel write-up: <a class="underline text-emerald-300" href="/blog/gpt-api-pricing-by-channel-2026">GPT API pricing by channel</a>.</p>
+</section>
+
+<section class="mx-auto max-w-6xl px-5 pt-16">
+  ${sectionHead("Billing", "Prepaid USDT or corporate bank transfer")}
+  <div class="mt-8 grid gap-5 md:grid-cols-2">
+    <div class="rounded-2xl border border-white/10 bg-white/[0.02] p-6"><h3 class="font-semibold text-white">How billing works</h3><p class="mt-2 text-sm text-slate-400 leading-relaxed">You prepay a balance. Usage deducts at the contracted rate. Unused balance follows the <a class="underline text-emerald-300" href="/refund">Refund &amp; Balance Policy</a>. Details: <a class="underline text-emerald-300" href="/pay-with-usdt">Pay with USDT</a> · <a class="underline text-emerald-300" href="/pay-with-bank-transfer">Bank transfer</a>.</p></div>
+    <div class="rounded-2xl border border-white/10 bg-white/[0.02] p-6"><h3 class="font-semibold text-white">Setup</h3><p class="mt-2 text-sm text-slate-400 leading-relaxed">Channels speak OpenAI Chat Completions. After prepay you receive a base URL, key and model ids. See <a class="underline text-emerald-300" href="/docs/openai-compatible">OpenAI-compatible setup</a> and <a class="underline text-emerald-300" href="/docs/quickstart">Quickstart</a>.</p></div>
+  </div>
+</section>
+
+<section class="mx-auto max-w-6xl px-5 pt-16">
+  ${sectionHead("Who it fits", "Teams that already know their model mix")}
+  <ul class="mt-6 list-disc pl-6 space-y-2 text-slate-400 text-sm max-w-3xl">
+    <li>Product and agent teams that want GPT at a contracted % of list without card billing.</li>
+    <li>Buyers comparing Azure OpenAI vs OpenAI API paths — see <a class="underline text-emerald-300" href="/compare/azure-openai">Azure OpenAI comparison</a>.</li>
+    <li>Coding tools that take a custom base URL (Cursor, Codex) — <a class="underline text-emerald-300" href="/use-cases/ai-coding-tools">AI coding tools use case</a>.</li>
+  </ul>
+</section>
+
+<section class="mx-auto max-w-3xl px-5 pt-16">
+  ${sectionHead("FAQ", "GPT channel questions")}
+  <div class="mt-8 space-y-3">${faqBlock([
+    ["Are you an official OpenAI partner?", `No. ${BRAND} is an independent supplier. Channels are labelled Official key or Official relay. See the footer disclaimer.`],
+    ["What does Official relay mean here?", "We forward your requests to Azure OpenAI or OpenAI's API. You call our gateway with the key we issue after prepay."],
+    ["Do you publish TPM/RPM on this page?", "No. Peak TPM/RPM are contracted per quote. Ask for the capacity you need on the contact form."],
+    ["Can I verify the model before scaling?", `Yes — run the checklist on <a class="underline text-emerald-300" href="/verify">/verify</a> and <a class="underline text-emerald-300" href="/docs/verify-model">/docs/verify-model</a>.`],
+  ])}</div>
+</section>
+${ctaBlock()}`;
+}
+
+// ---------- 2. Claude API ----------
+export function claudeApi() {
+  const v = vendor("claude");
+  return `
+<section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
+  ${sectionHead("Claude API", "Claude API channels for B2B", `Prepaid Claude capacity via AWS Bedrock relays from ${pctOf(v.channels[0].pct)}–${pctOf(v.channels[1].pct)} of Anthropic list. Supply type: Official relay. ${BRAND} is not affiliated with Anthropic or AWS.`, "h1")}
+  ${secondaryCta("/pricing", "Full Claude pricing")}
+</section>
+
+<section class="mx-auto max-w-6xl px-5 pt-16">
+  <h2 class="text-2xl md:text-3xl font-semibold text-white">Claude channels</h2>
+  <p class="mt-3 text-slate-400 max-w-2xl">Percentages of <a class="underline text-emerald-300" href="${SOURCES.anthropic}" rel="noopener" target="_blank">Anthropic's published Claude API rates</a>. Checked ${CHECKED}.</p>
+  <div class="mt-6">${channelTable(v)}</div>
+  <h3 class="mt-10 text-lg font-semibold text-white">Sample per-model prices</h3>
+  <div class="mt-4">${modelTable(v, 6)}</div>
+  <p class="mt-4 text-sm text-slate-500">Full tables: <a class="underline text-emerald-300" href="/pricing#claude">/pricing#claude</a> · Guide: <a class="underline text-emerald-300" href="/blog/claude-api-pricing-2026">Claude API pricing 2026</a>.</p>
+</section>
+
+<section class="mx-auto max-w-6xl px-5 pt-16">
+  <div class="grid gap-5 md:grid-cols-2">
+    ${linkCard("/docs/claude-code", "Docs", "Claude Code setup", "Point Claude Code at a prepaid Bedrock-relay channel after you receive key and base URL.")}
+    ${linkCard("/verify", "Trust", "Verify before you scale", "Confirm model id and quality against an official baseline before large top-ups.")}
+  </div>
+</section>
+
+<section class="mx-auto max-w-3xl px-5 pt-16">
+  ${sectionHead("FAQ", "Claude channel questions")}
+  <div class="mt-8 space-y-3">${faqBlock([
+    ["Is this an Anthropic partnership?", `No. Channels are Official relay to AWS Bedrock. ${BRAND} does not claim endorsement by Anthropic or AWS.`],
+    ["Why Bedrock relay?", "Both listed channels forward to AWS Bedrock. Channel A and B differ in coverage and % of list — see the table above."],
+    ["Does prompt caching apply?", "Where the upstream supports it, cache hits and writes are billed at the same percentage of their official rate. Confirm on your quote."],
+  ])}</div>
+</section>
+${ctaBlock()}`;
+}
+
+// ---------- 3. Gemini API ----------
+export function geminiApi() {
+  const v = vendor("gemini");
+  return `
+<section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
+  ${sectionHead("Gemini API", "Gemini API channels for B2B", `Prepaid Gemini capacity via Google Cloud relay at ${pctOf(v.channels[0].pct)} of Google's published list. Supply type: Official relay. ${BRAND} is not affiliated with Google.`, "h1")}
+  ${secondaryCta("/pricing", "Full Gemini pricing")}
+</section>
+
+<section class="mx-auto max-w-6xl px-5 pt-16">
+  <h2 class="text-2xl md:text-3xl font-semibold text-white">Gemini channel</h2>
+  <p class="mt-3 text-slate-400 max-w-2xl">Rates as a percentage of the <a class="underline text-emerald-300" href="${SOURCES.google}" rel="noopener" target="_blank">Gemini Developer API paid-tier list</a>. Google Cloud (Vertex) bases can differ; your quote states which base is used. Checked ${CHECKED}.</p>
+  <div class="mt-6">${channelTable(v)}</div>
+  <h3 class="mt-10 text-lg font-semibold text-white">Sample per-model prices</h3>
+  <div class="mt-4">${modelTable(v, 6)}</div>
+  <p class="mt-4 text-sm text-slate-500">Image models (Nano Banana) are included in the channel coverage — see <a class="underline text-emerald-300" href="/blog/gemini-nano-banana-api-pricing">Gemini Nano Banana API pricing</a> and <a class="underline text-emerald-300" href="/pricing#gemini">/pricing#gemini</a>.</p>
+</section>
+
+<section class="mx-auto max-w-6xl px-5 pt-16">
+  <div class="grid gap-5 md:grid-cols-2">
+    <div class="rounded-2xl border border-white/10 bg-white/[0.02] p-6"><h3 class="font-semibold text-white">Billing</h3><p class="mt-2 text-sm text-slate-400 leading-relaxed">Prepaid by USDT or corporate bank transfer. Usage deducts from balance. No self-serve card checkout on this site.</p></div>
+    <div class="rounded-2xl border border-white/10 bg-white/[0.02] p-6"><h3 class="font-semibold text-white">Setup</h3><p class="mt-2 text-sm text-slate-400 leading-relaxed">After prepay you receive a base URL, key and model ids. Use OpenAI-compatible clients where your quote says they are supported, or the shape documented in your welcome note. <a class="underline text-emerald-300" href="/docs/quickstart">Quickstart</a>.</p></div>
+  </div>
+</section>
+
+<section class="mx-auto max-w-3xl px-5 pt-16">
+  ${sectionHead("FAQ", "Gemini channel questions")}
+  <div class="mt-8 space-y-3">${faqBlock([
+    ["Are you a Google Cloud partner?", `No. This is an Official relay channel. ${BRAND} is independent of Google.`],
+    ["Do image models use the same %?", "Yes — the channel % applies to listed text and image models. Output image tokens are priced from Google's list at that percentage."],
+  ])}</div>
+</section>
+${ctaBlock()}`;
+}
+
+// ---------- 4. Models index ----------
+export function modelsIndex() {
+  return `
+<section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
+  ${sectionHead("Models", "Models and channels index", "Families we sell today. Live rates live on Pricing — this page is a map, not a 700-model farm.", "h1")}
+  ${secondaryCta("/pricing", "See live rates")}
+</section>
+
+<section class="mx-auto max-w-6xl px-5 pt-12">
+  <div class="grid gap-5 md:grid-cols-2">
+    ${linkCard("/gpt-api", "Family", "OpenAI GPT", `Azure OpenAI channel from ${pctOf(vendor("gpt").channels[0].pct)} · OpenAI official relay from ${pctOf(vendor("gpt").channels[1].pct)}. Both Official relay.`)}
+    ${linkCard("/claude-api", "Family", "Anthropic Claude", `AWS Bedrock relays from ${pctOf(vendor("claude").channels[0].pct)}–${pctOf(vendor("claude").channels[1].pct)}. Official relay.`)}
+    ${linkCard("/gemini-api", "Family", "Google Gemini", `Google Cloud relay at ${pctOf(vendor("gemini").channels[0].pct)} of list, including Nano Banana image models. Official relay.`)}
+    ${linkCard("/chinese-models", "Family", "Chinese models", "DeepSeek, Kimi, GLM, Qwen, Seedance, Wan — Official key, Official relay, Pool or Self-hosted, labelled per row.")}
+  </div>
+</section>
+
+<section class="mx-auto max-w-3xl px-5 pt-16">
+  ${sectionHead("Request a model", "If it is not listed")}
+  ${proseWrap(`<p>Tell us the model id, expected monthly volume and peak TPM/RPM on the <a href="/contact">quote form</a>. We only list families we can actually supply. We do not invent catalogue size.</p>
+  <p>Before you buy at scale, read <a href="/compare/supply-types">official key vs relay vs pool</a> and run <a href="/verify">verification</a>.</p>`)}
+</section>
+${ctaBlock()}`;
+}
+
+// ---------- 5. Supply types ----------
+export function compareSupplyTypes() {
+  const cols = [
+    ["Official key", "key", "A key issued on the official platform (for example an Azure OpenAI resource key) and handed to you.", "When you need the key itself and accept platform account rules."],
+    ["Official relay", "relay", "We forward your requests to the official API or cloud endpoint. You call our gateway.", "When you want contracted % of list with a single prepaid balance."],
+    ["Pool", "pool", "Shared capacity across many accounts or subscription plans behind one gateway.", "Cost-sensitive or bursty workloads that tolerate more variability."],
+  ];
+  return `
+<section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
+  ${sectionHead("Compare", "Official key vs relay vs pool", "Three supply types buyers meet when shopping for GPT, Claude or Gemini API access. Pick the type that matches your risk and ops model — none is “zero risk”.", "h1")}
+</section>
+
+<section class="mx-auto max-w-6xl px-5 pt-12">
+  <div class="grid gap-5 lg:grid-cols-3">
+    ${cols.map(([title, k, desc, fits]) => `
+      <div class="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
+        <div>${badge(k)}</div>
+        <h2 class="mt-4 text-xl font-semibold text-white">${title}</h2>
+        <p class="mt-3 text-sm text-slate-400 leading-relaxed">${desc}</p>
+        <p class="mt-4 text-sm text-slate-300"><span class="text-slate-500">Fits:</span> ${fits}</p>
+      </div>`).join("")}
+  </div>
+</section>
+
+<section class="mx-auto max-w-3xl px-5 pt-16">
+  ${sectionHead("What TokenDesk sells", "Honest labelling")}
+  ${proseWrap(`<p>Overseas GPT, Claude and Gemini channels on this site are <strong>Official relay</strong> unless a quote says otherwise. Some Chinese-model rows are Official key, Pool or Self-hosted — see <a href="/chinese-models">Chinese models</a>.</p>
+  <p>We do not claim partnership with OpenAI, Anthropic, Google, Microsoft or AWS. Buying here does not grant you resale rights from those companies.</p>
+  <p>Full narrative guide: <a href="/blog/official-api-key-vs-relay-vs-pool">Official API key vs relay vs pool</a>. Next step: <a href="/verify">verify the model</a> before you scale.</p>`)}
+</section>
+${ctaBlock()}`;
+}
+
+// ---------- 6. OpenRouter compare ----------
+export function compareOpenrouter() {
+  return `
+<section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
+  ${sectionHead("Compare", "OpenRouter alternative for B2B", `${BRAND} is an independent prepaid supplier — not a clone of OpenRouter and not affiliated with it. Use this page when you need USDT or corporate bank transfer, written quotes and labelled supply types.`, "h1")}
+  ${secondaryCta("/pricing", "Our channel rates")}
+</section>
+
+<section class="mx-auto max-w-6xl px-5 pt-12">
+  <h2 class="text-2xl font-semibold text-white">When an alternative is justified</h2>
+  <ul class="mt-6 list-disc pl-6 space-y-2 text-slate-400 text-sm max-w-3xl">
+    <li>Finance requires prepaid USDT or corporate wire instead of card/credits alone.</li>
+    <li>You want a written quote with contracted TPM/RPM and a named supply type.</li>
+    <li>Procurement needs invoice notes and a single B2B contact path.</li>
+  </ul>
+</section>
+
+<section class="mx-auto max-w-6xl px-5 pt-12">
+  <h2 class="text-2xl font-semibold text-white">Criteria to compare</h2>
+  <div class="mt-6 overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.02]">
+    <table class="w-full min-w-[640px] text-sm">
+      <thead class="text-left text-xs uppercase tracking-wider text-slate-400"><tr>
+        <th class="py-3 pl-4 pr-3 font-medium">Criterion</th>
+        <th class="px-3 py-3 font-medium">What to ask any supplier</th>
+        <th class="px-3 py-3 pr-4 font-medium">${BRAND}</th>
+      </tr></thead>
+      <tbody>
+        ${[
+          ["Billing", "Pay-as-you-go, credits, or prepaid balance?", "Prepaid balance only (USDT or bank transfer)."],
+          ["Supply type", "Official key, relay, or pool — labelled?", "Labelled per channel; overseas hubs are Official relay."],
+          ["Payment", "Card, crypto, wire, invoice?", "USDT and corporate bank transfer; quote first."],
+          ["Support", "Ticket only or named B2B contact?", "Quote form + email + X; written channel terms."],
+          ["Migration", "Can clients keep OpenAI SDK shape?", "OpenAI-compatible base URL after prepay."],
+        ].map(([a,b,c]) => `<tr class="border-t border-white/5 align-top"><td class="py-3 pl-4 pr-3 text-white font-medium">${a}</td><td class="px-3 py-3 text-slate-400">${b}</td><td class="px-3 py-3 pr-4 text-slate-300">${c}</td></tr>`).join("")}
+      </tbody>
+    </table>
+  </div>
+  <p class="mt-4 text-sm text-slate-500">We do not invent OpenRouter fee schedules here. Check OpenRouter's own pricing page for current numbers before you decide.</p>
+</section>
+
+<section class="mx-auto max-w-3xl px-5 pt-16">
+  ${sectionHead("Migration", "Change base URL after quote")}
+  ${proseWrap(`<p>After you prepay, point your OpenAI-compatible client at the base URL and key we issue. Steps: <a href="/docs/quickstart">Quickstart</a> · <a href="/docs/openai-compatible">OpenAI-compatible setup</a>.</p>
+  <p><strong>When to stay on OpenRouter:</strong> if pay-as-you-go credits, multi-provider routing UI, or their feature set already fits — switching is optional.</p>
+  <p>Longer write-up: <a href="/blog/openrouter-alternative-for-b2b">OpenRouter alternative for B2B</a>.</p>`)}
+</section>
+${ctaBlock()}`;
+}
+
+// ---------- 7. Azure OpenAI compare ----------
+export function compareAzureOpenai() {
+  return `
+<section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
+  ${sectionHead("Compare", "Azure OpenAI vs OpenAI API", `Buyers often choose between Azure OpenAI resources and OpenAI platform keys. ${BRAND} offers an Azure OpenAI channel as an Official relay option — we are not a Microsoft partner.`, "h1")}
+  ${secondaryCta("/gpt-api", "GPT channel hub")}
+</section>
+
+<section class="mx-auto max-w-6xl px-5 pt-12">
+  <div class="overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.02]">
+    <table class="w-full min-w-[640px] text-sm">
+      <thead class="text-left text-xs uppercase tracking-wider text-slate-400"><tr>
+        <th class="py-3 pl-4 pr-3 font-medium">Topic</th>
+        <th class="px-3 py-3 font-medium">Azure OpenAI path</th>
+        <th class="px-3 py-3 pr-4 font-medium">OpenAI API path</th>
+      </tr></thead>
+      <tbody>
+        ${[
+          ["Billing surface", "Azure subscription / resource metering", "OpenAI platform prepaid or pay-as-you-go"],
+          ["Regions & compliance", "Azure region and enterprise controls", "OpenAI platform policies and regions"],
+          ["Keys", "Azure resource keys / Entra setups", "OpenAI API keys"],
+          [`${BRAND} channel`, `Azure OpenAI channel · ${badge("relay")} · ${pctOf(vendor("gpt").channels[0].pct)} of list`, `OpenAI official relay · ${badge("relay")} · ${pctOf(vendor("gpt").channels[1].pct)} of list`],
+        ].map(([a,b,c]) => `<tr class="border-t border-white/5 align-top"><td class="py-3 pl-4 pr-3 text-white font-medium">${a}</td><td class="px-3 py-3 text-slate-400">${b}</td><td class="px-3 py-3 pr-4 text-slate-400">${c}</td></tr>`).join("")}
+      </tbody>
+    </table>
+  </div>
+  <p class="mt-6 text-sm text-slate-400 max-w-3xl">Neither path is “official partnership with ${BRAND}”. Pick based on your finance, region and model needs. Deeper article: <a class="underline text-emerald-300" href="/blog/azure-openai-vs-openai-api">Azure OpenAI vs OpenAI API</a>.</p>
+</section>
+${ctaBlock()}`;
+}
+
+// ---------- 8. Buyers checklist ----------
+export function compareBuyersChecklist() {
+  const points = [
+    ["Supply type labelled", "Official key, Official relay, or Pool — written on the quote.", "Every channel on Pricing and family hubs shows a supply badge."],
+    ["Independence disclaimer", "No fake “official partner” claims.", "Footer disclaimer on every page; same wording in Terms."],
+    ["% of list transparent", "Know the base list and the percentage.", "Tables cite official list sources; % shown per channel."],
+    ["TPM/RPM contracted", "Do not assume public unlimited capacity.", "We only state contracted or quoted figures — ask on the form."],
+    ["Payment fit", "USDT / wire / invoice vs card-only.", "Prepaid USDT or corporate bank transfer."],
+    ["Verify before scale", "Side-by-side against an official baseline.", "See /verify and /docs/verify-model; test credit for qualified buyers."],
+    ["Refund / unused balance", "Written policy before large top-ups.", "Refund & Balance Policy is public."],
+    ["Key hygiene", "Per-customer keys and spend caps if you resell.", "Reseller page covers per-key caps."],
+    ["Model id stability", "No silent swaps on the wire.", "Checklist asks you to assert the returned model field."],
+    ["Invoice / tax notes", "Know whether tax is included.", "Overseas catalog excludes tax; CN includes 6% where noted."],
+    ["Support path", "Named contact for outages and top-ups.", "Email, X, and the quote form."],
+    ["Red flags", "Guaranteed SLA with no contract; “zero compliance risk”; fake reviews.", "We publish no fake testimonials or SLA on marketing pages."],
+  ];
+  return `
+<section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
+  ${sectionHead("Checklist", "Cheap API alternative — buyer due diligence", "Twelve checks before you move GPT/Claude/Gemini spend to any reseller or relay — including us. Buyer-first, not a brochure.", "h1")}
+  ${secondaryCta("/pricing", "Compare our rates")}
+</section>
+
+<section class="mx-auto max-w-4xl px-5 pt-12">
+  <ol class="space-y-4">
+    ${points.map(([t, ask, us], i) => `
+      <li class="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
+        <div class="font-mono text-sm text-emerald-400">${String(i + 1).padStart(2, "0")}</div>
+        <h2 class="mt-2 text-lg font-semibold text-white">${t}</h2>
+        <p class="mt-2 text-sm text-slate-400"><span class="text-slate-500">Ask:</span> ${ask}</p>
+        <p class="mt-1 text-sm text-slate-300"><span class="text-slate-500">${BRAND}:</span> ${us}</p>
+      </li>`).join("")}
+  </ol>
+  <p class="mt-8 text-sm text-slate-500">Expanded narrative: <a class="underline text-emerald-300" href="/blog/cheap-openai-api-alternative-checklist">Cheap OpenAI API alternative checklist</a>.</p>
+</section>
+${ctaBlock()}`;
+}
+
+// ---------- 9. Pay USDT ----------
+export function payWithUsdt() {
+  return `
+<section class="mx-auto max-w-3xl px-5 pt-16 md:pt-24">
+  ${sectionHead("Payment", "Pay for AI API capacity with USDT", "Prepaid USDT for GPT, Claude, Gemini and Chinese-model channels. Chain and address are confirmed on your written quote — we do not publish a fixed chain list here.", "h1")}
+  ${secondaryCta("/contact", "Request a USDT quote")}
+</section>
+
+<section class="mx-auto max-w-3xl px-5 pt-12">
+  ${proseWrap(`
+    <h2>Who this is for</h2>
+    <p>Teams that settle API spend in USDT instead of cards — common for overseas ops, agencies and prepaid wholesale.</p>
+    <h2>Prepaid flow</h2>
+    <ol>
+      <li>Submit the <a href="/contact">quote form</a> with models, supply type, volume and peak TPM/RPM.</li>
+      <li>Receive a written quote: channel, % of list, capacity, minimum top-up and USDT payment instructions.</li>
+      <li>Transfer USDT as instructed. Do not send to addresses from third-party pages.</li>
+      <li>Receive API key, base URL and model ids. Start with the <a href="/docs/quickstart">quickstart</a>.</li>
+    </ol>
+    <h2>What you receive</h2>
+    <p>A prepaid balance on the agreed channel(s). Usage deducts at the contracted rate. Unused balance follows the <a href="/refund">Refund &amp; Balance Policy</a>.</p>
+    <p>Longer guide: <a href="/blog/pay-for-openai-api-with-usdt">Pay for OpenAI API with USDT</a>. Corporate wire option: <a href="/pay-with-bank-transfer">Pay by bank transfer</a>.</p>
+  `)}
+</section>
+${ctaBlock()}`;
+}
+
+// ---------- 10. Bank transfer ----------
+export function payWithBankTransfer() {
+  return `
+<section class="mx-auto max-w-3xl px-5 pt-16 md:pt-24">
+  ${sectionHead("Payment", "Pay by corporate bank transfer", "对公转账 / corporate wire for prepaid API capacity. Bank details are issued on the quote — this page never lists account numbers.", "h1")}
+  ${secondaryCta("/contact", "Request a bank-transfer quote")}
+</section>
+
+<section class="mx-auto max-w-3xl px-5 pt-12">
+  ${proseWrap(`
+    <h2>Prepaid corporate flow</h2>
+    <ol>
+      <li>Send models, monthly volume, peak TPM/RPM, invoice entity and tax needs via <a href="/contact">contact</a>.</li>
+      <li>We reply with channel, % of list, minimum top-up and wire instructions for your entity.</li>
+      <li>After funds clear, we issue key + base URL and activate the balance.</li>
+    </ol>
+    <h2>Invoice / tax</h2>
+    <p>Overseas catalog prices exclude tax; Chinese-model pages note where 6% tax is included. Your quote states the tax treatment for the invoice you need. See <a href="/pricing">Pricing</a> notes.</p>
+    <h2>FAQ</h2>
+  `)}
+  <div class="mt-6 space-y-3">${faqBlock([
+    ["Can I get banking details from this page?", "No. Account details are only on your written quote to reduce fraud."],
+    ["Is USDT still available?", `Yes — see <a class="underline text-emerald-300" href="/pay-with-usdt">Pay with USDT</a>.`],
+    ["Refunds?", `Unused prepaid balance follows the <a class="underline text-emerald-300" href="/refund">Refund &amp; Balance Policy</a>.`],
+  ])}</div>
+</section>
+${ctaBlock()}`;
+}
+
+// ---------- 11. Wholesale ----------
+export function wholesale() {
+  return `
+<section class="mx-auto max-w-3xl px-5 pt-16 md:pt-24">
+  ${sectionHead("Wholesale", "Wholesale / volume prepaid API", "Volume is quoted, not sold from a public tier table. Tell us spend and peak capacity; we reply with channel mix and minimum top-up.", "h1")}
+  ${secondaryCta("/enterprise", "Enterprise offer page")}
+</section>
+
+<section class="mx-auto max-w-3xl px-5 pt-12">
+  ${proseWrap(`
+    <h2>How volume works</h2>
+    <p>There is no self-serve “tier 1 / tier 2” price ladder on this site. Wholesale means a prepaid quote sized to your monthly token spend and peak TPM/RPM across GPT, Claude, Gemini and/or Chinese models.</p>
+    <h2>Spend structure</h2>
+    <ul>
+      <li>One or more channels with labelled supply types.</li>
+      <li>Prepaid balance; top-ups by USDT or corporate bank transfer.</li>
+      <li>Optional per-key caps if you are a platform — see <a href="/resellers">Resellers</a>.</li>
+    </ul>
+    <h2>Related</h2>
+    <p><a href="/procurement">Procurement process</a> · <a href="/enterprise">Enterprise</a> · <a href="/pricing">Pricing</a></p>
+  `)}
+</section>
+${ctaBlock()}`;
+}
+
+// ---------- 12. Procurement ----------
+export function procurement() {
+  return `
+<section class="mx-auto max-w-3xl px-5 pt-16 md:pt-24">
+  ${sectionHead("Procurement", "LLM API procurement for teams", "A buyer-side process page: how teams evaluate supply type, payment and documents before moving production traffic. Pair with the <a class='underline text-emerald-300' href='/enterprise'>Enterprise</a> offer page.", "h1")}
+  ${secondaryCta("/contact", "Start a quote")}
+</section>
+
+<section class="mx-auto max-w-3xl px-5 pt-12">
+  ${proseWrap(`
+    <h2>Buyer steps</h2>
+    <ol>
+      <li>Lock model mix and peak TPM/RPM from real traffic, not guesses.</li>
+      <li>Decide supply type: <a href="/compare/supply-types">official key vs relay vs pool</a>.</li>
+      <li>Run a verification window: <a href="/verify">/verify</a>.</li>
+      <li>Choose payment: <a href="/pay-with-usdt">USDT</a> or <a href="/pay-with-bank-transfer">bank transfer</a>.</li>
+      <li>Request a written quote via <a href="/contact">/contact</a>.</li>
+    </ol>
+    <h2>Documents you get</h2>
+    <p>Written channel terms, % of list, contracted capacity, payment instructions and — when requested — invoice paperwork. We do not publish fake SOC2 or uptime certificates on marketing pages.</p>
+    <h2>Supply-type diligence</h2>
+    <p>Use the <a href="/compare/buyers-checklist">buyers checklist</a>. Reject any seller who cannot label Official key / Official relay / Pool.</p>
+  `)}
+</section>
+${ctaBlock()}`;
+}
+
+// ---------- 13. Verify ----------
+export function verifyPage() {
+  return `
+<section class="mx-auto max-w-3xl px-5 pt-16 md:pt-24">
+  ${sectionHead("Trust", "Verify the model before you scale", `Prove the upstream matches what you paid for — on any supplier, including ${BRAND}. We encourage third-party baselines. No fake uptime or SLA claims on this page.`, "h1")}
+  ${secondaryCta("/docs/verify-model", "One-hour checklist")}
+</section>
+
+<section class="mx-auto max-w-3xl px-5 pt-12">
+  ${proseWrap(`
+    <h2>Why verify</h2>
+    <p>Relay and pool channels can look identical in a SDK until quality or the returned <code>model</code> field drifts. An hour of checks beats a month of silent downgrades.</p>
+    <h2>What to check</h2>
+    <ul>
+      <li><strong>Model id</strong> — request and response agree; no silent swap.</li>
+      <li><strong>Side-by-side</strong> — same prompts vs a small official account baseline.</li>
+      <li><strong>Fingerprints</strong> — tasks where a weaker model fails (hard reasoning, strict JSON).</li>
+      <li><strong>Load</strong> — ramp toward your real peak TPM/RPM; record errors and latency.</li>
+      <li><strong>Bill</strong> — reconcile token counts to the contracted rate.</li>
+    </ul>
+    <p>Step-by-step: <a href="/docs/verify-model">/docs/verify-model</a>. Supply-type context: <a href="/compare/supply-types">/compare/supply-types</a>. Ask for limited test credit on the <a href="/contact">quote form</a> if you are a qualified business buyer.</p>
+  `)}
+</section>
+${ctaBlock()}`;
+}
+
+// ---------- 14. Quickstart ----------
+export function docsQuickstart() {
+  return `
+<section class="mx-auto max-w-3xl px-5 pt-16 md:pt-24">
+  <a href="/docs" class="text-sm text-emerald-300 hover:text-emerald-200">← Docs</a>
+  <h1 class="mt-6 text-3xl md:text-5xl font-semibold tracking-tight text-white">Quickstart: quote → first call</h1>
+  <p class="mt-4 text-slate-400 leading-relaxed">Prerequisites: a prepaid ${BRAND} key and base URL issued after your quote. Placeholders below are not a public hostname — use the values in your welcome message.</p>
+</section>
+
+<section class="mx-auto max-w-3xl px-5 pt-10">
+  <ol class="space-y-6">
+    ${[
+      ["Get a quote", `Submit <a class="underline text-emerald-300" href="/contact">/contact</a> with models, supply type, volume, peak TPM/RPM and payment method.`],
+      ["Prepay", "USDT or corporate bank transfer per the written instructions."],
+      ["Save credentials", "Store <code class=\"text-emerald-200\">YOUR_API_KEY</code> and <code class=\"text-emerald-200\">https://BASE_URL/v1</code> like passwords."],
+      ["First call", `Use curl or the OpenAI SDK — copy from <a class="underline text-emerald-300" href="/docs/openai-compatible">OpenAI-compatible setup</a>.`],
+      ["Verify", `Confirm the returned model field: <a class="underline text-emerald-300" href="/docs/verify-model">verify checklist</a>.`],
+    ].map(([t,d],i)=>`<li class="rounded-2xl border border-white/10 bg-white/[0.02] p-6"><div class="font-mono text-sm text-emerald-400">0${i+1}</div><h2 class="mt-2 text-lg font-semibold text-white">${t}</h2><p class="mt-2 text-sm text-slate-400 leading-relaxed">${d}</p></li>`).join("")}
+  </ol>
+  <pre class="mt-10 overflow-x-auto rounded-xl border border-white/10 bg-black/40 p-4 text-sm text-emerald-100 font-mono">export OPENAI_API_KEY="YOUR_API_KEY"
+export OPENAI_BASE_URL="https://BASE_URL/v1"
+
+curl "$OPENAI_BASE_URL/chat/completions" \\
+  -H "Authorization: Bearer $OPENAI_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{"model":"MODEL_ID_FROM_QUOTE","messages":[{"role":"user","content":"ping"}]}'</pre>
+  <p class="mt-6 text-sm text-slate-500">Tool-specific: <a class="underline text-emerald-300" href="/docs/claude-code">Claude Code</a> · <a class="underline text-emerald-300" href="/docs/cursor">Cursor</a> · <a class="underline text-emerald-300" href="/docs/codex">Codex</a>.</p>
+</section>
+${ctaBlock()}`;
+}
+
+// ---------- 15. Claude Code ----------
+export function docsClaudeCode() {
+  return `
+<section class="mx-auto max-w-3xl px-5 pt-16 md:pt-24">
+  <a href="/docs" class="text-sm text-emerald-300 hover:text-emerald-200">← Docs</a>
+  <h1 class="mt-6 text-3xl md:text-5xl font-semibold tracking-tight text-white">Claude Code setup</h1>
+  <p class="mt-4 text-slate-400 leading-relaxed">Point Claude Code at a prepaid Claude channel after you receive a key and base URL. ${BRAND} is not affiliated with Anthropic. Variable names can change with Claude Code releases — prefer the tool's current docs and the values on your quote.</p>
+</section>
+
+<section class="mx-auto max-w-3xl px-5 pt-10">
+  ${proseWrap(`
+    <h2>Prerequisites</h2>
+    <ul>
+      <li>Prepaid Claude channel (Bedrock relay) agreed on your quote.</li>
+      <li><code>YOUR_API_KEY</code> and <code>https://BASE_URL</code> from the welcome message.</li>
+      <li>Claude Code installed per Anthropic's instructions.</li>
+    </ul>
+    <h2>Configure</h2>
+    <p>Set the environment variables your Claude Code build expects for a custom API endpoint and key to the placeholders above. Example shape (adjust names to match your installed version):</p>
+  `)}
+  <pre class="mt-4 overflow-x-auto rounded-xl border border-white/10 bg-black/40 p-4 text-sm text-emerald-100 font-mono"># Example — confirm exact names in Claude Code docs for your version
+export ANTHROPIC_API_KEY="YOUR_API_KEY"
+export ANTHROPIC_BASE_URL="https://BASE_URL"</pre>
+  ${proseWrap(`
+    <h2>Verify</h2>
+    <p>Run a short coding task, confirm the model id on the wire, then follow <a href="/docs/verify-model">verify-model</a>. Channel rates: <a href="/claude-api">/claude-api</a>. Narrative guide: <a href="/blog/claude-code-api-setup-cheaper">Claude Code with a cheaper Claude channel</a>.</p>
+  `)}
+</section>
+${ctaBlock()}`;
+}
+
+// ---------- 16. Cursor ----------
+export function docsCursor() {
+  return `
+<section class="mx-auto max-w-3xl px-5 pt-16 md:pt-24">
+  <a href="/docs" class="text-sm text-emerald-300 hover:text-emerald-200">← Docs</a>
+  <h1 class="mt-6 text-3xl md:text-5xl font-semibold tracking-tight text-white">Cursor custom API setup</h1>
+  <p class="mt-4 text-slate-400 leading-relaxed">Use Cursor's OpenAI-compatible / custom base URL settings with a prepaid ${BRAND} key. We are not affiliated with Cursor or OpenAI. UI labels change between Cursor versions — match the fields you see to the placeholders below.</p>
+</section>
+
+<section class="mx-auto max-w-3xl px-5 pt-10">
+  ${proseWrap(`
+    <h2>Prerequisites</h2>
+    <ul>
+      <li>Prepaid channel and <code>YOUR_API_KEY</code> + <code>https://BASE_URL/v1</code> from your quote.</li>
+      <li>Cursor build that allows a custom OpenAI-compatible endpoint.</li>
+    </ul>
+    <h2>Configure</h2>
+    <ol>
+      <li>Open Cursor settings for Models / OpenAI / custom API.</li>
+      <li>Paste the base URL and API key from your welcome message (not from this page).</li>
+      <li>Select or type the <code>MODEL_ID_FROM_QUOTE</code> your channel exposes.</li>
+    </ol>
+    <h2>Minimal check</h2>
+    <p>Send a one-line chat. Confirm HTTP success and that the returned model matches. Then run <a href="/docs/verify-model">verification</a> before production. Also see <a href="/docs/openai-compatible">OpenAI-compatible setup</a> and <a href="/use-cases/ai-coding-tools">AI coding tools</a>.</p>
+  `)}
+</section>
+${ctaBlock()}`;
+}
+
+// ---------- 17. Codex ----------
+export function docsCodex() {
+  return `
+<section class="mx-auto max-w-3xl px-5 pt-16 md:pt-24">
+  <a href="/docs" class="text-sm text-emerald-300 hover:text-emerald-200">← Docs</a>
+  <h1 class="mt-6 text-3xl md:text-5xl font-semibold tracking-tight text-white">Codex CLI setup</h1>
+  <p class="mt-4 text-slate-400 leading-relaxed">Wire Codex-style CLIs to a prepaid GPT channel using the key and base URL from your quote. ${BRAND} is not affiliated with OpenAI. Exact flags and env names vary by CLI fork — follow your binary's help text.</p>
+</section>
+
+<section class="mx-auto max-w-3xl px-5 pt-10">
+  ${proseWrap(`
+    <h2>Prerequisites</h2>
+    <ul>
+      <li>Prepaid GPT channel (Azure OpenAI channel or OpenAI official relay) on your quote.</li>
+      <li><code>YOUR_API_KEY</code> and <code>https://BASE_URL/v1</code>.</li>
+    </ul>
+    <h2>Configure</h2>
+    <p>Typical pattern for OpenAI-compatible CLIs:</p>
+  `)}
+  <pre class="mt-4 overflow-x-auto rounded-xl border border-white/10 bg-black/40 p-4 text-sm text-emerald-100 font-mono">export OPENAI_API_KEY="YOUR_API_KEY"
+export OPENAI_BASE_URL="https://BASE_URL/v1"
+# Then run your Codex CLI pointing at MODEL_ID_FROM_QUOTE</pre>
+  ${proseWrap(`
+    <h2>Verify</h2>
+    <p>Run a trivial prompt, assert the model id, then use <a href="/docs/verify-model">/docs/verify-model</a>. Family hub: <a href="/gpt-api">/gpt-api</a>.</p>
+  `)}
+</section>
+${ctaBlock()}`;
+}
+
+// ---------- 18. Use case: coding tools ----------
+export function useAiCodingTools() {
+  return `
+<section class="mx-auto max-w-3xl px-5 pt-16 md:pt-24">
+  ${sectionHead("Use case", "AI coding tools on prepaid channels", "Claude Code, Cursor and Codex-style CLIs can call prepaid GPT/Claude channels when they accept a custom base URL. Supply type stays labelled — usually Official relay.", "h1")}
+  ${secondaryCta("/docs/quickstart", "Quickstart")}
+</section>
+
+<section class="mx-auto max-w-3xl px-5 pt-12">
+  ${proseWrap(`
+    <p>Coding agents burn tokens in bursts. Prepaid capacity with a written % of list helps finance teams avoid surprise card bills. This is not a partnership with Anthropic, OpenAI or the IDE vendors.</p>
+    <h2>Setup guides</h2>
+  `)}
+  <div class="mt-6 grid gap-4 sm:grid-cols-3">
+    ${linkCard("/docs/claude-code", "Docs", "Claude Code", "Bedrock-relay Claude channel.")}
+    ${linkCard("/docs/cursor", "Docs", "Cursor", "Custom OpenAI-compatible endpoint.")}
+    ${linkCard("/docs/codex", "Docs", "Codex CLI", "GPT channel via base URL.")}
+  </div>
+  ${proseWrap(`
+    <h2>Honesty notes</h2>
+    <ul>
+      <li>Verify model quality before you rely on agents for merges — <a href="/verify">/verify</a>.</li>
+      <li>Pool channels (some Chinese coding-plan rows) can vary more than Official relay.</li>
+      <li>No fake case studies on this page.</li>
+    </ul>
+  `)}
+</section>
+${ctaBlock()}`;
+}
+
+// ---------- 19. Use case: agents ----------
+export function useAgentWorkloads() {
+  return `
+<section class="mx-auto max-w-3xl px-5 pt-16 md:pt-24">
+  ${sectionHead("Use case", "Agent workloads on prepaid capacity", "Multi-model agents and automation jobs that need GPT, Claude and Gemini under one prepaid finance process.", "h1")}
+  ${secondaryCta("/pricing", "Channel rates")}
+</section>
+
+<section class="mx-auto max-w-3xl px-5 pt-12">
+  ${proseWrap(`
+    <h2>Why prepaid helps agents</h2>
+    <p>Agents fan out calls across models. A contracted % of list plus a shared balance makes cost forecasting easier than juggling many consumer accounts. Peak TPM/RPM still need to be quoted — we do not invent them here.</p>
+    <h2>How teams structure it</h2>
+    <ul>
+      <li>Pick families on <a href="/models">/models</a> and rates on <a href="/pricing">/pricing</a>.</li>
+      <li>Keep supply types consistent per workload (prefer Official relay for production agents).</li>
+      <li>Separate keys per agent or customer when you resell — <a href="/resellers">/resellers</a>.</li>
+    </ul>
+    <p>No testimonials or fabricated savings calculators on this page. Ask for a quote with your real traffic shape.</p>
+  `)}
+</section>
+${ctaBlock()}`;
+}
+
+// ---------- 20. Use case: overseas teams ----------
+export function useOverseasTeams() {
+  return `
+<section class="mx-auto max-w-3xl px-5 pt-16 md:pt-24">
+  ${sectionHead("Use case", "Overseas and multi-region teams", "Teams that settle AI API spend with USDT or corporate bank transfer across regions. Honest region note only — not a guide to evade provider Terms of Service.", "h1")}
+  ${secondaryCta("/pay-with-usdt", "USDT payment")}
+</section>
+
+<section class="mx-auto max-w-3xl px-5 pt-12">
+  ${proseWrap(`
+    <h2>What we mean</h2>
+    <p>Finance and ops teams often need GPT/Claude/Gemini capacity invoiced or prepaid in ways that match their entity — USDT or 对公/wire — while developers keep OpenAI-compatible SDKs.</p>
+    <h2>Region note</h2>
+    <p>Model providers set their own account, export and acceptable-use rules. ${BRAND} supplies labelled channels under our Terms; we do not market “workarounds” to bypass regional restrictions in a provider's ToS. Confirm your own compliance obligations before buying.</p>
+    <h2>Next steps</h2>
+    <ul>
+      <li><a href="/pay-with-bank-transfer">Corporate bank transfer</a></li>
+      <li><a href="/pay-with-usdt">USDT</a></li>
+      <li><a href="/procurement">Procurement checklist</a></li>
+      <li><a href="/zh">中文落地页</a> for Chinese-speaking buyers</li>
+    </ul>
+  `)}
+</section>
+${ctaBlock()}`;
+}
+
+// ---------- 21. Chinese landing ----------
+export function zhLanding() {
+  const gpt = vendor("gpt");
+  return `
+<section class="mx-auto max-w-3xl px-5 pt-16 md:pt-24">
+  <div class="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-400">TokenDesk 中文</div>
+  <h1 class="mt-3 text-3xl md:text-5xl font-semibold tracking-tight text-white leading-tight">面向企业的预付费 GPT / Claude / Gemini API 渠道</h1>
+  <p class="mt-4 text-slate-400 leading-relaxed">按官方定价的固定折扣供货，并标明供应类型（官 key / 官转 / 池子）。支持 USDT 与对公转账。TokenDesk 是独立供应商，<strong class="text-slate-200">不是</strong> OpenAI、Anthropic、Google、Microsoft 或 AWS 的官方合作伙伴。</p>
+  <div class="mt-8 flex flex-wrap gap-3">
+    <a href="/contact" class="btn-primary">获取报价 →</a>
+    <a href="/pricing" class="btn-ghost">英文定价表</a>
+  </div>
+</section>
+
+<section class="mx-auto max-w-3xl px-5 pt-14">
+  <h2 class="text-2xl font-semibold text-white">供应类型说明</h2>
+  <ul class="mt-4 space-y-3 text-sm text-slate-400">
+    <li><span class="text-slate-200">官 key（Official key）</span>：官方平台签发的密钥交给你使用。</li>
+    <li><span class="text-slate-200">官转（Official relay）</span>：请求转发至官方 API / 云端点，你调用我们的网关。海外 GPT / Claude / Gemini 频道默认为此类。</li>
+    <li><span class="text-slate-200">池子（Pool）</span>：共享容量，波动通常更大，适合成本敏感场景。</li>
+  </ul>
+  <p class="mt-4 text-sm text-slate-500">GPT 示例：Azure OpenAI 渠道 ${pctOf(gpt.channels[0].pct)} · OpenAI 官转 ${pctOf(gpt.channels[1].pct)}（均为官转）。详见 <a class="underline text-emerald-300" href="/gpt-api">/gpt-api</a> 与 <a class="underline text-emerald-300" href="/pricing">/pricing</a>。</p>
+</section>
+
+<section class="mx-auto max-w-3xl px-5 pt-14">
+  <h2 class="text-2xl font-semibold text-white">支付与流程</h2>
+  <ol class="mt-4 list-decimal pl-6 space-y-2 text-sm text-slate-400">
+    <li>通过 <a class="underline text-emerald-300" href="/contact">报价表单</a> 提交模型、用量、峰值 TPM/RPM 与支付方式。</li>
+    <li>书面确认渠道、折扣、合约容量与最低充值。</li>
+    <li>USDT 或对公转账预付（账户信息仅出现在报价中）。</li>
+    <li>获取 key 与 base URL，按 <a class="underline text-emerald-300" href="/docs/quickstart">Quickstart</a> 发起首呼。</li>
+  </ol>
+  <p class="mt-4 text-sm text-slate-400">支付说明：<a class="underline text-emerald-300" href="/pay-with-usdt">USDT</a> · <a class="underline text-emerald-300" href="/pay-with-bank-transfer">对公转账</a>。中文模型：<a class="underline text-emerald-300" href="/chinese-models">/chinese-models</a>。</p>
+</section>
+
+<section class="mx-auto max-w-3xl px-5 pt-14">
+  <h2 class="text-2xl font-semibold text-white">合规与声明</h2>
+  <p class="mt-3 text-sm text-slate-400 leading-relaxed">本站不宣称“零合规风险”，不提供虚假评价、SLA 或伪造的官方授权。采购前请阅读供应类型对比 <a class="underline text-emerald-300" href="/compare/supply-types">/compare/supply-types</a>，并按 <a class="underline text-emerald-300" href="/verify">/verify</a> 自行验证模型。法律条款见 <a class="underline text-emerald-300" href="/terms">Terms</a> / <a class="underline text-emerald-300" href="/privacy">Privacy</a> / <a class="underline text-emerald-300" href="/refund">Refund</a>。</p>
+</section>
+
+<section class="mx-auto max-w-3xl px-5 pt-14">
+  <div class="rounded-3xl border border-emerald-400/30 bg-[radial-gradient(ellipse_at_top_left,rgba(16,185,129,0.2),transparent_60%)] p-10 text-center">
+    <h2 class="text-2xl md:text-3xl font-semibold text-white">获取书面报价</h2>
+    <p class="mt-3 text-slate-400 text-sm">说明模型、供应类型、月用量与支付方式。我们回复渠道、价格与合约容量。</p>
+    <div class="mt-6 flex flex-wrap justify-center gap-3">
+      <a href="/contact" class="btn-primary">填写报价表单 →</a>
+      <a href="/docs" class="btn-ghost">英文文档</a>
+    </div>
+  </div>
+</section>`;
+}
+
+// ---------- 22. About ----------
+export function aboutPage() {
+  return `
+<section class="mx-auto max-w-3xl px-5 pt-16 md:pt-24">
+  ${sectionHead("About", `About ${BRAND}`, `${BRAND} supplies prepaid API capacity for businesses and resellers: GPT, Claude, Gemini and leading Chinese models, with the supply type stated on every channel.`, "h1")}
+</section>
+
+<section class="mx-auto max-w-3xl px-5 pt-10">
+  ${proseWrap(`
+    <h2>What we sell</h2>
+    <p>Written quotes for labelled channels (Official key, Official relay, Pool or Self-hosted). Payment by USDT or corporate bank transfer. Keys and base URLs are issued after prepay.</p>
+    <h2>Independence</h2>
+    <p>${BRAND} is an independent supplier. We are not affiliated with, endorsed by, sponsored by, or authorized by OpenAI, Anthropic, Google, Microsoft, Amazon Web Services, or any other model provider. Buying from us does not grant partnership or resale rights from those companies.</p>
+    <h2>How to buy</h2>
+    <ol>
+      <li>Review <a href="/pricing">Pricing</a> and <a href="/models">Models</a>.</li>
+      <li>Read <a href="/compare/supply-types">supply types</a> and <a href="/compare/buyers-checklist">the buyers checklist</a>.</li>
+      <li>Request a quote at <a href="/contact">/contact</a>.</li>
+    </ol>
+    <h2>Contact</h2>
+    <p>Email <a href="mailto:${CONTACT.email}">${CONTACT.email}</a> · <a href="${CONTACT.xUrl}" rel="noopener" target="_blank">@${CONTACT.xHandle} on X</a> · <a href="/contact">quote form</a>.</p>
+    <h2>Legal</h2>
+    <p><a href="/terms">Terms of Service</a> · <a href="/privacy">Privacy Policy</a> · <a href="/refund">Refund &amp; Balance Policy</a>.</p>
+    <p>We do not publish fake headcount, SOC2 badges, uptime percentages or testimonials on this page.</p>
+  `)}
+</section>
+${ctaBlock()}`;
+}

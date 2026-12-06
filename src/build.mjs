@@ -2,6 +2,7 @@ import { mkdirSync, writeFileSync, rmSync, copyFileSync, existsSync } from "node
 import { BRAND, SITE_URL, CHECKED } from "./data.mjs";
 import { page } from "./layout.mjs";
 import * as P from "./pages.mjs";
+import * as S from "./seo-pages.mjs";
 import p1 from "./posts/p1.mjs"; import p2 from "./posts/p2.mjs"; import p3 from "./posts/p3.mjs";
 import p4 from "./posts/p4.mjs"; import p5 from "./posts/p5.mjs"; import p6 from "./posts/p6.mjs";
 import p7 from "./posts/p7.mjs"; import p8 from "./posts/p8.mjs"; import p9 from "./posts/p9.mjs";
@@ -11,6 +12,8 @@ const OUT = new URL("../www/", import.meta.url).pathname;
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT + "blog", { recursive: true });
 mkdirSync(OUT + "docs", { recursive: true });
+mkdirSync(OUT + "compare", { recursive: true });
+mkdirSync(OUT + "use-cases", { recursive: true });
 
 const words = (h) => h.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
 const posts = [p1, p2, p6, p7, p8, p9, p3, p4, p5, p10].map((p) => ({
@@ -35,12 +38,35 @@ const out = [
   ["terms.html", "/terms", `Terms of Service — ${BRAND}`, `Terms of Service for ${BRAND}.`, P.legal("terms")],
   ["privacy.html", "/privacy", `Privacy Policy — ${BRAND}`, `Privacy Policy for ${BRAND}.`, P.legal("privacy")],
   ["refund.html", "/refund", `Refund & Balance Policy — ${BRAND}`, `Refund and prepaid balance policy for ${BRAND}.`, P.legal("refund")],
+  // SEO first batch (22)
+  ["gpt-api.html", "/gpt-api", `GPT API channels for B2B — ${BRAND}`, "Prepaid GPT API capacity via Azure OpenAI channel and OpenAI official relay. Supply type labelled. USDT or corporate bank transfer.", S.gptApi()],
+  ["claude-api.html", "/claude-api", `Claude API channels for B2B — ${BRAND}`, "Prepaid Claude API via AWS Bedrock relays from 65% of Anthropic list. Official relay. USDT or bank transfer.", S.claudeApi()],
+  ["gemini-api.html", "/gemini-api", `Gemini API channels for B2B — ${BRAND}`, "Prepaid Gemini API via Google Cloud relay at 45% of list, including Nano Banana image models. Official relay.", S.geminiApi()],
+  ["models.html", "/models", `Models and channels index — ${BRAND}`, "Browse GPT, Claude, Gemini and Chinese-model families TokenDesk sells. Live rates on Pricing.", S.modelsIndex()],
+  ["compare/supply-types.html", "/compare/supply-types", `Official key vs relay vs pool — ${BRAND}`, "Compare official API key, official relay and pool supply types before you buy GPT, Claude or Gemini capacity.", S.compareSupplyTypes()],
+  ["compare/openrouter.html", "/compare/openrouter", `OpenRouter alternative for B2B — ${BRAND}`, "Prepaid OpenRouter alternative with USDT or bank transfer, labelled supply types and written quotes.", S.compareOpenrouter()],
+  ["compare/azure-openai.html", "/compare/azure-openai", `Azure OpenAI vs OpenAI API — ${BRAND}`, "Compare Azure OpenAI and OpenAI API paths. TokenDesk Azure OpenAI channel as an official relay option.", S.compareAzureOpenai()],
+  ["compare/buyers-checklist.html", "/compare/buyers-checklist", `Cheap API alternative checklist — ${BRAND}`, "Twelve due-diligence checks before moving OpenAI, Claude or Gemini spend to any reseller or relay.", S.compareBuyersChecklist()],
+  ["pay-with-usdt.html", "/pay-with-usdt", `Pay for AI API with USDT — ${BRAND}`, "Prepaid USDT for GPT, Claude and Gemini API capacity. Chain details confirmed on your written quote.", S.payWithUsdt()],
+  ["pay-with-bank-transfer.html", "/pay-with-bank-transfer", `Pay by corporate bank transfer — ${BRAND}`, "对公转账 / corporate wire for prepaid AI API capacity. Bank details issued on the quote only.", S.payWithBankTransfer()],
+  ["wholesale.html", "/wholesale", `Wholesale / volume prepaid API — ${BRAND}`, "Volume prepaid LLM API capacity quoted to your spend and peak TPM/RPM. No invented public tier table.", S.wholesale()],
+  ["procurement.html", "/procurement", `LLM API procurement for teams — ${BRAND}`, "How teams procure GPT, Claude and Gemini API capacity: supply-type diligence, payment and documents.", S.procurement()],
+  ["verify.html", "/verify", `Verify the model before you scale — ${BRAND}`, "Confirm model id, quality and billing before you put production traffic on any AI API supplier.", S.verifyPage()],
+  ["docs/quickstart.html", "/docs/quickstart", `Quickstart: quote → first call — ${BRAND}`, "From written quote and prepay to your first OpenAI-compatible API call with TokenDesk.", S.docsQuickstart()],
+  ["docs/claude-code.html", "/docs/claude-code", `Claude Code setup — ${BRAND}`, "Point Claude Code at a prepaid Claude channel using the key and base URL from your quote.", S.docsClaudeCode()],
+  ["docs/cursor.html", "/docs/cursor", `Cursor custom API setup — ${BRAND}`, "Configure Cursor with a prepaid OpenAI-compatible base URL and API key from TokenDesk.", S.docsCursor()],
+  ["docs/codex.html", "/docs/codex", `Codex CLI setup — ${BRAND}`, "Wire Codex-style CLIs to a prepaid GPT channel with key and base URL placeholders from your quote.", S.docsCodex()],
+  ["use-cases/ai-coding-tools.html", "/use-cases/ai-coding-tools", `AI coding tools on prepaid channels — ${BRAND}`, "Run Claude Code, Cursor and Codex on prepaid GPT/Claude channels with labelled supply types.", S.useAiCodingTools()],
+  ["use-cases/agent-workloads.html", "/use-cases/agent-workloads", `Agent workloads on prepaid capacity — ${BRAND}`, "Multi-model agents and automation on prepaid GPT, Claude and Gemini capacity.", S.useAgentWorkloads()],
+  ["use-cases/overseas-teams.html", "/use-cases/overseas-teams", `Overseas / multi-region teams — ${BRAND}`, "USDT or corporate bank transfer for GPT/Claude API capacity across regions. Honest region note.", S.useOverseasTeams()],
+  ["zh.html", "/zh", `TokenDesk 中文落地页 — 预付费 GPT / Claude / Gemini API`, "面向企业的预付费 AI API 渠道：官转/官key标明供应类型，支持 USDT 与对公转账。独立供应商，非官方合作伙伴。", S.zhLanding()],
+  ["about.html", "/about", `About ${BRAND}`, "Who TokenDesk is: independent prepaid API supplier for GPT, Claude, Gemini and Chinese models.", S.aboutPage()],
 ];
 for (const p of posts) {
   out.push([`blog/${p.slug}.html`, `/blog/${p.slug}`, `${p.title} — ${BRAND}`, p.description, P.article(p, posts.filter((o) => o !== p).slice(0, 5)),
     { "@context": "https://schema.org", "@type": "Article", headline: p.title, description: p.description, datePublished: p.date, dateModified: p.date, author: { "@type": "Organization", name: BRAND }, publisher: { "@type": "Organization", name: BRAND }, mainEntityOfPage: SITE_URL + "/blog/" + p.slug }, "article"]);
 }
-for (const [file, path, title, description, body, jsonld, type] of out) writeFileSync(OUT + file, page({ title, description, path, body, jsonld, type }));
+for (const [file, path, title, description, body, jsonld, type] of out) writeFileSync(OUT + file, page({ title, description, path, body, jsonld, type, lang: path === "/zh" ? "zh-CN" : "en" }));
 writeFileSync(OUT + "404.html", page({ title: `Not found — ${BRAND}`, description: "Page not found.", path: "/404", body: P.notFound() }).replace('<link rel="canonical"', '<meta name="robots" content="noindex"><link rel="canonical"'));
 
 const today = "2026-12-06";
