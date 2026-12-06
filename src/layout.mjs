@@ -35,6 +35,8 @@ export function page({ title, description, path, body, type = "website", jsonld 
 <meta name="twitter:image" content="${SITE_URL}/og.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
+<meta name="google-site-verification" content="ZJZIjrzjG-TNIhk6ngLUqfFr3UtDx_d5n5FzO9z4zAU">
+<meta name="msvalidate.01" content="B6C6438DDA7235AAF2E848E08DB87F0D">
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>` : ""}
 </head>
 <body class="bg-[#070a12] text-slate-200 antialiased font-sans">

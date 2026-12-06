@@ -48,5 +48,7 @@ writeFileSync(OUT + "sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<url
 writeFileSync(OUT + "robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 copyFileSync(new URL("./favicon.svg", import.meta.url), OUT + "favicon.svg");
 if (existsSync(new URL("./og.png", import.meta.url))) copyFileSync(new URL("./og.png", import.meta.url), OUT + "og.png");
+copyFileSync(new URL("./googlea050d084b5f189f3.html", import.meta.url), OUT + "googlea050d084b5f189f3.html");
+copyFileSync(new URL("./BingSiteAuth.xml", import.meta.url), OUT + "BingSiteAuth.xml");
 console.log(`built ${out.length + 1} pages -> ${OUT}`);
 for (const p of posts) console.log(`  ${p.slug}: ${p.words} words`);
