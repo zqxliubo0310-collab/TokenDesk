@@ -1,6 +1,7 @@
 import { mkdirSync, writeFileSync, rmSync, copyFileSync, existsSync } from "node:fs";
 import { BRAND, SITE_URL, CHECKED } from "./data.mjs";
 import { page } from "./layout.mjs";
+import { buildLlmsTxt } from "./llms.mjs";
 import * as P from "./pages.mjs";
 import * as S from "./seo-pages.mjs";
 import p1 from "./posts/p1.mjs"; import p2 from "./posts/p2.mjs"; import p3 from "./posts/p3.mjs";
@@ -66,12 +67,21 @@ for (const p of posts) {
   out.push([`blog/${p.slug}.html`, `/blog/${p.slug}`, `${p.title} — ${BRAND}`, p.description, P.article(p, posts.filter((o) => o !== p).slice(0, 5)),
     { "@context": "https://schema.org", "@type": "Article", headline: p.title, description: p.description, datePublished: p.date, dateModified: p.date, author: { "@type": "Organization", name: BRAND }, publisher: { "@type": "Organization", name: BRAND }, mainEntityOfPage: SITE_URL + "/blog/" + p.slug }, "article"]);
 }
-for (const [file, path, title, description, body, jsonld, type] of out) writeFileSync(OUT + file, page({ title, description, path, body, jsonld, type, lang: path === "/zh" ? "zh-CN" : "en" }));
+const homeZhAlts = { en: "/", "zh-Hans": "/zh", "x-default": "/" };
+for (const [file, path, title, description, body, jsonld, type] of out) {
+  const altUrls = (path === "/" || path === "/zh") ? homeZhAlts : null;
+  writeFileSync(OUT + file, page({
+    title, description, path, body, jsonld, type,
+    lang: path === "/zh" ? "zh-CN" : "en",
+    altUrls,
+  }));
+}
 writeFileSync(OUT + "404.html", page({ title: `Not found — ${BRAND}`, description: "Page not found.", path: "/404", body: P.notFound() }).replace('<link rel="canonical"', '<meta name="robots" content="noindex"><link rel="canonical"'));
 
 const today = "2026-12-06";
 writeFileSync(OUT + "sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${out.map(([, path]) => `  <url><loc>${SITE_URL}${path === "/" ? "/" : path}</loc><lastmod>${today}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 writeFileSync(OUT + "robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+writeFileSync(OUT + "llms.txt", buildLlmsTxt());
 copyFileSync(new URL("./favicon.svg", import.meta.url), OUT + "favicon.svg");
 if (existsSync(new URL("./og.png", import.meta.url))) copyFileSync(new URL("./og.png", import.meta.url), OUT + "og.png");
 copyFileSync(new URL("./googlea050d084b5f189f3.html", import.meta.url), OUT + "googlea050d084b5f189f3.html");
