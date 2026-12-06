@@ -24,7 +24,7 @@ export function gptApi() {
   const v = vendor("gpt");
   return `
 <section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
-  ${sectionHead("GPT API", "GPT API channels for B2B teams", `Prepaid GPT capacity through labelled channels. Azure official relay at ${pctOf(ch(v, "az").pct)} of list; Azure official key at ${pctOf(ch(v, "az-key").pct)}; OpenAI official relay at ${pctOf(ch(v, "oai").pct)}. Supply type is stated on every row — we are not affiliated with OpenAI or Microsoft.`, "h1")}
+  ${sectionHead("GPT API", "GPT API channels for B2B teams", `Prepaid GPT capacity through labelled channels. Azure official relay ${pctOf(ch(v, "az").pct)} of list; Azure official key ${pctOf(ch(v, "az-key").pct)}; OpenAI official relay ${pctOf(ch(v, "oai").pct)}; OpenAI official key ${pctOf(ch(v, "oai-key").pct)}; OpenAI pool ${pctOf(ch(v, "oai-pool").pct)}. Supply type is stated on every row — we are not affiliated with OpenAI or Microsoft.`, "h1")}
   ${secondaryCta("/pricing", "Full pricing tables")}
 </section>
 
@@ -82,7 +82,7 @@ export function claudeApi() {
   const v = vendor("claude");
   return `
 <section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
-  ${sectionHead("Claude API", "Claude API channels for B2B", `Prepaid Claude capacity via AWS Bedrock relays from ${pctOf(ch(v, "bra").pct)}–${pctOf(ch(v, "brb").pct)} of Anthropic list. Supply type: Official relay. ${BRAND} is not affiliated with Anthropic or AWS.`, "h1")}
+  ${sectionHead("Claude API", "Claude API channels for B2B", `Prepaid Claude capacity via official relays: AWS Bedrock at ${pctOf(ch(v, "bra").pct)}–${pctOf(ch(v, "brb").pct)} of Anthropic list, Anthropic enterprise-subscription official relay at ${pctOf(ch(v, "an-ent").pct)}, and Anthropic ccmax official relay at ${pctOf(ch(v, "an-ccmax").pct)}. ${BRAND} is not affiliated with Anthropic or AWS.`, "h1")}
   ${secondaryCta("/pricing", "Full Claude pricing")}
 </section>
 
@@ -106,7 +106,7 @@ export function claudeApi() {
   ${sectionHead("FAQ", "Claude channel questions")}
   <div class="mt-8 space-y-3">${faqBlock([
     ["Is this an Anthropic partnership?", `No. Channels are Official relay to AWS Bedrock. ${BRAND} does not claim endorsement by Anthropic or AWS.`],
-    ["Why Bedrock relay?", "Both listed channels forward to AWS Bedrock. Channel A and B differ in coverage and % of list — see the table above."],
+    ["Why Bedrock relay?", "Two listed channels forward to AWS Bedrock (channel A and B differ in coverage and % of list). We also offer Anthropic enterprise-subscription and ccmax official relays — see the table above."],
     ["Does prompt caching apply?", "Where the upstream supports it, cache hits and writes are billed at the same percentage of their official rate. Confirm on your quote."],
   ])}</div>
 </section>
@@ -169,8 +169,8 @@ export function modelsIndex() {
 
 <section class="mx-auto max-w-6xl px-5 pt-12">
   <div class="grid gap-5 md:grid-cols-2">
-    ${linkCard("/gpt-api", "Family", "OpenAI GPT", `Azure official relay ${pctOf(ch("gpt", "az").pct)} · Azure official key ${pctOf(ch("gpt", "az-key").pct)} · OpenAI official relay ${pctOf(ch("gpt", "oai").pct)}.`)}
-    ${linkCard("/claude-api", "Family", "Anthropic Claude", `AWS Bedrock relays from ${pctOf(ch("claude", "bra").pct)}–${pctOf(ch("claude", "brb").pct)}. Official relay.`)}
+    ${linkCard("/gpt-api", "Family", "OpenAI GPT", `Azure official relay ${pctOf(ch("gpt", "az").pct)} · Azure official key ${pctOf(ch("gpt", "az-key").pct)} · OpenAI official relay ${pctOf(ch("gpt", "oai").pct)} · OpenAI official key ${pctOf(ch("gpt", "oai-key").pct)} · OpenAI pool ${pctOf(ch("gpt", "oai-pool").pct)}.`)}
+    ${linkCard("/claude-api", "Family", "Anthropic Claude", `AWS Bedrock ${pctOf(ch("claude", "bra").pct)}–${pctOf(ch("claude", "brb").pct)} · enterprise-subscription official relay ${pctOf(ch("claude", "an-ent").pct)} · ccmax official relay ${pctOf(ch("claude", "an-ccmax").pct)}.`)}
     ${linkCard("/gemini-api", "Family", "Google Gemini", `Google Cloud relay at ${pctOf(ch("gemini", "gcp").pct)} of list, including Nano Banana image models. Official relay.`)}
     ${linkCard("/chinese-models", "Family", "Chinese models", "DeepSeek, Kimi, GLM, Qwen, Seedance, Wan — Official key, Official relay, Pool or Self-hosted, labelled per row. USDT or bank transfer for overseas teams.")}
   </div>
@@ -215,7 +215,7 @@ export function compareSupplyTypes() {
 
 <section class="mx-auto max-w-3xl px-5 pt-16">
   ${sectionHead("What TokenDesk sells", "Honest labelling")}
-  ${proseWrap(`<p>Overseas Claude and Gemini channels on this site are <strong>Official relay</strong> unless a quote says otherwise. GPT includes <strong>Azure official relay</strong>, <strong>Azure official key</strong> and <strong>OpenAI official relay</strong>. Some Chinese-model rows are Official key, Pool or Self-hosted — see <a href="/chinese-models">Chinese models</a>.</p>
+  ${proseWrap(`<p>Overseas Gemini channels on this site are <strong>Official relay</strong> unless a quote says otherwise. GPT includes Azure and OpenAI official relay, official key, and an OpenAI <strong>pool</strong>. Claude includes AWS Bedrock, Anthropic enterprise-subscription and ccmax official relays. Some Chinese-model rows are Official key, Pool or Self-hosted — see <a href="/chinese-models">Chinese models</a>.</p>
   <p>We do not claim partnership with OpenAI, Anthropic, Google, Microsoft or AWS. Buying here does not grant you resale rights from those companies.</p>
   <p>Full narrative guide: <a href="/blog/official-api-key-vs-relay-vs-pool">Official API key vs relay vs pool</a>. Next step: <a href="/verify">verify the model</a> before you scale.</p>`)}
 </section>
@@ -275,7 +275,7 @@ ${ctaBlock()}`;
 export function compareAzureOpenai() {
   return `
 <section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
-  ${sectionHead("Compare", "Azure OpenAI vs OpenAI API", `Buyers often choose between Azure OpenAI resources and OpenAI platform keys. ${BRAND} offers Azure official relay and Azure official key channels, plus an OpenAI official relay — we are not a Microsoft partner.`, "h1")}
+  ${sectionHead("Compare", "Azure OpenAI vs OpenAI API", `Buyers often choose between Azure OpenAI resources and OpenAI platform keys. ${BRAND} offers Azure official relay and official key, plus OpenAI official relay, official key and pool — we are not a Microsoft partner.`, "h1")}
   ${secondaryCta("/gpt-api", "GPT channel hub")}
 </section>
 
@@ -295,6 +295,8 @@ export function compareAzureOpenai() {
           [`${BRAND} Azure official relay`, `${badge("relay")} · ${pctOf(ch("gpt", "az").pct)} of list`, "—"],
           [`${BRAND} Azure official key`, `${badge("key")} · ${pctOf(ch("gpt", "az-key").pct)} of list`, "—"],
           [`${BRAND} OpenAI official relay`, "—", `${badge("relay")} · ${pctOf(ch("gpt", "oai").pct)} of list`],
+          [`${BRAND} OpenAI official key`, "—", `${badge("key")} · ${pctOf(ch("gpt", "oai-key").pct)} of list`],
+          [`${BRAND} OpenAI pool`, "—", `${badge("pool")} · ${pctOf(ch("gpt", "oai-pool").pct)} of list`],
         ].map(([a,b,c]) => `<tr class="border-t border-white/5 align-top"><td class="py-3 pl-4 pr-3 text-white font-medium">${a}</td><td class="px-3 py-3 text-slate-400">${b}</td><td class="px-3 py-3 pr-4 text-slate-400">${c}</td></tr>`).join("")}
       </tbody>
     </table>
@@ -519,7 +521,7 @@ export function docsClaudeCode() {
   ${proseWrap(`
     <h2>Prerequisites</h2>
     <ul>
-      <li>Prepaid Claude channel (Bedrock relay) agreed on your quote.</li>
+      <li>Prepaid Claude channel (Bedrock, enterprise-subscription or ccmax official relay) agreed on your quote.</li>
       <li><code>YOUR_API_KEY</code> and <code>https://BASE_URL</code> from the welcome message.</li>
       <li>Claude Code installed per Anthropic's instructions.</li>
     </ul>
@@ -579,7 +581,7 @@ export function docsCodex() {
   ${proseWrap(`
     <h2>Prerequisites</h2>
     <ul>
-      <li>Prepaid GPT channel (Azure official relay, Azure official key, or OpenAI official relay) on your quote.</li>
+      <li>Prepaid GPT channel (Azure or OpenAI official relay, official key, or OpenAI pool) on your quote.</li>
       <li><code>YOUR_API_KEY</code> and <code>https://BASE_URL/v1</code>.</li>
     </ul>
     <h2>Configure</h2>
@@ -694,10 +696,10 @@ export function zhLanding() {
   <h2 class="text-2xl font-semibold text-white">供应类型说明</h2>
   <ul class="mt-4 space-y-3 text-sm text-slate-400">
     <li><span class="text-slate-200">官 key（Official key）</span>：官方平台签发的密钥交给你使用。</li>
-    <li><span class="text-slate-200">官转（Official relay）</span>：请求转发至官方 API / 云端点，你调用我们的网关。海外 Claude、Gemini 以及 GPT 的 Azure 官转、OpenAI 官转属于此类。</li>
+    <li><span class="text-slate-200">官转（Official relay）</span>：请求转发至官方 API / 云端点，你调用我们的网关。海外 Gemini、GPT 的 Azure / OpenAI 官转，以及 Claude 的 AWS Bedrock、Anthropic 企业订与 ccmax 官转属于此类。</li>
     <li><span class="text-slate-200">池子（Pool）</span>：共享容量，波动通常更大，适合成本敏感场景。</li>
   </ul>
-  <p class="mt-4 text-sm text-slate-500">GPT 示例：Azure 官转（Official relay）${pctOf(ch(gpt, "az").pct)} · Azure 官 key（Official key）${pctOf(ch(gpt, "az-key").pct)} · OpenAI 官转 ${pctOf(ch(gpt, "oai").pct)}。详见 <a class="underline text-emerald-300" href="/gpt-api">/gpt-api</a> 与 <a class="underline text-emerald-300" href="/pricing">/pricing</a>。</p>
+  <p class="mt-4 text-sm text-slate-500">GPT 示例：Azure 官转 ${pctOf(ch(gpt, "az").pct)} · Azure 官 key ${pctOf(ch(gpt, "az-key").pct)} · OpenAI 官转 ${pctOf(ch(gpt, "oai").pct)} · OpenAI 官 key ${pctOf(ch(gpt, "oai-key").pct)} · OpenAI 资源池 ${pctOf(ch(gpt, "oai-pool").pct)}。Claude 另有企业订官转 ${pctOf(ch("claude", "an-ent").pct)} 与 ccmax 官转 ${pctOf(ch("claude", "an-ccmax").pct)}。详见 <a class="underline text-emerald-300" href="/gpt-api">/gpt-api</a>、<a class="underline text-emerald-300" href="/claude-api">/claude-api</a> 与 <a class="underline text-emerald-300" href="/pricing">/pricing</a>。</p>
 </section>
 
 <section class="mx-auto max-w-3xl px-5 pt-14">

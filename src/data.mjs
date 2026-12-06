@@ -33,7 +33,10 @@ export const VENDORS = [
     channels: [
       { id: "az", internal: "AZ官转", label: "Azure official relay", supply: ["relay"], pct: 0.40, covers: "Full GPT text family + gpt-image-2", note: "Official relay to Azure OpenAI." },
       { id: "az-key", internal: "AZ官key", label: "Azure official key", supply: ["key"], pct: 0.60, covers: "GPT text family", note: "A key issued on Azure OpenAI (the official platform) and handed to you." },
-      { id: "oai", internal: "OpenAI官转", label: "OpenAI official relay", supply: ["relay"], pct: 0.65, covers: "Full GPT text family + gpt-image-2 / 2.5", note: "Requests forwarded to OpenAI's API." },
+      { id: "oai", internal: "OpenAI官转", label: "OpenAI official relay", supply: ["relay"], pct: 0.68, covers: "Full GPT text family + gpt-image-2 / 2.5", note: "Requests forwarded to OpenAI's API." },
+      { id: "oai-key", internal: "OpenAI官key", label: "OpenAI official key", supply: ["key"], pct: 0.70, covers: "GPT text family", note: "A key issued on the official OpenAI platform and handed to you. Suitable for coding and distillation." },
+      // Sheet type column lists 资源池 as 中转, but the product name is 资源池 (号池). Priced as a distinct pool channel at 1折, not as official relay.
+      { id: "oai-pool", internal: "OpenAI资源池", label: "OpenAI pool", supply: ["pool"], pct: 0.10, covers: "GPT text family", note: "Shared pool capacity for the GPT text family." },
     ],
     models: [
       { id: "gpt-6.2-astra", in: 8, out: 40, cache: 0.4 },
@@ -57,6 +60,9 @@ export const VENDORS = [
     channels: [
       { id: "bra", internal: "AWS官转", label: "AWS Bedrock relay — channel A", supply: ["relay"], pct: 0.65, covers: "All Claude models except Fable 5 / 5.1", note: "Suitable for coding agents." },
       { id: "brb", internal: "AWSB官转", label: "AWS Bedrock relay — channel B", supply: ["relay"], pct: 0.70, covers: "All Claude models and versions", note: "Suitable for coding agents." },
+      { id: "an-ent", internal: "an 企业订官转", label: "Anthropic enterprise-subscription official relay", supply: ["relay"], pct: 0.85, covers: "Coding", note: "Official relay on an Anthropic enterprise subscription. Suitable for coding." },
+      { id: "an-ccmax", internal: "an ccmax官转", label: "Anthropic ccmax official relay", supply: ["relay"], pct: 0.30, covers: "Coding", note: "Official relay suitable for coding. Distillation-resource discounts are quoted case by case." },
+      // awsb-官key (暂无资源) at 10折 / 100% is out of stock — not published as a buyable public channel.
     ],
     models: [
       { id: "Claude Opus 5", in: 5, out: 25, cache: 0.5 },

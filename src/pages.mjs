@@ -64,17 +64,20 @@ export function home(posts) {
   const board = [
     ["GPT", "Azure official relay", ["relay"], 0.40],
     ["GPT", "Azure official key", ["key"], 0.60],
-    ["GPT", "OpenAI official relay", ["relay"], 0.65],
+    ["GPT", "OpenAI official relay", ["relay"], 0.68],
+    ["GPT", "OpenAI official key", ["key"], 0.70],
+    ["GPT", "OpenAI pool", ["pool"], 0.10],
     ["Claude", "AWS Bedrock relay", ["relay"], 0.65],
+    ["Claude", "Anthropic ccmax official relay", ["relay"], 0.30],
     ["Gemini", "Google Cloud relay", ["relay"], 0.45],
   ];
   const supplyCards = ["key", "relay", "pool"].map((k) => card(`
       <div class="flex items-center justify-between gap-3"><h3 class="text-lg font-semibold text-white">${SUPPLY[k].label}</h3>${badge(k)}</div>
       <p class="mt-3 text-sm text-slate-400 leading-relaxed">${SUPPLY[k].desc}</p>
       <ul class="mt-5 space-y-2 text-sm text-slate-300">${({
-        key: ["Azure official key, plus selected Chinese-model channels", "Typically for larger volumes", "Usage billed from your prepaid balance"],
-        relay: ["GPT Azure official relay and OpenAI official relay; Claude (AWS Bedrock); Gemini (Google Cloud)", "OpenAI-compatible and native endpoints", "Contracted TPM/RPM per model"],
-        pool: ["Used on some Chinese-model channels", "Best for cost-sensitive or batch workloads", "More variability than official channels"],
+        key: ["Azure official key, OpenAI official key, plus selected Chinese-model channels", "Typically for larger volumes", "Usage billed from your prepaid balance"],
+        relay: ["GPT Azure and OpenAI official relays; Claude (AWS Bedrock, Anthropic enterprise-subscription and ccmax); Gemini (Google Cloud)", "OpenAI-compatible and native endpoints", "Contracted TPM/RPM per model"],
+        pool: ["OpenAI pool, plus some Chinese-model channels", "Best for cost-sensitive or batch workloads", "More variability than official-key or official-relay channels"],
       })[k].map((p) => `<li class="flex gap-2"><span class="text-emerald-400">✓</span><span>${p}</span></li>`).join("")}</ul>`, k === "key" ? "!border-emerald-400/40 !bg-emerald-400/[0.04]" : "")).join("");
 
   const vendorsOverview = VENDORS.map((v) => `
@@ -123,7 +126,7 @@ export function home(posts) {
     <div>
       <span class="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-300"><span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>Supply type stated for every channel</span>
       <h1 class="mt-6 text-4xl md:text-6xl font-semibold tracking-tight text-white leading-[1.05]">GPT official relay from <span class="bg-gradient-to-r from-emerald-300 to-cyan-300 bg-clip-text text-transparent">40% of list price.</span></h1>
-      <p class="mt-6 text-lg text-slate-400 leading-relaxed max-w-xl">Azure official relay at 40%, Azure official key at 60%, OpenAI official relay at 65%. Claude via AWS Bedrock relay from 65%, Gemini via Google Cloud relay at 45%. Prepaid by USDT or corporate bank transfer.</p>
+      <p class="mt-6 text-lg text-slate-400 leading-relaxed max-w-xl">Azure official relay 40%, Azure official key 60%, OpenAI official relay 68%, OpenAI official key 70%, OpenAI pool 10%. Claude official relays from 30% (ccmax) and AWS Bedrock from 65%. Gemini via Google Cloud relay at 45%. Prepaid by USDT or corporate bank transfer.</p>
       <div class="mt-8 flex flex-wrap gap-3"><a href="/contact" class="btn-primary">Get a quote →</a><a href="/pricing" class="btn-ghost">See all prices</a></div>
       <p class="mt-5 text-xs text-slate-500">Independent supplier — not affiliated with or authorized by OpenAI, Anthropic or Google. Limited test credit for qualified business buyers. Official list prices checked ${CHECKED}.</p>
     </div>
@@ -543,7 +546,7 @@ export function enterprise() {
   ${sectionHead("Enterprise", "API capacity for teams that buy in volume", "Written quotes, prepaid USDT or corporate bank transfer, contracted TPM/RPM per model, and every channel labelled by supply type.", "h1")}
   <div class="mt-12 grid gap-5 md:grid-cols-3">
     ${[
-      ["Named channels", "Azure official relay, Azure official key, OpenAI official relay, AWS Bedrock and Google Cloud relays — each with a published % of official list price."],
+      ["Named channels", "Azure and OpenAI official relay, official key and (for OpenAI) pool; Claude AWS Bedrock, enterprise-subscription and ccmax official relays; Gemini Google Cloud relay — each with a published % of official list price."],
       ["Contracted capacity", "TPM/RPM per model agreed in writing. We do not advertise “no limits”; upstream limits still apply."],
       ["Finance-friendly payment", "USDT or company-to-company bank transfer. Invoices available (6% tax on GPT/Claude/Gemini)."],
       ["Reseller-ready", "Separate keys per project or end customer, with per-key spend caps on request."],
@@ -578,7 +581,7 @@ export function resellers() {
   ${sectionHead("Resellers", "Keys for platforms that serve their own customers", "Many TokenDesk buyers are platforms, agencies and resellers — not only end-user companies. Here is what we support.", "h1")}
   <div class="mt-10 space-y-6 text-slate-400 leading-relaxed">
     <p>You can request <strong class="text-slate-200">separate keys per end customer or project</strong>, with per-key spend caps where needed. Usage statements can be exported by key and model so you can bill your own customers.</p>
-    <p>Supply type stays labelled: overseas Claude and Gemini channels are <strong class="text-slate-200">official relay</strong>; GPT includes <strong class="text-slate-200">Azure official relay</strong>, <strong class="text-slate-200">Azure official key</strong> and <strong class="text-slate-200">OpenAI official relay</strong>. Chinese-model channels are listed on <a class="underline text-emerald-300" href="/chinese-models">/chinese-models</a> with their own supply types.</p>
+    <p>Supply type stays labelled: Gemini is <strong class="text-slate-200">official relay</strong>; GPT includes Azure and OpenAI official relay, official key, and an OpenAI <strong class="text-slate-200">pool</strong>; Claude includes AWS Bedrock, Anthropic enterprise-subscription and ccmax official relays. Chinese-model channels are listed on <a class="underline text-emerald-300" href="/chinese-models">/chinese-models</a> with their own supply types.</p>
     <p>Payment remains prepaid (USDT or corporate bank transfer). You are responsible for your own customer agreements; TokenDesk's relationship is with you. Buying from us does not grant you OpenAI, Anthropic or Google resale rights — see the footer disclaimer and <a class="underline text-emerald-300" href="/terms">Terms</a>.</p>
     <h2 class="text-xl font-semibold text-white pt-4">What to include in a reseller quote</h2>
     <ul class="list-disc pl-6 space-y-2 text-sm">
