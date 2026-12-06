@@ -25,7 +25,7 @@ export default {
 
 <h2>How a prepaid USDT top-up usually works</h2>
 <ol>
-<li>You agree a channel, supply type and rate in a written quote (for example Azure OpenAI channel at 40% of OpenAI's list price).</li>
+<li>You agree a channel, supply type and rate in a written quote (for example Azure official relay at 40% of OpenAI's list price, or Azure official key at 60%).</li>
 <li>The supplier gives you a deposit address and network (TRC20, ERC20, BEP20, and so on).</li>
 <li>You send USDT. After the required confirmations, the balance is credited.</li>
 <li>Usage is deducted from that balance at your contracted per-model rates.</li>

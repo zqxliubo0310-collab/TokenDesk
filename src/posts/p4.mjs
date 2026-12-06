@@ -64,6 +64,6 @@ export default {
 </ul>
 
 <h2>Buying Azure or OpenAI capacity below list</h2>
-<p>If you buy GPT capacity from a supplier, ask which platform the traffic actually runs on. On our <a href="/pricing#gpt">GPT price list</a>, the <strong>Azure OpenAI channel</strong> is 40% of OpenAI's list price and the <strong>OpenAI official relay</strong> is 65%. See <a href="/blog/official-api-key-vs-relay-vs-pool">official key vs relay vs pool</a> for what each means, then <a href="/contact">request a quote</a>.</p>
+<p>If you buy GPT capacity from a supplier, ask which platform the traffic actually runs on. On our <a href="/pricing#gpt">GPT price list</a>, the <strong>Azure official relay</strong> is 40% of OpenAI's list price, the <strong>Azure official key</strong> is 60%, and the <strong>OpenAI official relay</strong> is 65%. See <a href="/blog/official-api-key-vs-relay-vs-pool">official key vs relay vs pool</a> for what each means, then <a href="/contact">request a quote</a>.</p>
 `,
 };

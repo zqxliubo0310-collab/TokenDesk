@@ -31,7 +31,8 @@ export const VENDORS = [
   {
     id: "gpt", name: "OpenAI GPT", source: "openai", sourceName: "OpenAI API pricing",
     channels: [
-      { id: "az", internal: "AZ官转", label: "Azure OpenAI channel", supply: ["relay"], pct: 0.40, covers: "Full GPT text family + gpt-image-2", note: "Official relay to Azure OpenAI." },
+      { id: "az", internal: "AZ官转", label: "Azure official relay", supply: ["relay"], pct: 0.40, covers: "Full GPT text family + gpt-image-2", note: "Official relay to Azure OpenAI." },
+      { id: "az-key", internal: "AZ官key", label: "Azure official key", supply: ["key"], pct: 0.60, covers: "GPT text family", note: "A key issued on Azure OpenAI (the official platform) and handed to you." },
       { id: "oai", internal: "OpenAI官转", label: "OpenAI official relay", supply: ["relay"], pct: 0.65, covers: "Full GPT text family + gpt-image-2 / 2.5", note: "Requests forwarded to OpenAI's API." },
     ],
     models: [
@@ -118,3 +119,15 @@ export const fmt = (n) => {
   return "$" + (+n.toPrecision(2)).toString();
 };
 export const pctOf = (p) => Math.round(p * 100) + "%";
+
+export const vendorById = (id) => {
+  const v = VENDORS.find((x) => x.id === id);
+  if (!v) throw new Error(`Unknown vendor: ${id}`);
+  return v;
+};
+export const channelById = (vendorOrId, channelId) => {
+  const v = typeof vendorOrId === "string" ? vendorById(vendorOrId) : vendorOrId;
+  const c = v.channels.find((x) => x.id === channelId);
+  if (!c) throw new Error(`Unknown channel ${channelId} on ${v.id}`);
+  return c;
+};

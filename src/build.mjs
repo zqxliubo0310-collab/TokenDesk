@@ -26,9 +26,9 @@ const posts = [p1, p2, p6, p7, p8, p9, p3, p4, p5, p10].map((p) => ({
 const strip = (s) => s.replace(/<[^>]+>/g, "");
 const home = P.home(posts);
 const out = [
-  ["index.html", "/", `${BRAND} — GPT official channels from 40% of list price · Claude & Gemini API`, "Prepaid GPT, Claude and Gemini API capacity for businesses: Azure OpenAI channel from 40% of list, Claude via AWS Bedrock relay, Gemini via Google Cloud relay. USDT or corporate bank transfer.", home.html,
+  ["index.html", "/", `${BRAND} — GPT official relay from 40% of list price · Claude & Gemini API`, "Prepaid GPT, Claude and Gemini API capacity: Azure official relay at 40% of list, Azure official key at 60%, OpenAI official relay at 65%. Claude via AWS Bedrock relay, Gemini via Google Cloud relay. USDT or corporate bank transfer.", home.html,
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: home.faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: strip(a) } })) }],
-  ["pricing.html", "/pricing", `API pricing by channel: GPT, Claude, Gemini — ${BRAND}`, `GPT from 40% (Azure OpenAI channel) and 65% (OpenAI official relay), Claude from 65%, Gemini 45% of official list price. Per-model prices, supply type stated. Checked ${CHECKED}.`, P.pricing()],
+  ["pricing.html", "/pricing", `API pricing by channel: GPT, Claude, Gemini — ${BRAND}`, `GPT Azure official relay 40%, Azure official key 60%, OpenAI official relay 65%; Claude from 65%, Gemini 45% of official list. Per-model prices, supply type stated. Checked ${CHECKED}.`, P.pricing()],
   ["chinese-models.html", "/chinese-models", `Chinese model APIs: DeepSeek, Kimi, GLM, Qwen, Seedance, Wan — ${BRAND}`, "DeepSeek V4, Kimi K3, GLM, Qwen, Seedance and Wan via TokenDesk channels from 35% of list. Prepaid USDT or bank transfer for overseas teams. Tax included.", P.chinese()],
   ["contact.html", "/contact", `Get a quote — ${BRAND}`, "Request a written quote for GPT, Claude, Gemini or Chinese-model API capacity. Prepaid by USDT or corporate bank transfer.", P.contact()],
   ["enterprise.html", "/enterprise", `Enterprise API capacity — ${BRAND}`, "Written quotes, prepaid USDT or bank transfer, contracted TPM/RPM, official-relay channels for GPT, Claude and Gemini.", P.enterprise()],
@@ -42,13 +42,13 @@ const out = [
   ["privacy.html", "/privacy", `Privacy Policy — ${BRAND}`, `Privacy Policy for ${BRAND}.`, P.legal("privacy")],
   ["refund.html", "/refund", `Refund & Balance Policy — ${BRAND}`, `Refund and prepaid balance policy for ${BRAND}.`, P.legal("refund")],
   // SEO first batch (22)
-  ["gpt-api.html", "/gpt-api", `GPT API channels for B2B — ${BRAND}`, "Prepaid GPT API capacity via Azure OpenAI channel and OpenAI official relay. Supply type labelled. USDT or corporate bank transfer.", S.gptApi()],
+  ["gpt-api.html", "/gpt-api", `GPT API channels for B2B — ${BRAND}`, "Prepaid GPT API: Azure official relay at 40% of list, Azure official key at 60%, OpenAI official relay at 65%. Supply type labelled. USDT or corporate bank transfer.", S.gptApi()],
   ["claude-api.html", "/claude-api", `Claude API channels for B2B — ${BRAND}`, "Prepaid Claude API via AWS Bedrock relays from 65% of Anthropic list. Official relay. USDT or bank transfer.", S.claudeApi()],
   ["gemini-api.html", "/gemini-api", `Gemini API channels for B2B — ${BRAND}`, "Prepaid Gemini API via Google Cloud relay at 45% of list, including Nano Banana image models. Official relay.", S.geminiApi()],
   ["models.html", "/models", `Models and channels index — ${BRAND}`, "Browse GPT, Claude, Gemini and Chinese-model families TokenDesk sells. Live rates on Pricing.", S.modelsIndex()],
   ["compare/supply-types.html", "/compare/supply-types", `Official key vs relay vs pool — ${BRAND}`, "Compare official API key, official relay and pool supply types before you buy GPT, Claude or Gemini capacity.", S.compareSupplyTypes()],
   ["compare/openrouter.html", "/compare/openrouter", `OpenRouter alternative for B2B — ${BRAND}`, "Prepaid OpenRouter alternative with USDT or bank transfer, labelled supply types and written quotes.", S.compareOpenrouter()],
-  ["compare/azure-openai.html", "/compare/azure-openai", `Azure OpenAI vs OpenAI API — ${BRAND}`, "Compare Azure OpenAI and OpenAI API paths. TokenDesk Azure OpenAI channel as an official relay option.", S.compareAzureOpenai()],
+  ["compare/azure-openai.html", "/compare/azure-openai", `Azure OpenAI vs OpenAI API — ${BRAND}`, "Compare Azure OpenAI and OpenAI API paths. TokenDesk Azure official relay at 40% and Azure official key at 60%, plus OpenAI official relay at 65%.", S.compareAzureOpenai()],
   ["compare/buyers-checklist.html", "/compare/buyers-checklist", `Cheap API alternative checklist — ${BRAND}`, "Twelve due-diligence checks before moving OpenAI, Claude or Gemini spend to any reseller or relay.", S.compareBuyersChecklist()],
   ["pay-with-usdt.html", "/pay-with-usdt", `Pay for AI API with USDT — ${BRAND}`, "Prepaid USDT for GPT, Claude and Gemini API capacity. Chain details confirmed on your written quote.", S.payWithUsdt()],
   ["pay-with-bank-transfer.html", "/pay-with-bank-transfer", `Pay by corporate bank transfer — ${BRAND}`, "对公转账 / corporate wire for prepaid AI API capacity. Bank details issued on the quote only.", S.payWithBankTransfer()],

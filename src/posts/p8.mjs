@@ -40,8 +40,8 @@ export default {
 
 <h2>How TokenDesk differs (factually)</h2>
 <ul>
-<li><strong>Channels are a fixed % of official list</strong>, published on <a href="/pricing">/pricing</a>: GPT Azure OpenAI channel 40%, OpenAI official relay 65%, Claude AWS Bedrock relay 65–70%, Gemini Google Cloud relay 45%.</li>
-<li><strong>Supply type is labelled</strong> as Official relay on every overseas GPT/Claude/Gemini channel. We do not claim to be an OpenAI, Anthropic or Google partner.</li>
+<li><strong>Channels are a fixed % of official list</strong>, published on <a href="/pricing">/pricing</a>: GPT Azure official relay 40%, Azure official key 60%, OpenAI official relay 65%, Claude AWS Bedrock relay 65–70%, Gemini Google Cloud relay 45%.</li>
+<li><strong>Supply type is labelled</strong> on every channel (Official relay or Official key). Overseas Claude and Gemini are official relay; GPT includes Azure official relay, Azure official key and OpenAI official relay. We do not claim to be an OpenAI, Anthropic or Google partner.</li>
 <li><strong>Payment is prepaid</strong> by USDT or corporate bank transfer. Unused balance is refundable per our <a href="/refund">policy</a>.</li>
 <li><strong>Chinese models</strong> (DeepSeek, Kimi, GLM, Qwen, Seedance, Wan) are listed separately on <a href="/chinese-models">/chinese-models</a>.</li>
 <li><strong>Model catalog is smaller</strong> than OpenRouter by design — we sell contracted channels, not every model on the internet.</li>
@@ -57,9 +57,9 @@ export default {
 
 <h2>Pricing structure: fee-on-credit vs % of list</h2>
 <p>OpenRouter's public model is roughly “list price of the upstream, plus a fee when you buy credits” on Standard and Business plans (see OpenRouter's own pricing and enterprise pages for current percentages). That is transparent and easy to reason about when you want many models.</p>
-<p>TokenDesk's public model is different: each channel is a <strong>fixed percentage of the model maker's official list price</strong>. Azure OpenAI channel is 40% of OpenAI's list; OpenAI official relay is 65%; Claude AWS Bedrock relays are 65–70%; Gemini Google Cloud relay is 45%. If OpenAI raises list prices, our dollar price moves with it at the same percentage. That structure is better when you already know which upstream you want and you are optimising cost on that channel — not when you need hundreds of long-tail models.</p>
+<p>TokenDesk's public model is different: each channel is a <strong>fixed percentage of the model maker's official list price</strong>. Azure official relay is 40% of OpenAI's list; Azure official key is 60%; OpenAI official relay is 65%; Claude AWS Bedrock relays are 65–70%; Gemini Google Cloud relay is 45%. If OpenAI raises list prices, our dollar price moves with it at the same percentage. That structure is better when you already know which upstream you want and you are optimising cost on that channel — not when you need hundreds of long-tail models.</p>
 <h2>Reliability and fallbacks</h2>
-<p>OpenRouter's product includes routing and fallback across many providers. TokenDesk sells contracted channels; if you need multi-provider failover you can still buy more than one channel (for example Azure OpenAI channel plus OpenAI official relay) and route in your own gateway. Limits are per upstream, so splitting traffic raises your ceiling — the same advice we give in the <a href="/blog/openai-api-rate-limits-usage-tiers">rate-limits guide</a>.</p>
+<p>OpenRouter's product includes routing and fallback across many providers. TokenDesk sells contracted channels; if you need multi-provider failover you can still buy more than one channel (for example Azure official relay plus OpenAI official relay) and route in your own gateway. Limits are per upstream, so splitting traffic raises your ceiling — the same advice we give in the <a href="/blog/openai-api-rate-limits-usage-tiers">rate-limits guide</a>.</p>
 <h2>Data handling</h2>
 <p>On an official relay, prompts pass through the supplier's gateway on the way to the upstream. Ask any supplier — including OpenRouter and TokenDesk — what is logged, for how long, and whether zero-retention options exist. TokenDesk's <a href="/privacy">Privacy Policy</a> summarises what we collect; upstream providers also apply their own policies once the request reaches them.</p>
 
