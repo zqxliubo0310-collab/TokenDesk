@@ -1,36 +1,15 @@
-import { BRAND, CHECKED, SITE_URL, SOURCES, SUPPLY, CONTACT, fmt, pctOf } from "./data.mjs";
-import { sectionHead, ctaBlock, badge, badges } from "./pages.mjs";
-import { listOverseasModels, channelRateLine } from "./models-catalog.mjs";
+import { BRAND, CHECKED, SOURCES, fmt, pctOf } from "./data.mjs";
+import { ctaBlock, badges, checkedBanner, channelPctLine } from "./pages.mjs";
+import { listOverseasModels } from "./models-catalog.mjs";
+import { productLd } from "./schema.mjs";
 
 export { listOverseasModels, modelSlug } from "./models-catalog.mjs";
-
-function productJsonLd(entry) {
-  const { vendor: v, model: m, channels, path } = entry;
-  const offers = channels.map((c) => ({
-    "@type": "Offer",
-    name: `${c.label} (${pctOf(c.pct)} of list)`,
-    priceCurrency: "USD",
-    // Offer.price is a single number; use input price per 1M as the primary quoted unit.
-    price: Number((m.in * c.pct).toFixed(6)),
-    description: `Per 1M input tokens at ${pctOf(c.pct)} of official list. Output ${fmt(m.out * c.pct)}/1M${m.cache != null ? `; cached input ${fmt(m.cache * c.pct)}/1M` : ""}. Supply: ${c.supply.map((s) => SUPPLY[s].label).join(", ")}. Prepaid.`,
-    url: SITE_URL + path,
-    availability: "https://schema.org/InStock",
-    seller: { "@type": "Organization", name: BRAND, url: SITE_URL },
-  }));
-  return {
-    "@type": "Product",
-    name: `${m.id} API capacity — ${BRAND}`,
-    description: `Prepaid ${v.name} model ${m.id} via labelled ${BRAND} channels. Official list checked ${CHECKED}.`,
-    brand: { "@type": "Brand", name: v.name },
-    sku: m.id,
-    offers: offers.length === 1 ? offers[0] : { "@type": "AggregateOffer", priceCurrency: "USD", lowPrice: Math.min(...offers.map((o) => Number(o.price))), highPrice: Math.max(...offers.map((o) => Number(o.price))), offerCount: offers.length, offers },
-  };
-}
 
 export function modelPage(entry) {
   const { vendor: v, model: m, channels, path, slug } = entry;
   const sourceUrl = SOURCES[v.source];
   const hasCache = m.cache != null;
+  const pctLine = channelPctLine(channels);
 
   const priceCards = channels.map((c) => `
     <div class="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
@@ -49,8 +28,9 @@ export function modelPage(entry) {
 <section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
   <a href="/models" class="text-sm text-emerald-300 hover:text-emerald-200">← Models</a>
   <div class="mt-4 text-xs font-semibold uppercase tracking-[0.18em] text-emerald-400">${v.name}</div>
-  <h1 class="mt-3 text-3xl md:text-5xl font-semibold tracking-tight text-white font-mono leading-tight">${m.id}</h1>
-  <p class="mt-4 text-slate-400 max-w-2xl leading-relaxed">Official list vs ${BRAND} channel rates for this model. Supply type is labelled on every channel. ${BRAND} is an independent supplier — not affiliated with the model maker. Official prices checked ${CHECKED}${sourceUrl ? ` against <a class="underline text-emerald-300" href="${sourceUrl}" target="_blank" rel="noopener">${v.sourceName}</a>` : ""}.</p>
+  <h1 class="mt-3 text-3xl md:text-5xl font-semibold tracking-tight text-white leading-tight"><span class="font-mono">${m.id}</span> API pricing</h1>
+  <p class="mt-4 text-slate-400 max-w-2xl leading-relaxed">${m.id} API pricing versus the official list (${fmt(m.in)} in / ${fmt(m.out)} out per 1M tokens${hasCache ? `; cached input ${fmt(m.cache)}` : ""}). ${BRAND} channel rates: ${pctLine} of official list. Supply type is labelled on every channel. ${BRAND} is an independent supplier — not affiliated with the model maker.${sourceUrl ? ` Official list source: <a class="underline text-emerald-300" href="${sourceUrl}" target="_blank" rel="noopener">${v.sourceName}</a>.` : ""}</p>
+  ${checkedBanner(channels)}
   ${m.note ? `<p class="mt-3 text-sm text-amber-200/90">Note: ${m.note}</p>` : ""}
   <div class="mt-8 flex flex-wrap gap-3"><a href="/contact" class="btn-primary">Get a quote →</a><a href="/pricing#${v.id}" class="btn-ghost">Family pricing</a></div>
 </section>
@@ -107,10 +87,10 @@ ${ctaBlock()}`;
   return {
     file: `models/${slug}.html`,
     path,
-    title: `${m.id} API pricing — ${BRAND}`,
-    description: `${m.id}: official list ${fmt(m.in)}/${fmt(m.out)} per 1M vs ${BRAND} channels (${channels.map((c) => pctOf(c.pct)).join(", ")} of list). Supply labelled. Checked ${CHECKED}.`,
+    title: `${m.id} API pricing vs official list — ${BRAND}`,
+    description: `${m.id} API pricing: official list ${fmt(m.in)}/${fmt(m.out)} per 1M tokens vs ${BRAND} channels (${channels.map((c) => `${c.label} ${pctOf(c.pct)}`).join(", ")} of list). Supply labelled. Official list checked ${CHECKED}.`,
     body,
-    jsonld: productJsonLd(entry),
+    jsonld: productLd(entry),
   };
 }
 

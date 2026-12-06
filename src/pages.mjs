@@ -3,6 +3,32 @@ import { BRAND, CHECKED, SITE_URL, SOURCES, SUPPLY, VENDORS, CN_MODELS, CONTACT,
 export const badge = (k) => `<span class="${SUPPLY[k].cls}">${SUPPLY[k].label}</span>`;
 export const badges = (arr) => arr.map(badge).join(" ");
 
+/** Visible official-list check date plus the real per-channel percentages that apply (never a single sitewide rate). */
+export function channelPctLine(channels) {
+  return channels.map((c) => `${c.label} ${pctOf(c.pct)}`).join(" · ");
+}
+
+export function allOverseasChannels() {
+  return VENDORS.flatMap((v) => v.channels);
+}
+
+export function checkedBanner(channels, { grouped = false } = {}) {
+  let rates;
+  if (grouped) {
+    rates = VENDORS.map((v) => {
+      const bits = v.channels.map((c) => `${c.label} ${pctOf(c.pct)}`).join(", ");
+      return `<span class="text-slate-200 font-medium">${v.name}:</span> ${bits}`;
+    }).join("<br>");
+  } else {
+    rates = channelPctLine(channels);
+  }
+  return `
+  <aside class="mt-8 rounded-2xl border border-emerald-400/30 bg-emerald-400/[0.08] px-5 py-4">
+    <p class="text-sm font-semibold text-white">Official list prices checked ${CHECKED}</p>
+    <p class="mt-2 text-sm text-slate-300 leading-relaxed">${rates} of official list. Each channel is its own fixed percentage — not a single sitewide discount.</p>
+  </aside>`;
+}
+
 export const sectionHead = (eyebrow, title, sub = "", h = "h2") => `
   <div class="max-w-2xl">
     <div class="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-400">${eyebrow}</div>
@@ -128,7 +154,8 @@ export function home(posts) {
       <h1 class="mt-6 text-4xl md:text-6xl font-semibold tracking-tight text-white leading-[1.05]">GPT official relay from <span class="bg-gradient-to-r from-emerald-300 to-cyan-300 bg-clip-text text-transparent">40% of list price.</span></h1>
       <p class="mt-6 text-lg text-slate-400 leading-relaxed max-w-xl">Azure official relay 40%, Azure official key 60%, OpenAI official relay 68%, OpenAI official key 70%, OpenAI pool 10%. Claude official relays from 30% (ccmax) and AWS Bedrock from 65%. Gemini via Google Cloud relay at 45%. Prepaid by USDT or corporate bank transfer.</p>
       <div class="mt-8 flex flex-wrap gap-3"><a href="/contact" class="btn-primary">Get a quote →</a><a href="/pricing" class="btn-ghost">See all prices</a></div>
-      <p class="mt-5 text-xs text-slate-500">Independent supplier — not affiliated with or authorized by OpenAI, Anthropic or Google. Limited test credit for qualified business buyers. Official list prices checked ${CHECKED}.</p>
+      ${checkedBanner(allOverseasChannels(), { grouped: true })}
+      <p class="mt-5 text-xs text-slate-500">Independent supplier — not affiliated with or authorized by OpenAI, Anthropic or Google. Limited test credit for qualified business buyers.</p>
     </div>
     <div class="rounded-2xl border border-white/10 bg-[#0b1120] shadow-2xl shadow-emerald-500/5 overflow-hidden">
       <div class="flex items-center gap-1.5 border-b border-white/5 px-4 py-3"><span class="h-2.5 w-2.5 rounded-full bg-white/15"></span><span class="h-2.5 w-2.5 rounded-full bg-white/15"></span><span class="h-2.5 w-2.5 rounded-full bg-white/15"></span><span class="ml-3 text-xs text-slate-500 font-mono">channels · you pay % of official list</span></div>
@@ -222,7 +249,8 @@ export function ctaBlock() {
 export function pricing() {
   return `
 <section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
-  ${sectionHead("Pricing", "API prices by channel", `Each channel is a fixed percentage of the model maker's official list price. Pick the supply type that fits your workload; the per-model tables show what that means in dollars. Official lists checked ${CHECKED}.`, "h1")}
+  ${sectionHead("Pricing", "API prices by channel", "Each channel is a fixed percentage of the model maker's official list price. Pick the supply type that fits your workload; the per-model tables show what that means in dollars.", "h1")}
+  ${checkedBanner(allOverseasChannels(), { grouped: true })}
   <nav class="mt-8 flex flex-wrap gap-2 text-sm">${VENDORS.map((v) => `<a class="chip" href="#${v.id}">${v.name}</a>`).join("")}<a class="chip" href="/chinese-models">Chinese models</a></nav>
   <div class="mt-8">${taxNote}</div>
 </section>

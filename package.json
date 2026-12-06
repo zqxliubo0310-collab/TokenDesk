@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "build": "node src/build.mjs && npx @tailwindcss/cli -i src/styles.css -o www/styles.css --minify && cp vercel.json www/vercel.json",
+    "build": "node src/build.mjs && npx @tailwindcss/cli -i src/styles.css -o www/styles.css --minify",
     "serve": "npx serve www -l 48731"
   },
   "keywords": [],
