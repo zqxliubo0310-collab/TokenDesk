@@ -1,4 +1,5 @@
-import { BRAND, CHECKED, SOURCES, SUPPLY, VENDORS, CONTACT, pctOf } from "./data.mjs";
+import { BRAND, CHECKED, SOURCES, SUPPLY, VENDORS, CONTACT, pctOf, fmt } from "./data.mjs";
+import { listOverseasModels } from "./models-catalog.mjs";
 import { sectionHead, ctaBlock, channelTable, modelTable, badge, badges } from "./pages.mjs";
 
 const vendor = (id) => VENDORS.find((v) => v.id === id);
@@ -148,9 +149,20 @@ ${ctaBlock()}`;
 
 // ---------- 4. Models index ----------
 export function modelsIndex() {
+  const byVendor = {};
+  for (const e of listOverseasModels()) {
+    (byVendor[e.vendor.id] ||= []).push(e);
+  }
+  const modelLists = VENDORS.map((v) => {
+    const items = (byVendor[v.id] || []).map((e) =>
+      `<li><a class="text-emerald-300 hover:text-emerald-200 font-mono text-sm" href="${e.path}">${e.model.id}</a>` +
+      `<span class="text-slate-500 text-xs ml-2">${fmt(e.model.in)}/${fmt(e.model.out)} list → from ${pctOf(Math.min(...e.channels.map((c) => c.pct)))}</span></li>`
+    ).join("");
+    return `<div class="rounded-2xl border border-white/10 bg-white/[0.02] p-6"><h3 class="font-semibold text-white">${v.name}</h3><ul class="mt-4 space-y-2">${items}</ul></div>`;
+  }).join("");
   return `
 <section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
-  ${sectionHead("Models", "Models and channels index", "Families we sell today. Live rates live on Pricing — this page is a map, not a 700-model farm.", "h1")}
+  ${sectionHead("Models", "Models and channels index", `Families we sell today, plus per-model rate pages. Live tables also on Pricing. Official lists checked ${CHECKED}.`, "h1")}
   ${secondaryCta("/pricing", "See live rates")}
 </section>
 
@@ -159,8 +171,13 @@ export function modelsIndex() {
     ${linkCard("/gpt-api", "Family", "OpenAI GPT", `Azure OpenAI channel from ${pctOf(vendor("gpt").channels[0].pct)} · OpenAI official relay from ${pctOf(vendor("gpt").channels[1].pct)}. Both Official relay.`)}
     ${linkCard("/claude-api", "Family", "Anthropic Claude", `AWS Bedrock relays from ${pctOf(vendor("claude").channels[0].pct)}–${pctOf(vendor("claude").channels[1].pct)}. Official relay.`)}
     ${linkCard("/gemini-api", "Family", "Google Gemini", `Google Cloud relay at ${pctOf(vendor("gemini").channels[0].pct)} of list, including Nano Banana image models. Official relay.`)}
-    ${linkCard("/chinese-models", "Family", "Chinese models", "DeepSeek, Kimi, GLM, Qwen, Seedance, Wan — Official key, Official relay, Pool or Self-hosted, labelled per row.")}
+    ${linkCard("/chinese-models", "Family", "Chinese models", "DeepSeek, Kimi, GLM, Qwen, Seedance, Wan — Official key, Official relay, Pool or Self-hosted, labelled per row. USDT or bank transfer for overseas teams.")}
   </div>
+</section>
+
+<section class="mx-auto max-w-6xl px-5 pt-16">
+  ${sectionHead("Per-model pages", "Official list vs channel rates")}
+  <div class="mt-8 grid gap-5 lg:grid-cols-3">${modelLists}</div>
 </section>
 
 <section class="mx-auto max-w-3xl px-5 pt-16">

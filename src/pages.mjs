@@ -124,7 +124,7 @@ export function home(posts) {
       <h1 class="mt-6 text-4xl md:text-6xl font-semibold tracking-tight text-white leading-[1.05]">GPT official channels from <span class="bg-gradient-to-r from-emerald-300 to-cyan-300 bg-clip-text text-transparent">40% of list price.</span></h1>
       <p class="mt-6 text-lg text-slate-400 leading-relaxed max-w-xl">Claude and Gemini too: Claude via AWS Bedrock relay from 65%, Gemini via Google Cloud relay at 45%. Prepaid by USDT or corporate bank transfer.</p>
       <div class="mt-8 flex flex-wrap gap-3"><a href="/contact" class="btn-primary">Get a quote →</a><a href="/pricing" class="btn-ghost">See all prices</a></div>
-      <p class="mt-5 text-xs text-slate-500">Independent supplier — not affiliated with or authorized by OpenAI, Anthropic or Google. Limited test credit for qualified business buyers.</p>
+      <p class="mt-5 text-xs text-slate-500">Independent supplier — not affiliated with or authorized by OpenAI, Anthropic or Google. Limited test credit for qualified business buyers. Official list prices checked ${CHECKED}.</p>
     </div>
     <div class="rounded-2xl border border-white/10 bg-[#0b1120] shadow-2xl shadow-emerald-500/5 overflow-hidden">
       <div class="flex items-center gap-1.5 border-b border-white/5 px-4 py-3"><span class="h-2.5 w-2.5 rounded-full bg-white/15"></span><span class="h-2.5 w-2.5 rounded-full bg-white/15"></span><span class="h-2.5 w-2.5 rounded-full bg-white/15"></span><span class="ml-3 text-xs text-slate-500 font-mono">channels · you pay % of official list</span></div>
@@ -218,7 +218,7 @@ export function ctaBlock() {
 export function pricing() {
   return `
 <section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
-  ${sectionHead("Pricing", "API prices by channel", "Each channel is a fixed percentage of the model maker's official list price. Pick the supply type that fits your workload; the per-model tables show what that means in dollars.", "h1")}
+  ${sectionHead("Pricing", "API prices by channel", `Each channel is a fixed percentage of the model maker's official list price. Pick the supply type that fits your workload; the per-model tables show what that means in dollars. Official lists checked ${CHECKED}.`, "h1")}
   <nav class="mt-8 flex flex-wrap gap-2 text-sm">${VENDORS.map((v) => `<a class="chip" href="#${v.id}">${v.name}</a>`).join("")}<a class="chip" href="/chinese-models">Chinese models</a></nav>
   <div class="mt-8">${taxNote}</div>
 </section>
@@ -246,7 +246,10 @@ export function chinese() {
     </tr>`).join("");
   return `
 <section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
-  ${sectionHead("Chinese models", "GLM, DeepSeek, Kimi, Qwen, Seedance and Wan", "Leading Chinese models through official cloud channels (Zhipu, Volcano Engine, Alibaba Cloud, China Mobile Cloud, Moonshot), plan capacity and self-hosted deployments. You pay the percentage shown of the model's official list price.", "h1")}
+  ${sectionHead("Chinese models", "GLM, DeepSeek, Kimi, Qwen, Seedance and Wan", "Leading Chinese models through TokenDesk channels (Zhipu, Volcano Engine, Alibaba Cloud, China Mobile Cloud, Moonshot), plan capacity and self-hosted deployments. You pay the percentage shown of the model's official list price. Prices include 6% tax.", "h1")}
+  <div class="mt-8 rounded-2xl border border-emerald-400/20 bg-emerald-400/5 px-5 py-4 text-sm text-slate-300 leading-relaxed">
+    <strong class="text-white">For overseas teams.</strong> Buy prepaid access to the Chinese models we list without opening each Chinese cloud console yourself — request a written quote and settle by <a class="underline text-emerald-300" href="/pay-with-usdt">USDT</a> or <a class="underline text-emerald-300" href="/pay-with-bank-transfer">corporate / international bank transfer</a>. We are an independent supplier; we do not claim to bypass any provider's account rules or Terms of Service. See also <a class="underline text-emerald-300" href="/use-cases/overseas-teams">overseas teams</a>.
+  </div>
   <div class="mt-10 overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.02]">
     <table class="w-full min-w-[820px] text-sm">
       <thead class="text-left text-xs uppercase tracking-wider text-slate-400"><tr>
