@@ -33,3 +33,11 @@ The site is live at https://tokendesk.vercel.app (production).
 - Built `www/` (46 sitemap URLs including 22 new SEO pages).
 - Production deployment: **dpl_2LubuLhPUJkNKYRyc2eegpWUgch7**
 - Alias: https://tokendesk.vercel.app (READY). Method: Vercel MCP `upload_file` ×55 + `create_deployment` target=production.
+
+## Production deploy 2026-12-06 (Asia/Shanghai) — PR #2
+
+- Merged PR #2 (`seo-gso-layout-improvements`) → main (`86b30ce`).
+- Built `www/` (74 sitemap URLs: prior SEO pages + 28 `/models/*`).
+- Corrected sheet rates live: Azure official relay 40%, Azure official key 60%, OpenAI official relay 68%, OpenAI official key 70%, OpenAI pool 10%, Claude AWS Bedrock A 65% / B 70%, enterprise-subscription relay 85%, ccmax 30%. No public AWSB official key.
+- Production deployment: **dpl_GzckP8hEMomsdkmXN6cu1bjmpj7g**
+- Alias: https://tokendesk.vercel.app (READY). Method: Vercel MCP `upload_file` ×85 + `create_deployment` target=production.
