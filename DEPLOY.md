@@ -26,3 +26,10 @@ The site is live at https://tokendesk.vercel.app (production).
 - Method: Vercel MCP `upload_file` × 31 + `create_deployment` (team `team_yVxWQhg1vhYIfwBCpPtlBSWN`, project `tokendesk`)
 - Git: pushed to https://github.com/zqxliubo0310-collab/TokenDesk `main` @ `a022306`
 - New pages: /docs, /docs/openai-compatible, /docs/verify-model, /enterprise, /resellers, /faq + 4 blog posts
+
+## Production deploy 2026-12-06 (Asia/Shanghai)
+
+- Merged PR #1 (`seo-first-batch-pages`) → main (`9d1a9bf`).
+- Built `www/` (46 sitemap URLs including 22 new SEO pages).
+- Production deployment: **dpl_2LubuLhPUJkNKYRyc2eegpWUgch7**
+- Alias: https://tokendesk.vercel.app (READY). Method: Vercel MCP `upload_file` ×55 + `create_deployment` target=production.
