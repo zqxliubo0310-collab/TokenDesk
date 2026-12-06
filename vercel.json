@@ -4,11 +4,163 @@
   "headers": [
     {
       "source": "/llms.txt",
-      "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }]
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
     },
     {
       "source": "/llms-full.txt",
-      "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }]
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/gpt-6-2-astra-api-pricing",
+      "destination": "/models/gpt-6-2-astra",
+      "statusCode": 308
+    },
+    {
+      "source": "/gpt-6-2-sol-api-pricing",
+      "destination": "/models/gpt-6-2-sol",
+      "statusCode": 308
+    },
+    {
+      "source": "/gpt-6-astra-api-pricing",
+      "destination": "/models/gpt-6-astra",
+      "statusCode": 308
+    },
+    {
+      "source": "/gpt-6-1-sol-api-pricing",
+      "destination": "/models/gpt-6-1-sol",
+      "statusCode": 308
+    },
+    {
+      "source": "/gpt-6-1-terra-api-pricing",
+      "destination": "/models/gpt-6-1-terra",
+      "statusCode": 308
+    },
+    {
+      "source": "/gpt-6-luna-api-pricing",
+      "destination": "/models/gpt-6-luna",
+      "statusCode": 308
+    },
+    {
+      "source": "/gpt-5-6-sol-api-pricing",
+      "destination": "/models/gpt-5-6-sol",
+      "statusCode": 308
+    },
+    {
+      "source": "/gpt-5-6-terra-api-pricing",
+      "destination": "/models/gpt-5-6-terra",
+      "statusCode": 308
+    },
+    {
+      "source": "/gpt-5-6-luna-api-pricing",
+      "destination": "/models/gpt-5-6-luna",
+      "statusCode": 308
+    },
+    {
+      "source": "/gpt-5-5-api-pricing",
+      "destination": "/models/gpt-5-5",
+      "statusCode": 308
+    },
+    {
+      "source": "/gpt-5-4-api-pricing",
+      "destination": "/models/gpt-5-4",
+      "statusCode": 308
+    },
+    {
+      "source": "/gpt-image-2-api-pricing",
+      "destination": "/models/gpt-image-2",
+      "statusCode": 308
+    },
+    {
+      "source": "/gpt-image-2-5-api-pricing",
+      "destination": "/models/gpt-image-2-5",
+      "statusCode": 308
+    },
+    {
+      "source": "/claude-opus-5-api-pricing",
+      "destination": "/models/claude-opus-5",
+      "statusCode": 308
+    },
+    {
+      "source": "/claude-sonnet-5-api-pricing",
+      "destination": "/models/claude-sonnet-5",
+      "statusCode": 308
+    },
+    {
+      "source": "/claude-fable-5-1-api-pricing",
+      "destination": "/models/claude-fable-5-1",
+      "statusCode": 308
+    },
+    {
+      "source": "/claude-fable-5-api-pricing",
+      "destination": "/models/claude-fable-5",
+      "statusCode": 308
+    },
+    {
+      "source": "/claude-opus-4-8-api-pricing",
+      "destination": "/models/claude-opus-4-8",
+      "statusCode": 308
+    },
+    {
+      "source": "/claude-opus-4-7-api-pricing",
+      "destination": "/models/claude-opus-4-7",
+      "statusCode": 308
+    },
+    {
+      "source": "/claude-opus-4-6-api-pricing",
+      "destination": "/models/claude-opus-4-6",
+      "statusCode": 308
+    },
+    {
+      "source": "/claude-sonnet-4-6-api-pricing",
+      "destination": "/models/claude-sonnet-4-6",
+      "statusCode": 308
+    },
+    {
+      "source": "/gemini-4-carbon-api-pricing",
+      "destination": "/models/gemini-4-carbon",
+      "statusCode": 308
+    },
+    {
+      "source": "/gemini-4-neon-api-pricing",
+      "destination": "/models/gemini-4-neon",
+      "statusCode": 308
+    },
+    {
+      "source": "/gemini-4-hydrogen-api-pricing",
+      "destination": "/models/gemini-4-hydrogen",
+      "statusCode": 308
+    },
+    {
+      "source": "/gemini-3-8-flash-api-pricing",
+      "destination": "/models/gemini-3-8-flash",
+      "statusCode": 308
+    },
+    {
+      "source": "/gemini-3-1-pro-preview-api-pricing",
+      "destination": "/models/gemini-3-1-pro-preview",
+      "statusCode": 308
+    },
+    {
+      "source": "/gemini-3-pro-image-api-pricing",
+      "destination": "/models/gemini-3-pro-image",
+      "statusCode": 308
+    },
+    {
+      "source": "/gemini-3-1-flash-image-api-pricing",
+      "destination": "/models/gemini-3-1-flash-image",
+      "statusCode": 308
     }
   ]
 }

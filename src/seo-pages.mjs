@@ -11,6 +11,31 @@ const faqBlock = (items) => items.map(([q, a]) => `
     <p class="mt-3 text-sm text-slate-400 leading-relaxed">${a}</p>
   </details>`).join("");
 
+export const GPT_API_FAQS = [
+  ["Are you an official OpenAI partner?", `No. ${BRAND} is an independent supplier. Channels are labelled Official key or Official relay. See the footer disclaimer.`],
+  ["What does Official relay mean here?", "We forward your requests to Azure OpenAI or OpenAI's API. You call our gateway with the key we issue after prepay."],
+  ["Do you publish TPM/RPM on this page?", "No. Peak TPM/RPM are contracted per quote. Ask for the capacity you need on the contact form."],
+  ["Can I verify the model before scaling?", `Yes — run the checklist on <a class="underline text-emerald-300" href="/verify">/verify</a> and <a class="underline text-emerald-300" href="/docs/verify-model">/docs/verify-model</a>.`],
+];
+
+export const CLAUDE_API_FAQS = [
+  ["Is this an Anthropic partnership?", `No. Channels are Official relay to AWS Bedrock. ${BRAND} does not claim endorsement by Anthropic or AWS.`],
+  ["Why Bedrock relay?", "Two listed channels forward to AWS Bedrock (channel A and B differ in coverage and % of list). We also offer Anthropic enterprise-subscription and ccmax official relays — see the table above."],
+  ["Does prompt caching apply?", "Where the upstream supports it, cache hits and writes are billed at the same percentage of their official rate. Confirm on your quote."],
+];
+
+export const GEMINI_API_FAQS = [
+  ["Are you a Google Cloud partner?", `No. This is an Official relay channel. ${BRAND} is independent of Google.`],
+  ["Do image models use the same %?", "Yes — the channel % applies to listed text and image models. Output image tokens are priced from Google's list at that percentage."],
+];
+
+export const PAY_BANK_FAQS = [
+  ["Can I get banking details from this page?", "No. Account details are only on your written quote to reduce fraud."],
+  ["Is USDT still available?", `Yes — see <a class="underline text-emerald-300" href="/pay-with-usdt">Pay with USDT</a>.`],
+  ["Refunds?", `Unused prepaid balance follows the <a class="underline text-emerald-300" href="/refund">Refund &amp; Balance Policy</a>.`],
+];
+
+
 const secondaryCta = (href, label) =>
   `<div class="mt-8 flex flex-wrap gap-3"><a href="/contact" class="btn-primary">Get a quote →</a><a href="${href}" class="btn-ghost">${label}</a></div>`;
 
@@ -67,12 +92,7 @@ export function gptApi() {
 
 <section class="mx-auto max-w-3xl px-5 pt-16">
   ${sectionHead("FAQ", "GPT channel questions")}
-  <div class="mt-8 space-y-3">${faqBlock([
-    ["Are you an official OpenAI partner?", `No. ${BRAND} is an independent supplier. Channels are labelled Official key or Official relay. See the footer disclaimer.`],
-    ["What does Official relay mean here?", "We forward your requests to Azure OpenAI or OpenAI's API. You call our gateway with the key we issue after prepay."],
-    ["Do you publish TPM/RPM on this page?", "No. Peak TPM/RPM are contracted per quote. Ask for the capacity you need on the contact form."],
-    ["Can I verify the model before scaling?", `Yes — run the checklist on <a class="underline text-emerald-300" href="/verify">/verify</a> and <a class="underline text-emerald-300" href="/docs/verify-model">/docs/verify-model</a>.`],
-  ])}</div>
+  <div class="mt-8 space-y-3">${faqBlock(GPT_API_FAQS)}</div>
 </section>
 ${ctaBlock()}`;
 }
@@ -104,11 +124,7 @@ export function claudeApi() {
 
 <section class="mx-auto max-w-3xl px-5 pt-16">
   ${sectionHead("FAQ", "Claude channel questions")}
-  <div class="mt-8 space-y-3">${faqBlock([
-    ["Is this an Anthropic partnership?", `No. Channels are Official relay to AWS Bedrock. ${BRAND} does not claim endorsement by Anthropic or AWS.`],
-    ["Why Bedrock relay?", "Two listed channels forward to AWS Bedrock (channel A and B differ in coverage and % of list). We also offer Anthropic enterprise-subscription and ccmax official relays — see the table above."],
-    ["Does prompt caching apply?", "Where the upstream supports it, cache hits and writes are billed at the same percentage of their official rate. Confirm on your quote."],
-  ])}</div>
+  <div class="mt-8 space-y-3">${faqBlock(CLAUDE_API_FAQS)}</div>
 </section>
 ${ctaBlock()}`;
 }
@@ -140,10 +156,7 @@ export function geminiApi() {
 
 <section class="mx-auto max-w-3xl px-5 pt-16">
   ${sectionHead("FAQ", "Gemini channel questions")}
-  <div class="mt-8 space-y-3">${faqBlock([
-    ["Are you a Google Cloud partner?", `No. This is an Official relay channel. ${BRAND} is independent of Google.`],
-    ["Do image models use the same %?", "Yes — the channel % applies to listed text and image models. Output image tokens are priced from Google's list at that percentage."],
-  ])}</div>
+  <div class="mt-8 space-y-3">${faqBlock(GEMINI_API_FAQS)}</div>
 </section>
 ${ctaBlock()}`;
 }
@@ -390,11 +403,7 @@ export function payWithBankTransfer() {
     <p>Overseas catalog prices exclude tax; Chinese-model pages note where 6% tax is included. Your quote states the tax treatment for the invoice you need. See <a href="/pricing">Pricing</a> notes.</p>
     <h2>FAQ</h2>
   `)}
-  <div class="mt-6 space-y-3">${faqBlock([
-    ["Can I get banking details from this page?", "No. Account details are only on your written quote to reduce fraud."],
-    ["Is USDT still available?", `Yes — see <a class="underline text-emerald-300" href="/pay-with-usdt">Pay with USDT</a>.`],
-    ["Refunds?", `Unused prepaid balance follows the <a class="underline text-emerald-300" href="/refund">Refund &amp; Balance Policy</a>.`],
-  ])}</div>
+  <div class="mt-6 space-y-3">${faqBlock(PAY_BANK_FAQS)}</div>
 </section>
 ${ctaBlock()}`;
 }

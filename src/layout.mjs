@@ -28,6 +28,18 @@ function organizationLd() {
   return org;
 }
 
+function websiteLd() {
+  // WebSite only — TokenDesk is a B2B API capacity supplier, not an installable app, so no SoftwareApplication.
+  return {
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    name: BRAND,
+    url: SITE_URL,
+    publisher: { "@id": `${SITE_URL}/#organization` },
+    inLanguage: "en",
+  };
+}
+
 /** Strip page-level @context so we can nest under a shared @graph. */
 function asGraphNodes(jsonld) {
   if (!jsonld) return [];
@@ -53,7 +65,7 @@ export function page({ title, description, path, body, type = "website", jsonld 
         .join("\n")
     : "";
 
-  const graph = [organizationLd(), ...asGraphNodes(jsonld)];
+  const graph = [organizationLd(), websiteLd(), ...asGraphNodes(jsonld)];
   const schemaScript = `<script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org",
     "@graph": graph,
