@@ -41,3 +41,11 @@ The site is live at https://tokendesk.vercel.app (production).
 - Corrected sheet rates live: Azure official relay 40%, Azure official key 60%, OpenAI official relay 68%, OpenAI official key 70%, OpenAI pool 10%, Claude AWS Bedrock A 65% / B 70%, enterprise-subscription relay 85%, ccmax 30%. No public AWSB official key.
 - Production deployment: **dpl_GzckP8hEMomsdkmXN6cu1bjmpj7g**
 - Alias: https://tokendesk.vercel.app (READY). Method: Vercel MCP `upload_file` ×85 + `create_deployment` target=production.
+
+## Production deploy 2026-12-06 (Asia/Shanghai) — PR #3
+
+- Merged PR #3 (`seo-long-tail-aliases-schema`) → main (`26328b4`).
+- 28 `/[slug]-api-pricing` → `/models/[slug]` 308 redirects via `vercel.json`; sitemap stays on canonical `/models/*` only.
+- FAQPage / pricing ItemList+Offer schema + visible “Official list prices checked 5 Dec 2026” banners.
+- Production deployment: **dpl_AKo5jCuxzxYSRTRq5s9HnqNbi81g**
+- Alias: https://tokendesk.vercel.app (READY). Method: Vercel MCP `upload_file` ×85 + `create_deployment` target=production.
