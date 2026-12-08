@@ -11,6 +11,8 @@ import p1 from "./posts/p1.mjs"; import p2 from "./posts/p2.mjs"; import p3 from
 import p4 from "./posts/p4.mjs"; import p5 from "./posts/p5.mjs"; import p6 from "./posts/p6.mjs";
 import p7 from "./posts/p7.mjs"; import p8 from "./posts/p8.mjs"; import p9 from "./posts/p9.mjs";
 import p10 from "./posts/p10.mjs";
+import p11 from "./posts/p11.mjs"; import p12 from "./posts/p12.mjs"; import p13 from "./posts/p13.mjs";
+import p14 from "./posts/p14.mjs"; import p15 from "./posts/p15.mjs";
 
 const OUT = new URL("../www/", import.meta.url).pathname;
 rmSync(OUT, { recursive: true, force: true });
@@ -21,7 +23,7 @@ mkdirSync(OUT + "use-cases", { recursive: true });
 mkdirSync(OUT + "models", { recursive: true });
 
 const words = (h) => h.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
-const posts = [p1, p2, p6, p7, p8, p9, p3, p4, p5, p10].map((p) => ({
+const posts = [p1, p2, p6, p7, p8, p9, p3, p4, p5, p10, p11, p12, p13, p14, p15].map((p) => ({
   ...p, words: words(p.html), minutes: Math.max(4, Math.round(words(p.html) / 220)),
 }));
 
@@ -68,8 +70,12 @@ const out = [
   ["about.html", "/about", `About ${BRAND}`, "Who TokenDesk is: independent prepaid API supplier for GPT, Claude, Gemini and Chinese models.", S.aboutPage()],
 ];
 for (const p of posts) {
+  const articleLd = { "@type": "Article", headline: p.title, description: p.description, datePublished: p.date, dateModified: p.date, author: { "@type": "Organization", name: BRAND }, publisher: { "@type": "Organization", name: BRAND }, mainEntityOfPage: SITE_URL + "/blog/" + p.slug };
+  const jsonld = (p.faqs && p.faqs.length)
+    ? [articleLd, faqPageLd(p.faqs)]
+    : articleLd;
   out.push([`blog/${p.slug}.html`, `/blog/${p.slug}`, `${p.title} — ${BRAND}`, p.description, P.article(p, posts.filter((o) => o !== p).slice(0, 5)),
-    { "@context": "https://schema.org", "@type": "Article", headline: p.title, description: p.description, datePublished: p.date, dateModified: p.date, author: { "@type": "Organization", name: BRAND }, publisher: { "@type": "Organization", name: BRAND }, mainEntityOfPage: SITE_URL + "/blog/" + p.slug }, "article"]);
+    jsonld, "article"]);
 }
 const modelPages = allModelPageEntries();
 for (const mp of modelPages) {
@@ -112,6 +118,8 @@ function vercelConfig() {
       { source: "/llms-full.txt", headers: [{ key: "Content-Type", value: "text/plain; charset=utf-8" }] },
     ],
     redirects,
+    buildCommand: "npm run build",
+    outputDirectory: "www",
   };
 }
 
