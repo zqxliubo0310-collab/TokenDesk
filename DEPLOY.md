@@ -58,9 +58,11 @@ The site is live at https://tokendesk.vercel.app (production).
 - Alias: https://tokendesk.vercel.app (READY). Method: Vercel MCP `upload_file` ×85 + `create_deployment` target=production.
 - Live check: `/models/gpt-5-6-sol` title `gpt-5.6-sol API Pricing: $2.00/1M Input (40% Official Rate via Azure) | TokenDesk`; PriceSpecification in JSON-LD; rate-limits blog CTAs + sticky bar present.
 
-## Production deploy 2026-12-08 (Asia/Shanghai) — five SEO blog posts
+## Production deploy 2026-12-08 (Asia/Shanghai) — PR #6 (five SEO blog posts)
 
-- Branch: `blog-five-seo-posts` (PR TBD).
-- Posts: p11–p15 with TL;DR, visible FAQ + Article/FAQPage JSON-LD, distribution drafts in `docs-blog-distribution-drafts.md`.
-- Build: `npm run build` → outputDirectory `www`; Git-connected production deploy preferred.
+- Merged PR #6 (`blog-five-seo-posts`) → main (`2565c06`).
+- Posts p11–p15 + Article/FAQPage JSON-LD; `docs-blog-distribution-drafts.md` (X/HN only).
+- `build.mjs` keeps `buildCommand` / `outputDirectory: www` in generated `vercel.json`.
+- Production deployment: **dpl_3y44FyaNQ5Jg4FVyx5fvj5mYYH6Y** (READY, Git auto-deploy).
+- Alias: https://tokendesk.vercel.app
 - Skipped: Reddit posting; custom domain; inventing CN USD list prices.
