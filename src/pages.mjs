@@ -512,7 +512,7 @@ export function docsOpenai() {
 
   <h2 class="mt-12 text-xl font-semibold text-white">1. Curl</h2>
   <pre class="mt-4 overflow-x-auto rounded-xl border border-white/10 bg-black/40 p-4 text-sm text-emerald-100 font-mono">curl https://BASE_URL/v1/chat/completions \\
-  -H "Authorization: Bearer YOUR_API_KEY" \\
+  -H "Authorization: Bearer REPLACE_WITH_YOUR_KEY" \\
   -H "Content-Type: application/json" \\
   -d '{
     "model": "gpt-6.2-sol",
@@ -523,7 +523,7 @@ export function docsOpenai() {
   <pre class="mt-4 overflow-x-auto rounded-xl border border-white/10 bg-black/40 p-4 text-sm text-emerald-100 font-mono">from openai import OpenAI
 
 client = OpenAI(
-    api_key="YOUR_API_KEY",
+    api_key="REPLACE_WITH_YOUR_KEY",
     base_url="https://BASE_URL/v1",
 )
 

@@ -5,11 +5,33 @@ import { productLd } from "./schema.mjs";
 
 export { listOverseasModels, modelSlug } from "./models-catalog.mjs";
 
+/** Short SERP channel name: "Azure official relay" → "Azure". */
+function shortChannelLabel(label) {
+  return String(label)
+    .replace(/\s+official relay$/i, "")
+    .replace(/\s+official key$/i, " key")
+    .replace(/\s+relay$/i, "")
+    .trim();
+}
+
+/** Best titled rate: lowest % among non-pool channels (pool is a different product). */
+function bestTitleChannel(channels) {
+  const preferred = channels.filter((c) => !(c.supply || []).includes("pool"));
+  const pool = preferred.length ? preferred : channels;
+  return pool.slice().sort((a, b) => a.pct - b.pct || String(a.label).localeCompare(b.label))[0];
+}
+
 export function modelPage(entry) {
   const { vendor: v, model: m, channels, path, slug } = entry;
   const sourceUrl = SOURCES[v.source];
   const hasCache = m.cache != null;
   const pctLine = channelPctLine(channels);
+  const best = bestTitleChannel(channels);
+  const bestInput = m.in * best.pct;
+  const bestPct = pctOf(best.pct);
+  const bestShort = shortChannelLabel(best.label);
+  const title = `${m.id} API Pricing: ${fmt(bestInput)}/1M Input (${bestPct} Official Rate via ${bestShort}) | ${BRAND}`;
+  const description = `${m.id} API pricing from ${fmt(bestInput)}/1M input (${bestPct} of official list via ${bestShort}). Official list ${fmt(m.in)} in / ${fmt(m.out)} out per 1M${hasCache ? `; cached input ${fmt(m.cache)}` : ""}. Other ${BRAND} channels: ${channels.map((c) => `${c.label} ${pctOf(c.pct)}`).join(", ")}. Supply labelled. Official list checked ${CHECKED}.`;
 
   const priceCards = channels.map((c) => `
     <div class="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
@@ -29,7 +51,7 @@ export function modelPage(entry) {
   <a href="/models" class="text-sm text-emerald-300 hover:text-emerald-200">← Models</a>
   <div class="mt-4 text-xs font-semibold uppercase tracking-[0.18em] text-emerald-400">${v.name}</div>
   <h1 class="mt-3 text-3xl md:text-5xl font-semibold tracking-tight text-white leading-tight"><span class="font-mono">${m.id}</span> API pricing</h1>
-  <p class="mt-4 text-slate-400 max-w-2xl leading-relaxed">${m.id} API pricing versus the official list (${fmt(m.in)} in / ${fmt(m.out)} out per 1M tokens${hasCache ? `; cached input ${fmt(m.cache)}` : ""}). ${BRAND} channel rates: ${pctLine} of official list. Supply type is labelled on every channel. ${BRAND} is an independent supplier — not affiliated with the model maker.${sourceUrl ? ` Official list source: <a class="underline text-emerald-300" href="${sourceUrl}" target="_blank" rel="noopener">${v.sourceName}</a>.` : ""}</p>
+  <p class="mt-4 text-slate-400 max-w-2xl leading-relaxed">${m.id} API pricing versus the official list (${fmt(m.in)} in / ${fmt(m.out)} out per 1M tokens${hasCache ? `; cached input ${fmt(m.cache)}` : ""}). Best listed channel rate: <strong class="text-emerald-300">${fmt(bestInput)}/1M input</strong> (${bestPct} via ${bestShort}). All ${BRAND} channel rates: ${pctLine} of official list. Supply type is labelled on every channel. ${BRAND} is an independent supplier — not affiliated with the model maker.${sourceUrl ? ` Official list source: <a class="underline text-emerald-300" href="${sourceUrl}" target="_blank" rel="noopener">${v.sourceName}</a>.` : ""}</p>
   ${checkedBanner(channels)}
   ${m.note ? `<p class="mt-3 text-sm text-amber-200/90">Note: ${m.note}</p>` : ""}
   <div class="mt-8 flex flex-wrap gap-3"><a href="/contact" class="btn-primary">Get a quote →</a><a href="/pricing#${v.id}" class="btn-ghost">Family pricing</a></div>
@@ -71,7 +93,7 @@ export function modelPage(entry) {
   <pre class="mt-4 overflow-x-auto rounded-xl border border-white/10 bg-black/40 p-4 text-sm text-emerald-100 font-mono">from openai import OpenAI
 
 client = OpenAI(
-    api_key="YOUR_API_KEY",          # issued after prepay
+    api_key="REPLACE_WITH_YOUR_KEY",          # issued after prepay
     base_url="https://BASE_URL/v1",  # issued after prepay
 )
 
@@ -87,8 +109,8 @@ ${ctaBlock()}`;
   return {
     file: `models/${slug}.html`,
     path,
-    title: `${m.id} API pricing vs official list — ${BRAND}`,
-    description: `${m.id} API pricing: official list ${fmt(m.in)}/${fmt(m.out)} per 1M tokens vs ${BRAND} channels (${channels.map((c) => `${c.label} ${pctOf(c.pct)}`).join(", ")} of list). Supply labelled. Official list checked ${CHECKED}.`,
+    title,
+    description,
     body,
     jsonld: productLd(entry),
   };
