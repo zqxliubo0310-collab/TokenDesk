@@ -118,6 +118,8 @@ function vercelConfig() {
       { source: "/llms-full.txt", headers: [{ key: "Content-Type", value: "text/plain; charset=utf-8" }] },
     ],
     redirects,
+    buildCommand: "npm run build",
+    outputDirectory: "www",
   };
 }
 
