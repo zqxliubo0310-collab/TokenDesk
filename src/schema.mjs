@@ -18,16 +18,25 @@ export function faqPageLd(faqs) {
 /** Per-channel Offer for a model. price = USD per 1M input tokens at the channel rate. No invented listPrice or priceValidUntil. */
 export function channelOffers(entry) {
   const { vendor: v, model: m, channels, path } = entry;
-  return channels.map((c) => ({
-    "@type": "Offer",
-    name: `${c.label} (${pctOf(c.pct)} of list)`,
-    priceCurrency: "USD",
-    price: Number((m.in * c.pct).toFixed(6)),
-    description: `Per 1M input tokens at ${pctOf(c.pct)} of official list. Output ${fmt(m.out * c.pct)}/1M${m.cache != null ? `; cached input ${fmt(m.cache * c.pct)}/1M` : ""}. Official list input ${fmt(m.in)} / output ${fmt(m.out)} per 1M. Supply: ${c.supply.map((s) => SUPPLY[s].label).join(", ")}. Prepaid. Official list checked ${CHECKED}.`,
-    url: SITE_URL + path,
-    availability: "https://schema.org/InStock",
-    seller: { "@type": "Organization", name: BRAND, url: SITE_URL, "@id": `${SITE_URL}/#organization` },
-  }));
+  return channels.map((c) => {
+    const price = Number((m.in * c.pct).toFixed(6));
+    return {
+      "@type": "Offer",
+      name: `${c.label} (${pctOf(c.pct)} of list)`,
+      priceCurrency: "USD",
+      price,
+      priceSpecification: {
+        "@type": "PriceSpecification",
+        price,
+        priceCurrency: "USD",
+        unitText: "1M input tokens",
+      },
+      description: `Per 1M input tokens at ${pctOf(c.pct)} of official list. Output ${fmt(m.out * c.pct)}/1M${m.cache != null ? `; cached input ${fmt(m.cache * c.pct)}/1M` : ""}. Official list input ${fmt(m.in)} / output ${fmt(m.out)} per 1M. Supply: ${c.supply.map((s) => SUPPLY[s].label).join(", ")}. Prepaid. Official list checked ${CHECKED}.`,
+      url: SITE_URL + path,
+      availability: "https://schema.org/InStock",
+      seller: { "@type": "Organization", name: BRAND, url: SITE_URL, "@id": `${SITE_URL}/#organization` },
+    };
+  });
 }
 
 export function productLd(entry) {

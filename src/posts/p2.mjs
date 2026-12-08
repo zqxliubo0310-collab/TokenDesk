@@ -6,6 +6,12 @@ export default {
   html: `
 <p>Rate limits are the most common reason a working prototype falls over in production. This guide summarises how OpenAI's limits work as of December 2026, using OpenAI's own <a href="https://developers.openai.com/api/docs/guides/rate-limits" target="_blank" rel="nofollow noopener">rate limits guide</a>, and compares them with Azure OpenAI's quota tiers.</p>
 
+
+<div class="not-prose my-8 rounded-2xl border border-emerald-400/30 bg-emerald-400/10 p-5 md:p-6">
+<p class="m-0 text-sm md:text-base text-slate-200 leading-relaxed"><strong class="text-white">Don't want to grind OpenAI tiers from Build upward?</strong> Azure official relay channels can contract T3–T6-style TPM (about 4M–15M default reference for <code class="rounded bg-black/30 px-1.5 py-0.5 font-mono text-emerald-200">gpt-5.5</code>) at <strong class="text-emerald-300">40% of list</strong> — supply labelled in writing. <a class="text-emerald-300 underline underline-offset-2 hover:text-emerald-200" href="/#tiers">See Azure tier capacity</a> · <a class="text-emerald-300 underline underline-offset-2 hover:text-emerald-200" href="/models/gpt-5-6-sol">gpt-5.6-sol pricing</a> · <a class="text-emerald-300 underline underline-offset-2 hover:text-emerald-200" href="/contact">Get a quote</a>.</p>
+</div>
+
+
 <h2>What is limited</h2>
 <p>OpenAI measures usage in several dimensions at once: <strong>RPM</strong> (requests per minute), <strong>RPD</strong> (requests per day), <strong>TPM</strong> (tokens per minute), <strong>TPD</strong> (tokens per day), <strong>IPM</strong> (images per minute) and, for some streaming audio models, audio minutes per minute. You hit whichever limit fills first. OpenAI's own example: with an RPM of 20, twenty tiny requests exhaust your limit even if you have used almost none of your TPM.</p>
 <p>A few rules from the documentation that often surprise teams:</p>
@@ -59,6 +65,10 @@ export default {
 </table>
 <p>Newer models start lower: at Tier 1, <code>gpt-6.2-sol</code> has a default Global Standard quota of 250 RPM and 250,000 TPM. You can request more quota in the Foundry portal, but Microsoft states that a request does not guarantee approval and that priority goes to customers actively using their existing quota.</p>
 
+
+<p class="not-prose rounded-xl border border-white/10 bg-white/[0.03] p-4 text-sm text-slate-300 leading-relaxed">Need contracted TPM in the T3–T6 band without waiting on spend tiers? Our Azure official relay is priced at 40% of list with supply type stated on the quote. <a class="text-emerald-300 underline hover:text-emerald-200" href="/#tiers">Azure tier section</a> · <a class="text-emerald-300 underline hover:text-emerald-200" href="/contact">Request a quote</a> with your peak TPM.</p>
+
+
 <h2>Reading your limits at runtime</h2>
 <p>OpenAI returns rate-limit headers on responses, including <code>x-ratelimit-limit-requests</code>, <code>x-ratelimit-remaining-tokens</code> and <code>x-ratelimit-reset-tokens</code>, plus project-scoped token headers when a project limit applies. On a temporary <code>429</code> you may receive <code>Retry-After</code>, the minimum number of seconds to wait. Log these headers — they tell you which limit you are actually hitting.</p>
 
@@ -72,6 +82,10 @@ export default {
 <li><strong>Spread load across projects, platforms or channels.</strong> Limits are per organization/project and per platform, so combining OpenAI direct, Azure OpenAI and other channels raises the ceiling.</li>
 <li><strong>Set alerts.</strong> OpenAI supports approaching-rate-limit alerts and spend alerts; use them before your users notice.</li>
 </ol>
+
+
+<p class="not-prose rounded-xl border border-white/10 bg-white/[0.03] p-4 text-sm text-slate-300 leading-relaxed">If 429s persist after backoff and right-sizing, the bottleneck is usually the tier ceiling — not your client. Skip the grind: <a class="text-emerald-300 underline hover:text-emerald-200" href="/contact">ask for a written TPM/RPM quote</a> on Azure official relay (from 40% of list) or compare channels on <a class="text-emerald-300 underline hover:text-emerald-200" href="/#tiers">/#tiers</a>.</p>
+
 
 <h2>Planning capacity: a quick method</h2>
 <p>Most teams underestimate peak TPM because they size from averages. A simple way to plan:</p>

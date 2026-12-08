@@ -500,12 +500,12 @@ export function docsQuickstart() {
     ${[
       ["Get a quote", `Submit <a class="underline text-emerald-300" href="/contact">/contact</a> with models, supply type, volume, peak TPM/RPM and payment method.`],
       ["Prepay", "USDT or corporate bank transfer per the written instructions."],
-      ["Save credentials", "Store <code class=\"text-emerald-200\">YOUR_API_KEY</code> and <code class=\"text-emerald-200\">https://BASE_URL/v1</code> like passwords."],
+      ["Save credentials", "Store <code class=\"text-emerald-200\">REPLACE_WITH_YOUR_KEY</code> and <code class=\"text-emerald-200\">https://BASE_URL/v1</code> like passwords."],
       ["First call", `Use curl or the OpenAI SDK — copy from <a class="underline text-emerald-300" href="/docs/openai-compatible">OpenAI-compatible setup</a>.`],
       ["Verify", `Confirm the returned model field: <a class="underline text-emerald-300" href="/docs/verify-model">verify checklist</a>.`],
     ].map(([t,d],i)=>`<li class="rounded-2xl border border-white/10 bg-white/[0.02] p-6"><div class="font-mono text-sm text-emerald-400">0${i+1}</div><h2 class="mt-2 text-lg font-semibold text-white">${t}</h2><p class="mt-2 text-sm text-slate-400 leading-relaxed">${d}</p></li>`).join("")}
   </ol>
-  <pre class="mt-10 overflow-x-auto rounded-xl border border-white/10 bg-black/40 p-4 text-sm text-emerald-100 font-mono">export OPENAI_API_KEY="YOUR_API_KEY"
+  <pre class="mt-10 overflow-x-auto rounded-xl border border-white/10 bg-black/40 p-4 text-sm text-emerald-100 font-mono">export OPENAI_API_KEY="REPLACE_WITH_YOUR_KEY"
 export OPENAI_BASE_URL="https://BASE_URL/v1"
 
 curl "$OPENAI_BASE_URL/chat/completions" \\
@@ -531,14 +531,14 @@ export function docsClaudeCode() {
     <h2>Prerequisites</h2>
     <ul>
       <li>Prepaid Claude channel (Bedrock, enterprise-subscription or ccmax official relay) agreed on your quote.</li>
-      <li><code>YOUR_API_KEY</code> and <code>https://BASE_URL</code> from the welcome message.</li>
+      <li><code>REPLACE_WITH_YOUR_KEY</code> and <code>https://BASE_URL</code> from the welcome message.</li>
       <li>Claude Code installed per Anthropic's instructions.</li>
     </ul>
     <h2>Configure</h2>
     <p>Set the environment variables your Claude Code build expects for a custom API endpoint and key to the placeholders above. Example shape (adjust names to match your installed version):</p>
   `)}
   <pre class="mt-4 overflow-x-auto rounded-xl border border-white/10 bg-black/40 p-4 text-sm text-emerald-100 font-mono"># Example — confirm exact names in Claude Code docs for your version
-export ANTHROPIC_API_KEY="YOUR_API_KEY"
+export ANTHROPIC_API_KEY="REPLACE_WITH_YOUR_KEY"
 export ANTHROPIC_BASE_URL="https://BASE_URL"</pre>
   ${proseWrap(`
     <h2>Verify</h2>
@@ -561,7 +561,7 @@ export function docsCursor() {
   ${proseWrap(`
     <h2>Prerequisites</h2>
     <ul>
-      <li>Prepaid channel and <code>YOUR_API_KEY</code> + <code>https://BASE_URL/v1</code> from your quote.</li>
+      <li>Prepaid channel and <code>REPLACE_WITH_YOUR_KEY</code> + <code>https://BASE_URL/v1</code> from your quote.</li>
       <li>Cursor build that allows a custom OpenAI-compatible endpoint.</li>
     </ul>
     <h2>Configure</h2>
@@ -591,12 +591,12 @@ export function docsCodex() {
     <h2>Prerequisites</h2>
     <ul>
       <li>Prepaid GPT channel (Azure or OpenAI official relay, official key, or OpenAI pool) on your quote.</li>
-      <li><code>YOUR_API_KEY</code> and <code>https://BASE_URL/v1</code>.</li>
+      <li><code>REPLACE_WITH_YOUR_KEY</code> and <code>https://BASE_URL/v1</code>.</li>
     </ul>
     <h2>Configure</h2>
     <p>Typical pattern for OpenAI-compatible CLIs:</p>
   `)}
-  <pre class="mt-4 overflow-x-auto rounded-xl border border-white/10 bg-black/40 p-4 text-sm text-emerald-100 font-mono">export OPENAI_API_KEY="YOUR_API_KEY"
+  <pre class="mt-4 overflow-x-auto rounded-xl border border-white/10 bg-black/40 p-4 text-sm text-emerald-100 font-mono">export OPENAI_API_KEY="REPLACE_WITH_YOUR_KEY"
 export OPENAI_BASE_URL="https://BASE_URL/v1"
 # Then run your Codex CLI pointing at MODEL_ID_FROM_QUOTE</pre>
   ${proseWrap(`

@@ -51,8 +51,23 @@ function asGraphNodes(jsonld) {
   });
 }
 
+
+function articleQuoteCta() {
+  return `<aside id="article-quote-cta" class="fixed bottom-0 inset-x-0 z-50 border-t border-emerald-400/25 bg-[#070a12]/95 backdrop-blur px-4 py-3 shadow-[0_-8px_30px_rgba(0,0,0,0.45)]" role="complementary" aria-label="Get a quote">
+  <div class="mx-auto max-w-6xl flex flex-wrap items-center justify-between gap-3">
+    <p class="text-sm text-slate-200 leading-snug min-w-0 flex-1"><span class="text-emerald-300 font-semibold">Skip OpenAI tier grind</span> · Azure relay from 40% of list</p>
+    <div class="flex items-center gap-2 shrink-0">
+      <a href="/contact" class="btn-primary text-sm py-2 px-4">Get a quote</a>
+      <button type="button" class="rounded-lg border border-white/15 px-2.5 py-2 text-xs text-slate-400 hover:text-white hover:bg-white/5" aria-label="Dismiss quote bar" onclick="const el=document.getElementById('article-quote-cta'); if(el){el.remove();} document.documentElement.classList.remove('has-article-cta'); try{sessionStorage.setItem('td_hide_article_cta','1');}catch(e){}">Dismiss</button>
+    </div>
+  </div>
+</aside>
+<script>(function(){try{if(sessionStorage.getItem('td_hide_article_cta')==='1'){var el=document.getElementById('article-quote-cta'); if(el)el.remove(); document.documentElement.classList.remove('has-article-cta');}else{document.documentElement.classList.add('has-article-cta');}}catch(e){document.documentElement.classList.add('has-article-cta');}})();</script>`;
+}
+
 export function page({ title, description, path, body, type = "website", jsonld = null, lang = "en", altUrls = null }) {
   const url = SITE_URL + (path === "/" ? "/" : path);
+  const articleCtaHtml = type === "article" ? articleQuoteCta() : "";
   const nav = NAV.map(([href, label]) => `<a href="${href}" class="text-sm text-slate-300 hover:text-white transition whitespace-nowrap">${label}</a>`).join("");
   const ogLocale = String(lang).toLowerCase().startsWith("zh") ? "zh_CN" : "en_US";
 
@@ -93,6 +108,7 @@ ${hreflangTags ? hreflangTags + "\n" : ""}<link rel="alternate" type="text/plain
 <meta name="twitter:image" content="${SITE_URL}/og.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
+${type === "article" ? `<style>.has-article-cta body{padding-bottom:5.5rem}@media(min-width:640px){.has-article-cta body{padding-bottom:4.25rem}}</style>` : ""}
 <meta name="google-site-verification" content="ZJZIjrzjG-TNIhk6ngLUqfFr3UtDx_d5n5FzO9z4zAU">
 <meta name="msvalidate.01" content="B6C6438DDA7235AAF2E848E08DB87F0D">
 ${schemaScript}
@@ -148,6 +164,7 @@ ${body}
     <p class="mx-auto max-w-6xl px-5 py-6 text-xs leading-relaxed text-slate-500">${DISCLAIMER}</p>
   </div>
 </footer>
+${articleCtaHtml}
 </body>
 </html>`;
 }
