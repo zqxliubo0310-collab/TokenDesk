@@ -462,12 +462,24 @@ export function blogIndex(posts) {
 }
 
 export function article(p, others) {
+  const faqBlock = (p.faqs && p.faqs.length)
+    ? `<div class="mt-14">
+  <h2 class="text-xl font-semibold text-white">FAQ</h2>
+  <div class="mt-4 space-y-3">${p.faqs.map(([q, a]) => `
+    <details class="group rounded-xl border border-white/10 bg-white/[0.02] px-5 py-4 open:bg-white/[0.04]">
+      <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-white">${q}<span class="text-slate-500 transition group-open:rotate-45 text-xl leading-none">+</span></summary>
+      <p class="mt-3 text-sm text-slate-400 leading-relaxed">${a}</p>
+    </details>`).join("")}
+  </div>
+</div>`
+    : "";
   return `
 <article class="mx-auto max-w-3xl px-5 pt-16 md:pt-20">
   <a href="/blog" class="text-sm text-emerald-300 hover:text-emerald-200">← All articles</a>
   <h1 class="mt-6 text-3xl md:text-5xl font-semibold tracking-tight text-white leading-tight">${p.title}</h1>
   <div class="mt-4 text-sm text-slate-500">${p.date} · ${p.minutes} min read · Official prices checked ${CHECKED}</div>
   <div class="prose-td mt-10">${p.html}</div>
+  ${faqBlock}
   <div class="mt-12 rounded-xl border border-white/10 bg-white/[0.02] p-5 text-sm text-slate-400">${BRAND} is an independent API supplier and is not affiliated with or authorized by any model provider named in this article. Prices and limits change; always confirm on the official pages linked above.</div>
   <div class="mt-12"><h2 class="text-lg font-semibold text-white">More guides</h2><ul class="mt-4 space-y-2">${others.map((o) => `<li><a class="text-emerald-300 hover:text-emerald-200" href="/blog/${o.slug}">${o.title}</a></li>`).join("")}</ul></div>
 </article>
