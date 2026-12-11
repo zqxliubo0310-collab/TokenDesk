@@ -39,7 +39,7 @@ export default {
 <li>Set the model id to a Claude model your channel supports (for example Claude Sonnet 5 or Claude Opus 5).</li>
 <li>Send one trivial request and confirm the response <code>model</code> field matches what you asked for.</li>
 </ol>
-<p>Do the same for Codex / Cursor: most accept an OpenAI-compatible base URL. If your agent needs the Anthropic Messages format, confirm the relay exposes it — TokenDesk quotes state which protocols each channel supports.</p>
+<p>Do the same for Codex / Cursor: most accept an OpenAI-compatible base URL. If your agent needs the Anthropic Messages format, confirm the relay exposes it — TokenDesk quotes state which protocols each channel supports. Step-by-step env vars are in the <a href="/docs/claude-code">Claude Code setup guide</a>.</p>
 
 <h2>Capacity planning for a small team</h2>
 <ol>
@@ -51,7 +51,7 @@ export default {
 <p>Do not rely on “no limit” marketing. Every upstream has limits; good suppliers put contracted capacity in writing. See <a href="/blog/openai-api-rate-limits-usage-tiers">rate limits explained</a> for how OpenAI and Azure tiers work when your agents also call GPT.</p>
 
 <h2>Claude on Bedrock vs Claude on the Anthropic API</h2>
-<p>TokenDesk's public Claude channels include <strong>AWS Bedrock official relays</strong> at 65% and 70% of Anthropic's published Claude API base rates, an <strong>Anthropic enterprise-subscription official relay</strong> at 85%, and an <strong>Anthropic ccmax official relay</strong> at 30%, unless your quote states otherwise. Anthropic's own pricing page notes that Bedrock and Google Cloud have their own price lists, and that regional endpoints can carry a premium over global ones. If you need a specific Bedrock region or data-residency setup, say so in the quote — it can change both availability and price.</p>
+<p>TokenDesk's public Claude channels include <strong>AWS Bedrock official relays</strong> at 65% and 70% of Anthropic's published Claude API base rates, an <strong>Anthropic enterprise-subscription official relay</strong> at 85%, and an <strong>Anthropic ccmax official relay</strong> at 30%, unless your quote states otherwise. Anthropic's own pricing page notes that Bedrock and Google Cloud have their own price lists, and that regional endpoints can carry a premium over global ones. If you need a specific Bedrock region or data-residency setup, say so in the quote — it can change both availability and price. Channel details for that route are on the <a href="/claude-bedrock-relay">Claude Bedrock relay page</a>.</p>
 <h2>Common integration mistakes</h2>
 <ul>
 <li><strong>Wrong model id.</strong> Agents sometimes default to an old Sonnet or Opus id. Use the ids in your welcome message.</li>
@@ -64,7 +64,7 @@ export default {
 
 <h2>A sensible setup</h2>
 <ul>
-<li><strong>Daily coding:</strong> Claude Sonnet 5 / 5.5 on an official-relay Bedrock channel, with caching on.</li>
+<li><strong>Daily coding:</strong> Claude Sonnet 5 / 5.5 on an official-relay Bedrock channel, with caching on — current channel rates are on the <a href="/pricing">channel pricing page</a>.</li>
 <li><strong>Hard reasoning steps:</strong> route only those turns to Opus.</li>
 <li><strong>Bulk / offline jobs:</strong> Batch API where the agent supports it, or a separate lower-priority key.</li>
 <li><strong>Payment:</strong> prepaid USDT or corporate bank transfer so a card decline never stops the team mid-sprint.</li>

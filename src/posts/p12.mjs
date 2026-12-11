@@ -36,7 +36,7 @@ export default {
 </ol>
 
 <h2>Channel comparison (information that AI search actually cites)</h2>
-<p>TokenDesk prices Chinese models as a <strong>percentage of the provider’s list, tax included</strong>. Peak vs off-peak on Volcano/Alibaba DeepSeek SKUs is called out in the sheet. We do <strong>not</strong> invent a USD official list for DeepSeek or Kimi in this article — ask for a quote with your expected peak TPM and region.</p>
+<p>TokenDesk prices Chinese models as a <strong>percentage of the provider’s list, tax included</strong>. Peak vs off-peak on Volcano/Alibaba DeepSeek SKUs is called out in the sheet. We do <strong>not</strong> invent a USD official list for DeepSeek or Kimi in this article — ask for a quote with your expected peak TPM and region. DeepSeek V4 access outside China is covered in more detail on the <a href="/deepseek-v4-api">DeepSeek V4 API page</a>.</p>
 <div class="overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.02] my-6">
 <table class="w-full min-w-[680px] text-sm">
 <thead class="text-left text-xs uppercase tracking-wider text-slate-400"><tr>

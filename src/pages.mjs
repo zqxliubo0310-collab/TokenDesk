@@ -122,7 +122,7 @@ export function home(posts) {
   const steps = [
     ["Request a quote", "Tell us the models, supply type, monthly volume and peak TPM/RPM you need."],
     ["Agree terms", "We confirm channel, supply type, rate, contracted TPM/RPM per model and the minimum top-up in writing."],
-    ["Prepay", "Top up by USDT or corporate bank transfer. Limited test credit is available for qualified business buyers."],
+    ["Prepay", `Top up by USDT or corporate bank transfer. <a class="underline text-emerald-300" href="/contact#test-credit">Limited test credit</a> is available for qualified business buyers.`],
     ["Go live", "Receive your key and endpoint. Usage is deducted from your balance; unused balance is refundable."],
   ].map(([t, d], i) => `<li class="rounded-2xl border border-white/10 bg-white/[0.02] p-6"><div class="font-mono text-sm text-emerald-400">0${i + 1}</div><h3 class="mt-2 font-semibold text-white">${t}</h3><p class="mt-2 text-sm text-slate-400 leading-relaxed">${d}</p></li>`).join("");
 
@@ -133,7 +133,7 @@ export function home(posts) {
     ["Is there a TPM or RPM limit?", "Yes — every channel has limits. We agree a contracted TPM/RPM per model in your quote and put it in writing. Upstream provider limits also apply."],
     ["Which regions can you serve?", "Tell us where your requests originate when you ask for a quote. We confirm availability for your region and use case before you pay."],
     ["How does billing work?", "Prepaid. You top up by USDT or corporate bank transfer and usage is deducted per request at your contracted rates. GPT, Claude and Gemini prices exclude tax (add 6% if you need an invoice); Chinese-model prices include 6% tax."],
-    ["Can I test before committing?", "Yes. Limited test credit is available for qualified business buyers — ask for it in your quote request."],
+    ["Can I test before committing?", `Yes. Limited test credit is available for qualified business buyers — <a class="underline" href="/contact#test-credit">ask for it in your quote request</a>.`],
     ["Do you work with resellers and platforms?", "Yes. Many buyers are platforms that serve their own customers. Ask for separate keys per project or customer when you request a quote."],
     ["Is unused balance refundable?", `Yes, unused prepaid balance is refundable on request. See the <a class="underline" href="/refund">Refund &amp; Balance Policy</a>.`],
   ];
@@ -151,11 +151,11 @@ export function home(posts) {
   <div class="relative mx-auto max-w-6xl px-5 pt-20 pb-14 md:pt-28 grid gap-12 lg:grid-cols-[1.15fr_1fr] items-center">
     <div>
       <span class="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-300"><span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>Supply type stated for every channel</span>
-      <h1 class="mt-6 text-4xl md:text-6xl font-semibold tracking-tight text-white leading-[1.05]">GPT official relay from <span class="bg-gradient-to-r from-emerald-300 to-cyan-300 bg-clip-text text-transparent">40% of list price.</span></h1>
+      <h1 class="mt-6 text-4xl md:text-6xl font-semibold tracking-tight text-white leading-[1.05]">Cheap OpenAI, Claude &amp; Gemini API access from <span class="bg-gradient-to-r from-emerald-300 to-cyan-300 bg-clip-text text-transparent">30% of list price.</span></h1>
       <p class="mt-6 text-lg text-slate-400 leading-relaxed max-w-xl">Azure official relay 40%, Azure official key 60%, OpenAI official relay 68%, OpenAI official key 70%, OpenAI pool 10%. Claude official relays from 30% (ccmax) and AWS Bedrock from 65%. Gemini via Google Cloud relay at 45%. Prepaid by USDT or corporate bank transfer.</p>
-      <div class="mt-8 flex flex-wrap gap-3"><a href="/contact" class="btn-primary">Get a quote →</a><a href="/pricing" class="btn-ghost">See all prices</a></div>
+      <div class="mt-8 flex flex-wrap gap-3"><a href="/contact" class="btn-primary">Get a quote →</a><a href="/contact#test-credit" class="btn-ghost !border-emerald-400/40 !bg-emerald-400/10">Get free test credit</a><a href="/pricing" class="btn-ghost">See all prices</a></div>
       ${checkedBanner(allOverseasChannels(), { grouped: true })}
-      <p class="mt-5 text-xs text-slate-500">Independent supplier — not affiliated with or authorized by OpenAI, Anthropic or Google. Limited test credit for qualified business buyers.</p>
+      <p class="mt-5 text-xs text-slate-500">Independent supplier — not affiliated with or authorized by OpenAI, Anthropic or Google. <a class="underline hover:text-slate-300" href="/contact#test-credit">Limited test credit</a> is available for qualified business buyers.</p>
     </div>
     <div class="rounded-2xl border border-white/10 bg-[#0b1120] shadow-2xl shadow-emerald-500/5 overflow-hidden">
       <div class="flex items-center gap-1.5 border-b border-white/5 px-4 py-3"><span class="h-2.5 w-2.5 rounded-full bg-white/15"></span><span class="h-2.5 w-2.5 rounded-full bg-white/15"></span><span class="h-2.5 w-2.5 rounded-full bg-white/15"></span><span class="ml-3 text-xs text-slate-500 font-mono">channels · you pay % of official list</span></div>
@@ -182,6 +182,9 @@ export function home(posts) {
   <div class="flex flex-wrap items-end justify-between gap-6">${sectionHead("Pricing", "Channels and rates", "You pay a fixed percentage of the official list price. Per-model prices are on the pricing page.")}<a href="/pricing" class="btn-ghost text-sm">Per-model prices →</a></div>
   ${vendorsOverview}
   <div class="mt-8">${taxNote}</div>
+  <div class="mt-8 grid gap-4 md:grid-cols-3">
+    ${[["/openai-api-proxy", "OpenAI API proxy", "How a GPT relay works, which channels exist and what to verify."], ["/claude-bedrock-relay", "Claude Bedrock relay", "Claude on AWS Bedrock: 65–70% of list, caching and Claude Code."], ["/deepseek-v4-api", "DeepSeek V4 API", "V4 Pro and Flash access outside China from 40–55% of list."]].map(([href, t, d]) => `<a href="${href}" class="rounded-2xl border border-white/10 bg-white/[0.02] p-5 hover:border-emerald-400/40 transition"><div class="text-xs uppercase tracking-wider text-emerald-400">Deep dive</div><div class="mt-1.5 font-semibold text-white">${t}</div><p class="mt-1 text-sm text-slate-400">${d}</p></a>`).join("")}
+  </div>
 </section>
 
 <section class="mx-auto max-w-6xl px-5 pt-24">
@@ -249,9 +252,10 @@ export function ctaBlock() {
 export function pricing() {
   return `
 <section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
-  ${sectionHead("Pricing", "API prices by channel", "Each channel is a fixed percentage of the model maker's official list price. Pick the supply type that fits your workload; the per-model tables show what that means in dollars.", "h1")}
+  ${sectionHead("Pricing", "LLM API pricing by channel", "Each channel is a fixed percentage of the model maker's official list price. Pick the supply type that fits your workload; the per-model tables show what that means in dollars.", "h1")}
   ${checkedBanner(allOverseasChannels(), { grouped: true })}
-  <nav class="mt-8 flex flex-wrap gap-2 text-sm">${VENDORS.map((v) => `<a class="chip" href="#${v.id}">${v.name}</a>`).join("")}<a class="chip" href="/chinese-models">Chinese models</a></nav>
+  <div class="mt-8 flex flex-wrap gap-3"><a href="/contact" class="btn-primary">Get a quote →</a><a href="/contact#test-credit" class="btn-ghost">Get free test credit</a></div>
+  <nav class="mt-8 flex flex-wrap gap-2 text-sm">${VENDORS.map((v) => `<a class="chip" href="#${v.id}">${v.name}</a>`).join("")}<a class="chip" href="/chinese-models">Chinese models</a><a class="chip" href="/openai-api-proxy">OpenAI API proxy</a><a class="chip" href="/claude-bedrock-relay">Claude Bedrock relay</a><a class="chip" href="/deepseek-v4-api">DeepSeek V4 API</a></nav>
   <div class="mt-8">${taxNote}</div>
 </section>
 ${VENDORS.map((v) => `
@@ -261,7 +265,7 @@ ${VENDORS.map((v) => `
   <h3 class="mt-10 text-lg font-semibold text-white">Per-model prices</h3>
   <div class="mt-4">${modelTable(v)}</div>
 </section>`).join("")}
-<section class="mx-auto max-w-6xl px-5 pt-12"><p class="text-sm text-slate-400">Need long-context, batch, audio or a model not listed? <a class="underline" href="/contact">Ask for a quote</a>. Limited test credit is available for qualified business buyers.</p></section>
+<section class="mx-auto max-w-6xl px-5 pt-12"><p class="text-sm text-slate-400">Need long-context, batch, audio or a model not listed? <a class="underline" href="/contact">Ask for a quote</a>. <a class="underline text-emerald-300" href="/contact#test-credit">Limited test credit</a> is available for qualified business buyers.</p></section>
 ${ctaBlock()}`;
 }
 
@@ -280,7 +284,7 @@ export function chinese() {
 <section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
   ${sectionHead("Chinese models", "GLM, DeepSeek, Kimi, Qwen, Seedance and Wan", "Leading Chinese models through TokenDesk channels (Zhipu, Volcano Engine, Alibaba Cloud, China Mobile Cloud, Moonshot), plan capacity and self-hosted deployments. You pay the percentage shown of the model's official list price. Prices include 6% tax.", "h1")}
   <div class="mt-8 rounded-2xl border border-emerald-400/20 bg-emerald-400/5 px-5 py-4 text-sm text-slate-300 leading-relaxed">
-    <strong class="text-white">For overseas teams.</strong> Buy prepaid access to the Chinese models we list without opening each Chinese cloud console yourself — request a written quote and settle by <a class="underline text-emerald-300" href="/pay-with-usdt">USDT</a> or <a class="underline text-emerald-300" href="/pay-with-bank-transfer">corporate / international bank transfer</a>. We are an independent supplier; we do not claim to bypass any provider's account rules or Terms of Service. See also <a class="underline text-emerald-300" href="/use-cases/overseas-teams">overseas teams</a>.
+    <strong class="text-white">For overseas teams.</strong> Buy prepaid access to the Chinese models we list without opening each Chinese cloud console yourself — request a written quote and settle by <a class="underline text-emerald-300" href="/pay-with-usdt">USDT</a> or <a class="underline text-emerald-300" href="/pay-with-bank-transfer">corporate / international bank transfer</a>. We are an independent supplier; we do not claim to bypass any provider's account rules or Terms of Service. See also <a class="underline text-emerald-300" href="/use-cases/overseas-teams">overseas teams</a> and the dedicated <a class="underline text-emerald-300" href="/deepseek-v4-api">DeepSeek V4 API page</a>.
   </div>
   <div class="mt-10 overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.02]">
     <table class="w-full min-w-[820px] text-sm">
@@ -315,6 +319,17 @@ export function contact() {
       ${card(`<div class="text-slate-500 text-xs uppercase tracking-wider">Submit the form</div><p class="mt-1 text-slate-400">Your request is emailed to us. We reply with a written quote: channel, rate, contracted TPM/RPM and payment details.</p>`, "!p-4")}
       ${card(`<div class="text-slate-500 text-xs uppercase tracking-wider">Or write directly</div><div class="mt-1 text-slate-200"><a class="underline text-emerald-300" href="mailto:${CONTACT.email}">${CONTACT.email}</a></div><div class="mt-1 text-slate-200">Message <a class="underline text-emerald-300" href="${CONTACT.xUrl}" target="_blank" rel="noopener">@${CONTACT.xHandle}</a> on X</div>`, "!p-4")}
     </div>
+    <div id="test-credit" class="mt-8 scroll-mt-24 rounded-2xl border border-emerald-400/30 bg-emerald-400/[0.06] p-5 md:p-6">
+      <div class="text-xs font-semibold uppercase tracking-wider text-emerald-300">Test before you prepay</div>
+      <h2 class="mt-2 text-lg font-semibold text-white">Free test credit for qualified business buyers</h2>
+      <p class="mt-2 text-sm text-slate-400 leading-relaxed">Limited test credit lets you run your own prompts and latency checks through a channel before you commit a large prepaid balance. It is issued after a short review, is not convertible to cash, and the amount is confirmed on your written quote.</p>
+      <ul class="mt-3 space-y-1.5 text-sm text-slate-300">
+        <li class="flex gap-2"><span class="text-emerald-400">✓</span>Run 50–200 of your real requests, including long context and tools</li>
+        <li class="flex gap-2"><span class="text-emerald-400">✓</span>Check the returned model id, token counts and error rate</li>
+        <li class="flex gap-2"><span class="text-emerald-400">✓</span>Tick the test-credit box in the quote form below to ask for it</li>
+      </ul>
+      <p class="mt-3 text-xs text-slate-500">Eligibility: registered businesses evaluating a first prepaid top-up. Test credit is limited and subject to availability; it is not a free tier and does not imply any SLA.</p>
+    </div>
   </div>
   <div class="rounded-2xl border border-white/10 bg-white/[0.02] p-6 md:p-8">
     <form id="quote" class="grid gap-5 sm:grid-cols-2" action="https://formsubmit.co/${CONTACT.email}" method="POST">
@@ -337,6 +352,8 @@ export function contact() {
       ${select("Need an invoice?", "Invoice", ["No", "Yes (6% tax added)"])}
       <label class="block sm:col-span-2"><span class="text-sm text-slate-300">Model IDs and notes</span>
         <textarea name="Notes" rows="4" class="input mt-1.5" placeholder="e.g. gpt-6.2-sol 80%, claude sonnet 5 20%; want test credit first"></textarea></label>
+      <label class="sm:col-span-2 flex gap-3 text-sm text-slate-400"><input type="checkbox" name="Test credit" value="Yes — limited test credit before first top-up" class="mt-1 accent-emerald-400">
+        <span>I would like limited test credit for qualified business buyers before my first top-up.</span></label>
       <label class="sm:col-span-2 flex gap-3 text-sm text-slate-400"><input type="checkbox" name="ack" required class="mt-1 accent-emerald-400">
         <span>I understand ${BRAND} is an independent supplier, not affiliated with or authorized by OpenAI, Anthropic, Google, Microsoft or AWS.</span></label>
       <div class="sm:col-span-2"><button type="submit" id="quote-submit" class="btn-primary">Send request</button></div>
@@ -452,6 +469,7 @@ export function blogIndex(posts) {
   return `
 <section class="mx-auto max-w-4xl px-5 pt-16 md:pt-24">
   ${sectionHead("Blog", "Guides for API buyers", "Practical, sourced guides on API pricing, rate limits and supply types.", "h1")}
+  <div class="mt-6 flex flex-wrap gap-3"><a href="/pricing" class="btn-primary text-sm">See live pricing →</a><a href="/contact" class="btn-ghost text-sm">Get a quote</a></div>
   <div class="mt-10 space-y-5">${posts.map((p) => `
     <a href="/blog/${p.slug}" class="block rounded-2xl border border-white/10 bg-white/[0.02] p-6 hover:border-emerald-400/40 transition">
       <div class="text-xs text-slate-500">${p.date} · ${p.minutes} min read</div>
@@ -478,12 +496,21 @@ export function article(p, others) {
   <a href="/blog" class="text-sm text-emerald-300 hover:text-emerald-200">← All articles</a>
   <h1 class="mt-6 text-3xl md:text-5xl font-semibold tracking-tight text-white leading-tight">${p.title}</h1>
   <div class="mt-4 text-sm text-slate-500">${p.date} · ${p.minutes} min read · Official prices checked ${CHECKED}</div>
+  <div class="mt-6 flex flex-wrap items-center gap-3">
+    <a href="/pricing" class="btn-primary text-sm">See live per-channel pricing →</a>
+    <a href="/contact" class="btn-ghost text-sm">Get a quote</a>
+    <a href="/contact#test-credit" class="text-sm text-slate-400 underline underline-offset-2 hover:text-white">Ask for free test credit</a>
+  </div>
   <div class="prose-td mt-10">${p.html}</div>
   ${faqBlock}
   <div class="mt-12 rounded-xl border border-white/10 bg-white/[0.02] p-5 text-sm text-slate-400">${BRAND} is an independent API supplier and is not affiliated with or authorized by any model provider named in this article. Prices and limits change; always confirm on the official pages linked above.</div>
+  <div class="mt-12 rounded-2xl border border-emerald-400/30 bg-emerald-400/[0.06] p-6 md:p-8">
+    <h2 class="text-xl font-semibold text-white">Compare rates before you top up</h2>
+    <p class="mt-2 text-sm text-slate-400 leading-relaxed">Every channel on the pricing page states its supply type and exact percentage of the official list. Ask for a written quote with contracted TPM/RPM, or request limited test credit first.</p>
+    <div class="mt-5 flex flex-wrap items-center gap-3"><a href="/pricing" class="btn-primary">See per-channel pricing →</a><a href="/contact" class="btn-ghost">Get a quote</a><a href="/contact#test-credit" class="text-sm text-emerald-300 underline underline-offset-2">or ask for free test credit</a></div>
+  </div>
   <div class="mt-12"><h2 class="text-lg font-semibold text-white">More guides</h2><ul class="mt-4 space-y-2">${others.map((o) => `<li><a class="text-emerald-300 hover:text-emerald-200" href="/blog/${o.slug}">${o.title}</a></li>`).join("")}</ul></div>
-</article>
-${ctaBlock()}`;
+</article>`;
 }
 
 // ---------- DOCS ----------
@@ -590,7 +617,7 @@ export function enterprise() {
       ["Contracted capacity", "TPM/RPM per model agreed in writing. We do not advertise “no limits”; upstream limits still apply."],
       ["Finance-friendly payment", "USDT or company-to-company bank transfer. Invoices available (6% tax on GPT/Claude/Gemini)."],
       ["Reseller-ready", "Separate keys per project or end customer, with per-key spend caps on request."],
-      ["Test before you scale", "Limited test credit for qualified business buyers."],
+      ["Test before you scale", `Limited test credit for qualified business buyers — <a class="underline text-emerald-300" href="/contact#test-credit">request it with your quote</a>.`],
       ["Independent supplier", "Not affiliated with or authorized by OpenAI, Anthropic, Google, Microsoft or AWS."],
     ].map(([t,d])=>`<div class="rounded-2xl border border-white/10 bg-white/[0.02] p-6"><h2 class="font-semibold text-white">${t}</h2><p class="mt-2 text-sm text-slate-400 leading-relaxed">${d}</p></div>`).join("")}
   </div>

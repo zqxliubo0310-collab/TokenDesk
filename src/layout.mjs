@@ -65,7 +65,7 @@ function articleQuoteCta() {
 <script>(function(){try{if(sessionStorage.getItem('td_hide_article_cta')==='1'){var el=document.getElementById('article-quote-cta'); if(el)el.remove(); document.documentElement.classList.remove('has-article-cta');}else{document.documentElement.classList.add('has-article-cta');}}catch(e){document.documentElement.classList.add('has-article-cta');}})();</script>`;
 }
 
-export function page({ title, description, path, body, type = "website", jsonld = null, lang = "en", altUrls = null }) {
+export function page({ title, description, keywords = "", path, body, type = "website", jsonld = null, lang = "en", altUrls = null }) {
   const url = SITE_URL + (path === "/" ? "/" : path);
   const articleCtaHtml = type === "article" ? articleQuoteCta() : "";
   const nav = NAV.map(([href, label]) => `<a href="${href}" class="text-sm text-slate-300 hover:text-white transition whitespace-nowrap">${label}</a>`).join("");
@@ -93,7 +93,7 @@ export function page({ title, description, path, body, type = "website", jsonld 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${url}">
+${keywords ? `<meta name="keywords" content="${esc(keywords)}">\n` : ""}<link rel="canonical" href="${url}">
 ${hreflangTags ? hreflangTags + "\n" : ""}<link rel="alternate" type="text/plain" title="LLMs.txt" href="${SITE_URL}/llms.txt">
 <meta property="og:type" content="${type}">
 <meta property="og:locale" content="${ogLocale}">
@@ -134,6 +134,7 @@ ${body}
       <div class="font-semibold text-white">${BRAND}</div>
       <p class="mt-3 text-sm text-slate-400 max-w-md">Prepaid API capacity for businesses and resellers: GPT, Claude, Gemini and leading Chinese models, with the supply type stated for every channel. Payment by USDT or corporate bank transfer.</p>
       <p class="mt-3 text-sm text-slate-400">Contact: <a class="underline hover:text-white" href="mailto:${CONTACT.email}">${CONTACT.email}</a> · <a class="underline hover:text-white" href="${CONTACT.xUrl}" rel="noopener" target="_blank">@${CONTACT.xHandle} on X</a> · <a class="underline hover:text-white" href="/contact">quote form</a></p>
+      <p class="mt-3 text-sm text-slate-400">Popular: <a class="underline hover:text-white" href="/openai-api-proxy">OpenAI API proxy</a> · <a class="underline hover:text-white" href="/claude-bedrock-relay">Claude Bedrock relay</a> · <a class="underline hover:text-white" href="/deepseek-v4-api">DeepSeek V4 API</a> · <a class="underline hover:text-white" href="/pricing">pricing</a></p>
     </div>
     <div>
       <div class="text-xs uppercase tracking-wider text-slate-500">Site</div>

@@ -87,6 +87,7 @@ export function gptApi() {
     <li>Product and agent teams that want GPT at a contracted % of list without card billing.</li>
     <li>Buyers comparing Azure OpenAI vs OpenAI API paths — see <a class="underline text-emerald-300" href="/compare/azure-openai">Azure OpenAI comparison</a>.</li>
     <li>Coding tools that take a custom base URL (Cursor, Codex) — <a class="underline text-emerald-300" href="/use-cases/ai-coding-tools">AI coding tools use case</a>.</li>
+    <li>Teams searching for an OpenAI API proxy — the dedicated <a class="underline text-emerald-300" href="/openai-api-proxy">OpenAI API proxy guide</a> explains the relay model, channels and verification.</li>
   </ul>
 </section>
 
@@ -116,7 +117,8 @@ export function claudeApi() {
 </section>
 
 <section class="mx-auto max-w-6xl px-5 pt-16">
-  <div class="grid gap-5 md:grid-cols-2">
+  <div class="grid gap-5 md:grid-cols-3">
+    ${linkCard("/claude-bedrock-relay", "Channel guide", "Claude on AWS Bedrock", "Bedrock relay channel A vs B, coverage, caching and Claude Code setup.")}
     ${linkCard("/docs/claude-code", "Docs", "Claude Code setup", "Point Claude Code at a prepaid Bedrock-relay channel after you receive key and base URL.")}
     ${linkCard("/verify", "Trust", "Verify before you scale", "Confirm model id and quality against an official baseline before large top-ups.")}
   </div>
@@ -186,6 +188,11 @@ export function modelsIndex() {
     ${linkCard("/claude-api", "Family", "Anthropic Claude", `AWS Bedrock ${pctOf(ch("claude", "bra").pct)}–${pctOf(ch("claude", "brb").pct)} · enterprise-subscription official relay ${pctOf(ch("claude", "an-ent").pct)} · ccmax official relay ${pctOf(ch("claude", "an-ccmax").pct)}.`)}
     ${linkCard("/gemini-api", "Family", "Google Gemini", `Google Cloud relay at ${pctOf(ch("gemini", "gcp").pct)} of list, including Nano Banana image models. Official relay.`)}
     ${linkCard("/chinese-models", "Family", "Chinese models", "DeepSeek, Kimi, GLM, Qwen, Seedance, Wan — Official key, Official relay, Pool or Self-hosted, labelled per row. USDT or bank transfer for overseas teams.")}
+  </div>
+  <div class="mt-5 grid gap-5 md:grid-cols-3">
+    ${linkCard("/openai-api-proxy", "Deep dive", "OpenAI API proxy", "How an OpenAI-compatible relay differs from a key or a pool, with GPT channels and rates.")}
+    ${linkCard("/claude-bedrock-relay", "Deep dive", "Claude Bedrock relay", "Claude via AWS Bedrock at 65–70% of Anthropic list, plus caching and Claude Code notes.")}
+    ${linkCard("/deepseek-v4-api", "Deep dive", "DeepSeek V4 API", "DeepSeek V4 Pro and Flash access outside China from 40–55% of list, tax included.")}
   </div>
 </section>
 

@@ -4,7 +4,7 @@ export default {
   description: "Three very different products are all sold as “API access”. How official keys, official relays and account pools work, what can go wrong with each, and how to choose.",
   date: "2026-12-05",
   html: `
-<p>If you shop for discounted GPT, Claude or Gemini capacity, you will see the same words everywhere: “official”, “direct”, “stable”, “unlimited”. Underneath the marketing there are really only three ways a third party can sell you model access. They differ in who owns the upstream account, where your traffic goes, and what happens when something breaks. Knowing which one you are buying matters more than the headline discount.</p>
+<p>If you shop for discounted GPT, Claude or Gemini capacity, you will see the same words everywhere: “official”, “direct”, “stable”, “unlimited”. Underneath the marketing there are really only three ways a third party can sell you model access. They differ in who owns the upstream account, where your traffic goes, and what happens when something breaks. Knowing which one you are buying matters more than the headline discount — our <a href="/verify">verification checklist</a> covers how to confirm what you actually received.</p>
 
 <h2>1. Official key</h2>
 <p>An <strong>official key</strong> is a credential issued on the model provider's own platform, or on a cloud platform that hosts the model, and handed to you to use. The clearest example is an <strong>Azure OpenAI resource key</strong>: Microsoft hosts OpenAI models inside Azure subscriptions, and each Azure OpenAI resource has its own endpoint and API keys. Your application calls the official endpoint directly with that key.</p>
@@ -41,15 +41,15 @@ export default {
 
 <h2>How to verify what you bought</h2>
 <ol>
-<li><strong>Ask for the supply type in writing</strong>, per model. If a supplier will not say whether a channel is a key, relay or pool, treat it as a pool.</li>
+<li><strong>Ask for the supply type in writing</strong>, per model — the <a href="/compare/supply-types">supply-type comparison</a> shows what each one can promise. If a supplier will not say whether a channel is a key, relay or pool, treat it as a pool.</li>
 <li><strong>Check the response metadata.</strong> Compare the returned <code>model</code> field, token usage and behaviour with the official API documentation. Run the same fixed prompts through the supplier and through a small official account and compare.</li>
 <li><strong>Test the edges</strong> you depend on: long context, tool calls, structured outputs, image sizes, streaming. Pools tend to fail first at the edges.</li>
 <li><strong>Load-test at your real peak</strong> TPM/RPM for 30–60 minutes, not just a few requests.</li>
-<li><strong>Start small and prepaid.</strong> A refundable test top-up costs little and tells you more than any marketing page.</li>
+<li><strong>Start small and prepaid.</strong> A refundable test top-up costs little and tells you more than any marketing page — size it against the <a href="/pricing">per-channel pricing</a> first.</li>
 </ol>
 
 <h2>Questions to ask a supplier, by supply type</h2>
-<p>Use these as a script when you request quotes. Good suppliers answer them in writing without hesitation.</p>
+<p>Use these as a script when you <a href="/contact">request a written quote</a>. Good suppliers answer them in writing without hesitation.</p>
 <h3>For an official key</h3>
 <ul>
 <li>Which platform issues the key — OpenAI, Azure, AWS, Google Cloud — and which region or deployment type is it in?</li>

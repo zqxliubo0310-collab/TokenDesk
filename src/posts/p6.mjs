@@ -4,7 +4,7 @@ export default {
   description: "Discounted GPT access ranges from official cloud channels to shared account pools. Use this checklist to compare suppliers on supply type, capacity, data handling, payment and refunds before you top up.",
   date: "2026-12-05",
   html: `
-<p>Search for a cheaper OpenAI API and you will find gateways, “relay stations”, resellers and marketplaces offering GPT at anything from 10% to 80% of the official price. Some are excellent; some disappear with prepaid balances. The price alone tells you very little. This checklist is what we would want answered before sending money to any supplier — including us.</p>
+<p>Search for a cheaper OpenAI API and you will find gateways, “relay stations”, resellers and marketplaces offering GPT at anything from 10% to 80% of the official price. Some are excellent; some disappear with prepaid balances. The price alone tells you very little. This checklist is what we would want answered before sending money to any supplier — including us. You can see how we answer it on our <a href="/pricing">pricing page</a>.</p>
 
 <h2>First, consider the official discounts</h2>
 <p>Before buying from a third party, make sure you are using what OpenAI already offers:</p>
@@ -19,9 +19,9 @@ export default {
 <h2>Supply and authenticity</h2>
 <ol>
 <li><strong>What is the supply type of each channel?</strong> Official key, official relay or pool? (See <a href="/blog/official-api-key-vs-relay-vs-pool">our explainer</a>.) A supplier that will not answer is usually selling pool capacity.</li>
-<li><strong>Which upstream platform serves the traffic?</strong> OpenAI direct, Azure OpenAI or something else? Platforms differ in model availability, regional processing and limits.</li>
+<li><strong>Which upstream platform serves the traffic?</strong> OpenAI direct, Azure OpenAI or something else? Platforms differ in model availability, regional processing and limits, so an <a href="/openai-api-proxy">OpenAI-compatible proxy</a> should be able to name the upstream per channel.</li>
 <li><strong>Is the model ever substituted?</strong> Ask how the supplier guarantees the requested model is the one that answers. Test with fixed prompts and compare against a small official account.</li>
-<li><strong>How is the price explained?</strong> Plausible explanations include cloud-platform discounts, volume commitments and pooled plan capacity. “We have unlimited official keys at 10%” is not plausible.</li>
+<li><strong>How is the price explained?</strong> Plausible explanations include cloud-platform discounts, volume commitments and pooled plan capacity — each maps to one of the <a href="/compare/supply-types">three supply types</a>. “We have unlimited official keys at 10%” is not plausible.</li>
 </ol>
 
 <h2>Capacity and reliability</h2>

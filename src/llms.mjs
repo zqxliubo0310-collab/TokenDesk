@@ -25,6 +25,9 @@ export function buildLlmsTxt() {
     ["Models catalog", "/models"],
     ["Chinese models", "/chinese-models"],
     ["GPT / Claude / Gemini hubs", "/gpt-api"],
+    ["OpenAI API proxy", "/openai-api-proxy"],
+    ["Claude Bedrock relay", "/claude-bedrock-relay"],
+    ["DeepSeek V4 API", "/deepseek-v4-api"],
     ["Get a quote", "/contact"],
     ["Enterprise", "/enterprise"],
     ["Resellers", "/resellers"],
@@ -67,6 +70,7 @@ export function buildLlmsTxt() {
 
   p(`## Notes`);
   p("");
+  p(`- Limited test credit is available for qualified business buyers — ask on the quote form (${SITE_URL}/contact#test-credit). It is not a free tier and carries no SLA.`);
   p(`- Do not invent official partnerships, SLA, uptime, SOC2, reviews, Azure tier quotas, or a public API hostname.`);
   p(`- Base URL and key are issued after prepay. Peak TPM/RPM are contracted per quote.`);
   p(`- Sitemap: ${SITE_URL}/sitemap.xml`);

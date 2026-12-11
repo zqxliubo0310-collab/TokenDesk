@@ -1,5 +1,6 @@
 import { mkdirSync, writeFileSync, rmSync, copyFileSync, existsSync } from "node:fs";
-import { BRAND, SITE_URL, CHECKED } from "./data.mjs";
+import { fileURLToPath } from "node:url";
+import { BRAND, SITE_URL } from "./data.mjs";
 import { page } from "./layout.mjs";
 import { buildLlmsTxt, buildLlmsFullTxt, buildRobotsTxt } from "./llms.mjs";
 import { allModelPageEntries } from "./model-pages.mjs";
@@ -7,6 +8,7 @@ import { listOverseasModels } from "./models-catalog.mjs";
 import { faqPageLd, pricingOffersLd } from "./schema.mjs";
 import * as P from "./pages.mjs";
 import * as S from "./seo-pages.mjs";
+import * as L from "./landing-pages.mjs";
 import p1 from "./posts/p1.mjs"; import p2 from "./posts/p2.mjs"; import p3 from "./posts/p3.mjs";
 import p4 from "./posts/p4.mjs"; import p5 from "./posts/p5.mjs"; import p6 from "./posts/p6.mjs";
 import p7 from "./posts/p7.mjs"; import p8 from "./posts/p8.mjs"; import p9 from "./posts/p9.mjs";
@@ -14,7 +16,7 @@ import p10 from "./posts/p10.mjs";
 import p11 from "./posts/p11.mjs"; import p12 from "./posts/p12.mjs"; import p13 from "./posts/p13.mjs";
 import p14 from "./posts/p14.mjs"; import p15 from "./posts/p15.mjs";
 
-const OUT = new URL("../www/", import.meta.url).pathname;
+const OUT = fileURLToPath(new URL("../www/", import.meta.url));
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT + "blog", { recursive: true });
 mkdirSync(OUT + "docs", { recursive: true });
@@ -29,19 +31,34 @@ const posts = [p1, p2, p6, p7, p8, p9, p3, p4, p5, p10, p11, p12, p13, p14, p15]
 
 const strip = (s) => s.replace(/<[^>]+>/g, "");
 const home = P.home(posts);
+const proxyPage = L.openaiApiProxy();
+const bedrockPage = L.claudeBedrockRelay();
+const deepseekPage = L.deepseekV4Api();
 const out = [
-  ["index.html", "/", `${BRAND} — GPT official relay from 40% of list price · Claude & Gemini API`, "Prepaid GPT, Claude and Gemini API capacity: Azure official relay 40%, Azure official key 60%, OpenAI official relay 68%, OpenAI official key 70%, OpenAI pool 10%. Claude official relays from 30%. Gemini Google Cloud relay 45%. USDT or corporate bank transfer.", home.html,
-    { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: home.faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: strip(a) } })) }],
-  ["pricing.html", "/pricing", `API pricing by channel: GPT, Claude, Gemini — ${BRAND}`, `GPT Azure official relay 40%, Azure official key 60%, OpenAI official relay 68%, OpenAI official key 70%, OpenAI pool 10%; Claude official relays from 30%, Gemini 45%. Per-model prices, supply type stated. Checked ${CHECKED}.`, P.pricing(), pricingOffersLd()],
-  ["chinese-models.html", "/chinese-models", `Chinese model APIs: DeepSeek, Kimi, GLM, Qwen, Seedance, Wan — ${BRAND}`, "DeepSeek V4, Kimi K3, GLM, Qwen, Seedance and Wan via TokenDesk channels from 35% of list. Prepaid USDT or bank transfer for overseas teams. Tax included.", P.chinese()],
+  ["index.html", "/", `${BRAND}: Cheap OpenAI, Claude & Gemini API Relay (30% of List)`, "GPT, Claude, Gemini & DeepSeek APIs from 30% of list. Supply type stated per channel, contracted TPM/RPM, refundable balance, USDT or bank wire, test credit.", home.html,
+    { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: home.faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: strip(a) } })) },
+    undefined, "cheap openai api, openai api proxy, claude api relay, gemini api discount, azure openai key, llm api reseller"],
+  ["pricing.html", "/pricing", `LLM API Pricing: GPT, Claude & Gemini from 30% of List | ${BRAND}`, "Compare transparent per-channel rates for GPT, Claude and Gemini: official keys, cloud relays or pools, refundable prepaid balance, contracted TPM/RPM.", P.pricing(), pricingOffersLd(),
+    undefined, "openai api pricing discount, cheap claude api, azure openai pricing, llm api rate comparison"],
+  ["chinese-models.html", "/chinese-models", `Chinese LLM APIs from 35% of List: DeepSeek, Qwen, GLM & Kimi`, "DeepSeek V4, Qwen, GLM & Kimi APIs from 35% of official list, tax included. Zhipu, Volcano Engine and Alibaba Cloud channels; USDT or bank transfer.", P.chinese(),
+    undefined, undefined, "deepseek api discount, qwen api proxy, kimi api relay, chinese llm api"],
+  ["openai-api-proxy.html", "/openai-api-proxy", `OpenAI API Proxy: Cheap GPT Relay from 40% of List | ${BRAND}`, "Route OpenAI-compatible requests through a labelled Azure or OpenAI official relay from 40% of list. Contracted TPM/RPM, USDT or bank wire, test credit.", proxyPage.html, faqPageLd(proxyPage.faqs),
+    undefined, "openai api proxy, cheap openai api, openai api relay, gpt api proxy, openai compatible api"],
+  ["claude-bedrock-relay.html", "/claude-bedrock-relay", `Claude Bedrock Relay: 65-70% of Anthropic List | ${BRAND}`, "Call Claude through an AWS Bedrock official relay from 65% of Anthropic list (70% channel B), plus ccmax at 30%. Prompt caching and Claude Code ready.", bedrockPage.html, faqPageLd(bedrockPage.faqs),
+    undefined, "claude bedrock relay, aws bedrock claude, cheap claude api, claude api proxy, claude code api"],
+  ["deepseek-v4-api.html", "/deepseek-v4-api", `DeepSeek V4 API: Access Outside China from 40% of List | ${BRAND}`, "DeepSeek V4 Pro and Flash API access outside China from 40-55% of list via Volcano Engine and Alibaba Cloud relays. Tax included; USDT or bank transfer.", deepseekPage.html, faqPageLd(deepseekPage.faqs),
+    undefined, "deepseek v4 api, deepseek api pricing, deepseek api outside china, chinese llm api, deepseek relay"],
   ["contact.html", "/contact", `Get a quote — ${BRAND}`, "Request a written quote for GPT, Claude, Gemini or Chinese-model API capacity. Prepaid by USDT or corporate bank transfer.", P.contact()],
-  ["enterprise.html", "/enterprise", `Enterprise API capacity — ${BRAND}`, "Written quotes, prepaid USDT or bank transfer, contracted TPM/RPM, official-relay channels for GPT, Claude and Gemini.", P.enterprise()],
-  ["resellers.html", "/resellers", `Reseller API keys — ${BRAND}`, "Separate keys per customer, per-key spend caps, usage by key. Prepaid official-relay capacity for platforms and agencies.", P.resellers()],
+  ["enterprise.html", "/enterprise", `Enterprise LLM API Capacity: High TPM/RPM & Contracts | ${BRAND}`, "High-tier Azure and Bedrock quota channels with contracted TPM/RPM, written quotes and corporate bank transfer. Built for high-volume production LLM workloads.", P.enterprise(),
+    undefined, undefined, "enterprise openai api, high tpm azure openai, dedicated llm capacity, bulk api credits"],
+  ["resellers.html", "/resellers", `LLM API for Resellers & Platforms: Sub-Keys & Spend Caps | ${BRAND}`, "Power your AI wrapper or agency with isolated customer API keys, per-key spend caps and wholesale relay rates. Labelled supply types; prepaid USDT or bank transfer.", P.resellers(),
+    undefined, undefined, "openai api reseller, white label llm api, api gateway for agencies"],
   ["faq.html", "/faq", `FAQ — ${BRAND}`, "Supply types, rate limits, USDT and bank transfer, refunds, and how TokenDesk works.", P.faqPage(home.faqs), faqPageLd(home.faqs)],
   ["docs.html", "/docs", `Docs: getting started — ${BRAND}`, "From quote to first API call: prepay, receive key and base URL, call the OpenAI-compatible API.", P.docsHome()],
   ["docs/openai-compatible.html", "/docs/openai-compatible", `OpenAI-compatible setup — ${BRAND}`, "Curl and Python examples for TokenDesk's OpenAI-compatible API. Base URL and key are issued after you prepay.", P.docsOpenai()],
   ["docs/verify-model.html", "/docs/verify-model", `Verify the model — ${BRAND}`, "A one-hour checklist to confirm the upstream model matches what you paid for before you scale.", P.docsVerify()],
-  ["blog.html", "/blog", `Blog: guides for AI API buyers — ${BRAND}`, "Sourced guides on OpenAI, Claude and Gemini API pricing, rate limits, USDT payment and supply types.", P.blogIndex(posts)],
+  ["blog.html", "/blog", `LLM API Guides: Rate Limits, Proxy vs Key & Cost Tips | ${BRAND}`, "Practical guides on comparing API supply types, stopping 429 rate limits and cutting production AI inference costs, with official prices checked on the page.", P.blogIndex(posts),
+    undefined, undefined, "openai 429 error fix, api relay vs official key, reduce llm api cost"],
   ["terms.html", "/terms", `Terms of Service — ${BRAND}`, `Terms of Service for ${BRAND}.`, P.legal("terms")],
   ["privacy.html", "/privacy", `Privacy Policy — ${BRAND}`, `Privacy Policy for ${BRAND}.`, P.legal("privacy")],
   ["refund.html", "/refund", `Refund & Balance Policy — ${BRAND}`, `Refund and prepaid balance policy for ${BRAND}.`, P.legal("refund")],
@@ -82,10 +99,10 @@ for (const mp of modelPages) {
   out.push([mp.file, mp.path, mp.title, mp.description, mp.body, mp.jsonld]);
 }
 const homeZhAlts = { en: "/", "zh-Hans": "/zh", "x-default": "/" };
-for (const [file, path, title, description, body, jsonld, type] of out) {
+for (const [file, path, title, description, body, jsonld, type, keywords] of out) {
   const altUrls = (path === "/" || path === "/zh") ? homeZhAlts : null;
   writeFileSync(OUT + file, page({
-    title, description, path, body, jsonld, type,
+    title, description, keywords, path, body, jsonld, type,
     lang: path === "/zh" ? "zh-CN" : "en",
     altUrls,
   }));
@@ -125,5 +142,5 @@ function vercelConfig() {
 
 const vercelJson = `${JSON.stringify(vercelConfig(), null, 2)}\n`;
 writeFileSync(OUT + "vercel.json", vercelJson);
-writeFileSync(new URL("../vercel.json", import.meta.url).pathname, vercelJson);
+writeFileSync(fileURLToPath(new URL("../vercel.json", import.meta.url)), vercelJson);
 console.log(`  aliases: ${listOverseasModels().length} /[slug]-api-pricing → /models/[slug] (308)`);

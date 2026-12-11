@@ -15,7 +15,7 @@ export default {
 <li><strong>OpenAI official key (70% of list)</strong> — a key issued on the official OpenAI platform and handed to you. Text-family models only; suitable for coding and distillation.</li>
 <li><strong>OpenAI pool (10% of list)</strong> — shared pool capacity for the GPT text family. More variability than official key or official relay.</li>
 </ol>
-<p>Supply type is labelled on each row of <a href="/pricing#gpt">/pricing</a>. We do not claim partnership or authorization from OpenAI or Microsoft. Prices exclude tax; invoices add 6%.</p>
+<p>Supply type is labelled on each row of <a href="/pricing#gpt">/pricing</a>, and the <a href="/openai-api-proxy">OpenAI API proxy overview</a> explains what those channel labels mean for a client. We do not claim partnership or authorization from OpenAI or Microsoft. Prices exclude tax; invoices add 6%.</p>
 
 <h2>Per-model comparison (USD per 1M tokens, input / output)</h2>
 <table>
