@@ -132,16 +132,12 @@ function vercelConfig() {
       statusCode: 308,
     })),
   ];
-  // Scanner clients (secret-scanning dorks, Nikto/Nuclei/SQLmap-style probes) get a 404
-  // instead of the page. Normal browsers, Googlebot and AI search crawlers are untouched.
-  const rewrites = [
-    {
-      source: "/(.*)",
-      has: [{ type: "header", key: "user-agent", value: "(?i)(python-requests|python-urllib|scrapy|nikto|nmap|sqlmap|zgrab|masscan|nuclei|ffuf|gobuster|dirbuster|wpscan|acunetix|nessus|openvas)" }],
-      destination: "/404",
-      statusCode: 404,
-    },
-  ];
+  // Scanner clients (secret-scanning dorks, Nikto/Nuclei/SQLmap-style probes) are rejected by
+  // proxy.ts before the CDN cache. Normal browsers, Googlebot and AI crawlers are untouched.
+  const proxy = {
+    entrypoint: "proxy.ts",
+    matcher: ["/((?!styles\\.css|favicon\\.svg|og\\.png).*)"],
+  };
   const securityHeaders = [
     { key: "X-Content-Type-Options", value: "nosniff" },
     { key: "X-Frame-Options", value: "DENY" },
@@ -156,7 +152,7 @@ function vercelConfig() {
       { source: "/llms-full.txt", headers: [{ key: "Content-Type", value: "text/plain; charset=utf-8" }] },
       { source: "/(.*)", headers: securityHeaders },
     ],
-    rewrites,
+    proxy,
     redirects,
     buildCommand: "npm run build",
     outputDirectory: "www",

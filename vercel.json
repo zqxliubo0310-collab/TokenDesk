@@ -42,20 +42,12 @@
       ]
     }
   ],
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "has": [
-        {
-          "type": "header",
-          "key": "user-agent",
-          "value": "(?i)(python-requests|python-urllib|scrapy|nikto|nmap|sqlmap|zgrab|masscan|nuclei|ffuf|gobuster|dirbuster|wpscan|acunetix|nessus|openvas)"
-        }
-      ],
-      "destination": "/404",
-      "statusCode": 404
-    }
-  ],
+  "proxy": {
+    "entrypoint": "proxy.ts",
+    "matcher": [
+      "/((?!styles\\.css|favicon\\.svg|og\\.png).*)"
+    ]
+  },
   "redirects": [
     {
       "source": "/models/gpt-6-3",

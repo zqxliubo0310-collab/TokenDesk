@@ -15,5 +15,8 @@
     "@tailwindcss/cli": "^4.3.5",
     "tailwindcss": "^4.3.5"
   },
-  "private": true
+  "private": true,
+  "dependencies": {
+    "@vercel/functions": "^4.0.0"
+  }
 }
