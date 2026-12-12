@@ -46,28 +46,39 @@ Caveats and follow-ups:
 - Check the **Pages** tab with the same filter off: the dork impressions concentrate on
   `/docs/claude-code` and `/blog/claude-code-api-cost-coding-agent`, which confirms the source.
 
-## 2. Reduce real bot requests at the edge (Vercel Firewall)
+## 2. Real bot requests at the edge — implemented in this repo
 
 `robots.txt` is **not** a bot blocker: vulnerability scanners ignore it, and the current AI/search
 crawler allowlist (GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot, Google-Extended) is intentional
 for AI-search visibility. Do not remove those to chase scanners.
 
-In the Vercel dashboard → project → **Firewall**:
+The repo now ships **Vercel Routing Middleware** (`proxy.ts`, wired through `vercel.json` →
+`"proxy": { "entrypoint": "proxy.ts" }`). It runs before the CDN cache and returns a plain
+`404 text/plain` (plus `x-robots-tag: noindex`) when either:
 
-1. **Custom rule — block secret-probing paths** (these are the paths scanners hit first):
-   match path regex `/(\.env|\.git|wp-admin|wp-login|phpmyadmin|config\.json|credentials|backup)`
-   → action **Block**. The static site already returns 404, but the rule rejects the request
-   before it is served.
-2. **Custom rule — challenge scripted clients**:
-   user-agent regex
-   `(?i)(python-requests|scrapy|nikto|nmap|sqlmap|zgrab|masscan|nuclei|ffuf|gobuster|dirbuster|wpscan)`
-   → action **Challenge** (prefer challenge over block so uptime checks are not hard-blocked).
-3. **Rate limit** (plan-dependent): e.g. 60 requests/minute per IP to `/` and catch-all routes.
-4. Enable **Bot Management / bot protection** if the plan includes it.
+- the User-Agent matches `python-requests|python-urllib|python-httpx|scrapy|aiohttp|go-http-client|nikto|nmap|sqlmap|zgrab|masscan|nuclei|ffuf|gobuster|dirbuster|dirsearch|feroxbuster|wpscan|acunetix|nessus|openvas|netsparker|w3af|xstrike|commix|joomscan|wapiti` (case-insensitive), or
+- the path starts with `/.env`, `/.git`, `/wp-admin`, `/wp-login`, `/phpmyadmin`, `/config.json`,
+  `/credentials`, `/backup`, `/.aws`, `/.ssh`.
 
-Alternative if the noise is still high: put a custom domain behind Cloudflare (free plan) and use
-Bot Fight Mode plus WAF rules. This requires adding a custom domain; the current
-`tokendesk.vercel.app` subdomain cannot be proxied by Cloudflare.
+Everything else — browsers, Googlebot, Bingbot, GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot,
+`sitemap.xml`, `llms.txt` — is passed through (`next()`). Static assets `styles.css`, `favicon.svg`
+and `og.png` are skipped by the matcher, so they do not pay the middleware cost.
+
+Verified against production after deploy:
+
+| Request | Result |
+| --- | --- |
+| Chrome UA, `/` and `/pricing` | 200 |
+| Googlebot / Bingbot / GPTBot / OAI-SearchBot / ClaudeBot / PerplexityBot, `/` | 200 |
+| `python-requests/2.31`, `Scrapy/2.11`, `/` | 404 |
+| `/.env` | 404 |
+| `/wp-login.php` | 403 (Vercel managed rule) |
+| `/sitemap.xml`, `/llms.txt` | 200 |
+
+Optional extra hardening in the dashboard (not required for this): Firewall **rate limit** per IP
+(e.g. 60 req/min) and Bot Management if the plan includes it. If scanner noise ever gets worse,
+a custom domain behind Cloudflare (Bot Fight Mode) is the next step — `*.vercel.app` cannot be
+proxied by Cloudflare.
 
 ## 3. Keep the reporting honest elsewhere
 
@@ -88,9 +99,9 @@ Bot Fight Mode plus WAF rules. This requires adding a custom domain; the current
 - Do **not** disallow Googlebot/Bingbot or the AI search crawlers to "clean up" traffic; that
   removes real acquisition channels.
 
-## 5. Optional repo-level hardening (not traffic filtering)
+## 5. Security headers (implemented)
 
-If wanted, the generated `vercel.json` can also emit security headers (`X-Content-Type-Options:
-nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`). These do not block
-bots, but they remove easy scanner fingerprints. Ask before adding; each change triggers a
-production redeploy.
+The generated `vercel.json` now emits `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`,
+`Referrer-Policy: strict-origin-when-cross-origin` and `Permissions-Policy: camera=(), microphone=(),
+geolocation=()` for every response. These do not block bots, but they remove easy scanner
+fingerprints; they are verified live (headers present on 200 and 404 responses).
