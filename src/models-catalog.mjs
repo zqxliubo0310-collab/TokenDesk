@@ -1,4 +1,4 @@
-import { VENDORS, SUPPLY, fmt, pctOf } from "./data.mjs";
+import { VENDORS, SUPPLY, fmt, pctOf, LIST_ONLY_MODELS } from "./data.mjs";
 
 /** Stable URL slug from a model id that exists in data.mjs. */
 export function modelSlug(id) {
@@ -24,6 +24,15 @@ export function listOverseasModels() {
     }
   }
   return out;
+}
+
+/** Models sold at official list price only (no channel % yet). */
+export function listOnlyModels() {
+  return LIST_ONLY_MODELS.map((m) => ({
+    ...m,
+    path: `/models/${m.slug}`,
+    channels: [{ id: "list", label: "Official list price", supply: ["relay"], pct: m.pct }],
+  }));
 }
 
 export function channelRateLine(m, c) {

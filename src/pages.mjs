@@ -1,4 +1,4 @@
-import { BRAND, CHECKED, SITE_URL, SOURCES, SUPPLY, VENDORS, CN_MODELS, CONTACT, fmt, pctOf } from "./data.mjs";
+import { BRAND, CHECKED, SITE_URL, SOURCES, SUPPLY, VENDORS, CN_MODELS, LIST_ONLY_MODELS, CONTACT, fmt, pctOf } from "./data.mjs";
 
 export const badge = (k) => `<span class="${SUPPLY[k].cls}">${SUPPLY[k].label}</span>`;
 export const badges = (arr) => arr.map(badge).join(" ");
@@ -82,6 +82,32 @@ export function modelTable(v, limit) {
   <strong class="text-slate-300">Official prices checked on ${CHECKED}</strong> on <a class="underline hover:text-slate-300" href="${SOURCES[v.source]}" target="_blank" rel="nofollow noopener">${v.sourceName}</a>. Our rate is a fixed percentage of the official list price, so it follows official price changes.</p>`;
 }
 
+/** Models sold at official list price, for one vendor. */
+export function listOnlyForVendor(vendorId) {
+  return LIST_ONLY_MODELS.filter((m) => m.vendorId === vendorId);
+}
+
+/** Table of models billed at 100% of official list (no channel % yet). */
+export function listOnlyTable() {
+  const rows = LIST_ONLY_MODELS.map((m) => `
+    <tr class="border-t border-white/5 align-top">
+      <td class="py-3.5 pl-4 pr-3"><a href="/models/${m.slug}" class="font-mono text-emerald-300 hover:text-emerald-200">${m.id}</a></td>
+      <td class="px-3 py-3.5 text-slate-300">${m.vendorName}</td>
+      <td class="px-3 py-3.5 whitespace-nowrap text-emerald-300 font-semibold">${pctOf(m.pct)} of official list <span class="text-slate-500 font-normal">(原价)</span></td>
+      <td class="px-3 py-3.5 text-slate-400">Confirmed in your quote</td>
+      <td class="px-3 py-3.5 pr-4 text-xs text-amber-200/90">No channel discount yet</td>
+    </tr>`).join("");
+  return `<div class="overflow-x-auto rounded-2xl border border-amber-400/25 bg-amber-400/[0.04]">
+    <table class="w-full min-w-[680px] text-sm">
+      <thead class="text-left text-xs uppercase tracking-wider text-slate-400"><tr>
+        <th class="py-3 pl-4 pr-3 font-medium">Model</th><th class="px-3 py-3 font-medium">Family</th>
+        <th class="px-3 py-3 font-medium">You pay</th><th class="px-3 py-3 font-medium">USD per 1M tokens</th><th class="px-3 py-3 pr-4 font-medium">Status</th>
+      </tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+  </div>`;
+}
+
 const taxNote = `<div class="rounded-xl border border-white/10 bg-white/[0.02] px-5 py-4 text-sm text-slate-400">
   <strong class="text-slate-200">Billing notes.</strong> Prices for GPT, Claude and Gemini exclude tax; if you need an invoice, 6% tax is added. Chinese-model prices include 6% tax. All plans are prepaid: your balance is deducted by usage. Pay by USDT or corporate bank transfer.</div>`;
 
@@ -106,12 +132,16 @@ export function home(posts) {
         pool: ["OpenAI pool, plus some Chinese-model channels", "Best for cost-sensitive or batch workloads", "More variability than official-key or official-relay channels"],
       })[k].map((p) => `<li class="flex gap-2"><span class="text-emerald-400">✓</span><span>${p}</span></li>`).join("")}</ul>`, k === "key" ? "!border-emerald-400/40 !bg-emerald-400/[0.04]" : "")).join("");
 
-  const vendorsOverview = VENDORS.map((v) => `
+  const vendorsOverview = VENDORS.map((v) => {
+    const listOnly = listOnlyForVendor(v.id);
+    return `
     <div class="mt-12">
       <div class="flex flex-wrap items-baseline justify-between gap-3"><h3 class="text-xl font-semibold text-white">${v.name}</h3>
       <a href="/pricing#${v.id}" class="text-sm text-emerald-300 hover:text-emerald-200">All ${v.name.split(" ").pop()} model prices →</a></div>
       <div class="mt-4">${channelTable(v)}</div>
-    </div>`).join("");
+      ${listOnly.length ? `<p class="mt-3 text-sm text-slate-400">New at official list price: ${listOnly.map((m) => `<a class="underline text-emerald-300" href="/models/${m.slug}">${m.id}</a> — ${pctOf(m.pct)} of list (原价), no channel discount yet`).join(" · ")}. <a class="underline" href="/pricing#${listOnly[0].anchor}">See on Pricing</a>.</p>` : ""}
+    </div>`;
+  }).join("");
 
   const tiers = [["T3", "4,000,000", "4,000"], ["T4", "7,000,000", "7,000"], ["T5", "10,000,000", "10,000"], ["T6", "15,000,000", "15,000"]].map(([t, tpm, rpm]) => card(`
       <div class="text-3xl font-semibold text-white">${t}</div>
@@ -255,16 +285,26 @@ export function pricing() {
   ${sectionHead("Pricing", "LLM API pricing by channel", "Each channel is a fixed percentage of the model maker's official list price. Pick the supply type that fits your workload; the per-model tables show what that means in dollars.", "h1")}
   ${checkedBanner(allOverseasChannels(), { grouped: true })}
   <div class="mt-8 flex flex-wrap gap-3"><a href="/contact" class="btn-primary">Get a quote →</a><a href="/contact#test-credit" class="btn-ghost">Get free test credit</a></div>
-  <nav class="mt-8 flex flex-wrap gap-2 text-sm">${VENDORS.map((v) => `<a class="chip" href="#${v.id}">${v.name}</a>`).join("")}<a class="chip" href="/chinese-models">Chinese models</a><a class="chip" href="/openai-api-proxy">OpenAI API proxy</a><a class="chip" href="/claude-bedrock-relay">Claude Bedrock relay</a><a class="chip" href="/deepseek-v4-api">DeepSeek V4 API</a></nav>
+  <nav class="mt-8 flex flex-wrap gap-2 text-sm">${VENDORS.map((v) => `<a class="chip" href="#${v.id}">${v.name}</a>`).join("")}${LIST_ONLY_MODELS.map((m) => `<a class="chip" href="#${m.anchor}">${m.id} (原价)</a>`).join("")}<a class="chip" href="/chinese-models">Chinese models</a><a class="chip" href="/openai-api-proxy">OpenAI API proxy</a><a class="chip" href="/claude-bedrock-relay">Claude Bedrock relay</a><a class="chip" href="/deepseek-v4-api">DeepSeek V4 API</a></nav>
   <div class="mt-8">${taxNote}</div>
 </section>
-${VENDORS.map((v) => `
+${VENDORS.map((v) => {
+  const listOnly = listOnlyForVendor(v.id);
+  return `
 <section id="${v.id}" class="mx-auto max-w-6xl px-5 pt-16 scroll-mt-24">
   <h2 class="text-2xl md:text-3xl font-semibold text-white">${v.name}</h2>
   <div class="mt-6">${channelTable(v)}</div>
   <h3 class="mt-10 text-lg font-semibold text-white">Per-model prices</h3>
   <div class="mt-4">${modelTable(v)}</div>
-</section>`).join("")}
+  ${listOnly.length ? `
+  <div id="${listOnly[0].anchor}" class="mt-10 scroll-mt-24">
+    <h3 class="text-lg font-semibold text-white">${listOnly.map((m) => m.id).join(", ")} — temporarily at official list price</h3>
+    <p class="mt-2 text-sm text-slate-400 max-w-3xl">No channel discount is applied to ${listOnly.length > 1 ? "these models" : "this model"} yet. You pay ${pctOf(listOnly[0].pct)} of the official list price; the USD amount is confirmed in your written quote instead of being published on this page.</p>
+    <div class="mt-4">${listOnlyTable()}</div>
+    <p class="mt-3 text-xs text-slate-500">Model page: ${listOnly.map((m) => `<a class="underline text-emerald-300" href="/models/${m.slug}">${m.id}</a>`).join(" · ")} · Tax: GPT prices exclude tax (+6% with invoice).</p>
+  </div>` : ""}
+</section>`;
+}).join("")}
 <section class="mx-auto max-w-6xl px-5 pt-12"><p class="text-sm text-slate-400">Need long-context, batch, audio or a model not listed? <a class="underline" href="/contact">Ask for a quote</a>. <a class="underline text-emerald-300" href="/contact#test-credit">Limited test credit</a> is available for qualified business buyers.</p></section>
 ${ctaBlock()}`;
 }

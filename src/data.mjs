@@ -94,6 +94,22 @@ export const VENDORS = [
   },
 ];
 
+// ---------------- List-price-only models ----------------
+// Models sold at the official list price because no channel discount is available yet.
+// Their USD per-1M rate is not published on the site until the official price is confirmed;
+// the written quote states the USD amount at 100% of list.
+export const LIST_ONLY_MODELS = [
+  {
+    id: "gpt-6.3",
+    slug: "gpt-6-3",
+    anchor: "gpt63",
+    vendorId: "gpt",
+    vendorName: "OpenAI GPT",
+    pct: 1,
+    note: "Temporarily billed at 100% of OpenAI's official list price — no channel discount is applied yet. The USD per-1M rate is confirmed in your written quote.",
+  },
+];
+
 // ---------------- Chinese models (prices include 6% tax) ----------------
 export const CN_MODELS = [
   { vendor: "Zhipu", model: "GLM-5.3 / GLM-5.4", channel: "Zhipu coding-plan capacity", supply: "pool", pct: 0.35, note: "Indicative capacity 50M–100M TPM.", internal: "GLM-5.3/5.4-cdplan" },

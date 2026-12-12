@@ -1,7 +1,7 @@
-import { BRAND, CHECKED, SOURCES, fmt, pctOf } from "./data.mjs";
+import { BRAND, CHECKED, VENDORS, SOURCES, fmt, pctOf } from "./data.mjs";
 import { ctaBlock, badges, checkedBanner, channelPctLine } from "./pages.mjs";
-import { listOverseasModels } from "./models-catalog.mjs";
-import { productLd } from "./schema.mjs";
+import { listOverseasModels, listOnlyModels } from "./models-catalog.mjs";
+import { productLd, faqPageLd } from "./schema.mjs";
 
 export { listOverseasModels, modelSlug } from "./models-catalog.mjs";
 
@@ -118,4 +118,91 @@ ${ctaBlock()}`;
 
 export function allModelPageEntries() {
   return listOverseasModels().map(modelPage);
+}
+
+/** Model sold at official list price only: no channel %, no published USD rate yet. */
+export function listOnlyModelPage(entry) {
+  const { id, path, vendorName, pct, note, anchor } = entry;
+  const pctLabel = pctOf(pct);
+  const gptChannels = VENDORS.find((v) => v.id === "gpt").channels;
+  const channelPct = (cid) => pctOf(gptChannels.find((c) => c.id === cid).pct);
+  const title = `${id} API Access at Official List Price | ${BRAND}`;
+  const description = `${id} is available at ${pctLabel} of the official list price — no channel discount yet. Prepaid USDT or corporate bank transfer; USD rate confirmed in your quote.`;
+  const faqs = [
+    [`Is there a channel discount on ${id} yet?`, `No. ${id} is currently listed at ${pctLabel} of the official list price. Discounted official-relay, official-key and pool channels are not available for this model yet, so it is priced at list.`],
+    ["Why is there no USD amount on this page?", "The official per-1M list price is still being confirmed. Rather than publish a number that can change, we state the exact USD amount at 100% of list in your written quote."],
+    ["How do I verify the model and the bill?", `Replay 50–200 of your real requests, compare the returned model id and token counts with an official baseline, then reconcile the bill at the rate in your quote. The checklist is on <a class="underline text-emerald-300" href="/verify">/verify</a>.`],
+  ];
+  const faqHtml = faqs.map(([q, a]) => `
+    <details class="group rounded-xl border border-white/10 bg-white/[0.02] px-5 py-4 open:bg-white/[0.04]">
+      <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-white">${q}<span class="text-slate-500 transition group-open:rotate-45 text-xl leading-none">+</span></summary>
+      <p class="mt-3 text-sm text-slate-400 leading-relaxed">${a}</p>
+    </details>`).join("");
+
+  const body = `
+<section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
+  <a href="/models" class="text-sm text-emerald-300 hover:text-emerald-200">← Models</a>
+  <div class="mt-4 text-xs font-semibold uppercase tracking-[0.18em] text-emerald-400">${vendorName}</div>
+  <h1 class="mt-3 text-3xl md:text-5xl font-semibold tracking-tight text-white leading-tight"><span class="font-mono">${id}</span> API access at official list price</h1>
+  <p class="mt-4 text-slate-400 max-w-2xl leading-relaxed">${id} is listed at <strong class="text-emerald-300">${pctLabel} of the official list price</strong> for now. No channel discount is applied yet, so this page does not publish a USD per-1M figure — the exact amount at 100% of list is stated in your written quote. ${BRAND} is an independent supplier and is not affiliated with or authorized by OpenAI or Microsoft.</p>
+  <div class="mt-8 flex flex-wrap gap-3"><a href="/contact" class="btn-primary">Get a quote →</a><a href="/pricing#${anchor}" class="btn-ghost">See it on Pricing</a><a href="/contact#test-credit" class="btn-ghost">Get free test credit</a></div>
+  <aside class="mt-8 rounded-2xl border border-amber-400/30 bg-amber-400/[0.06] px-5 py-4">
+    <p class="text-sm font-semibold text-white">Pricing status: official list price only</p>
+    <p class="mt-2 text-sm text-slate-300 leading-relaxed">No discounted channel is available for ${id} yet. The rate is ${pctLabel} of list; the USD amount follows the official list price and is confirmed in writing. This is a temporary listing and will move to discounted channels when they are available.</p>
+  </aside>
+</section>
+
+<section class="mx-auto max-w-6xl px-5 pt-14">
+  <h2 class="text-2xl md:text-3xl font-semibold text-white">What "official list price" means here</h2>
+  <div class="prose-td mt-6 max-w-3xl">
+    <p>Every other GPT model on this site is sold at a fixed percentage of OpenAI's published list — Azure official relay ${channelPct("az")}, Azure official key ${channelPct("az-key")}, OpenAI official relay ${channelPct("oai")}, OpenAI official key ${channelPct("oai-key")}, and OpenAI pool ${channelPct("oai-pool")}. ${id} is the exception: it is billed at <strong>${pctLabel} of list</strong>.</p>
+    <p>That means the price tracks OpenAI's official schedule exactly, with no channel discount and no hidden markup. When discounted capacity for ${id} is available, this page and the <a href="/pricing">pricing tables</a> will show the new percentage and the USD rate.</p>
+  </div>
+  <div class="mt-8 overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.02]">
+    <table class="w-full min-w-[680px] text-sm">
+      <thead class="text-left text-xs uppercase tracking-wider text-slate-400"><tr>
+        <th class="py-3 pl-4 pr-3 font-medium">Model</th><th class="px-3 py-3 font-medium">Family</th>
+        <th class="px-3 py-3 font-medium">You pay</th><th class="px-3 py-3 font-medium">USD per 1M tokens</th><th class="px-3 py-3 pr-4 font-medium">Status</th></tr></thead>
+      <tbody><tr class="border-t border-white/5 align-top">
+        <td class="py-3.5 pl-4 pr-3 font-mono text-white">${id}</td>
+        <td class="px-3 py-3.5 text-slate-300">${vendorName}</td>
+        <td class="px-3 py-3.5 text-emerald-300 font-semibold">${pctLabel} of official list <span class="text-slate-500 font-normal">(原价)</span></td>
+        <td class="px-3 py-3.5 text-slate-400">Confirmed in your quote</td>
+        <td class="px-3 py-3.5 pr-4 text-amber-200/90">List price only — no channel discount yet</td>
+      </tr></tbody>
+    </table>
+  </div>
+  <p class="mt-3 text-sm text-slate-500">${note} Official list prices checked ${CHECKED}. GPT prices exclude tax; 6% is added if you need an invoice.</p>
+</section>
+
+<section class="mx-auto max-w-6xl px-5 pt-14">
+  <h2 class="text-2xl md:text-3xl font-semibold text-white">How to buy ${id} at list price</h2>
+  <ol class="mt-8 grid gap-5 md:grid-cols-3">
+    ${[
+      ["Request a quote", `Tell us the model (${id}), expected monthly volume and peak TPM/RPM, plus region and payment method.`],
+      ["Agree terms", "We confirm the channel, the 100%-of-list rate, the contracted TPM/RPM and the minimum top-up in writing."],
+      ["Prepay and call", `Top up by USDT or corporate bank transfer, then point an OpenAI-compatible client at the base URL and model id <span class="font-mono">${id}</span>. See <a class="underline text-emerald-300" href="/docs/openai-compatible">OpenAI-compatible setup</a>.`],
+    ].map(([t, d], i) => `<li class="rounded-2xl border border-white/10 bg-white/[0.02] p-6"><div class="font-mono text-sm text-emerald-400">0${i + 1}</div><h3 class="mt-2 font-semibold text-white">${t}</h3><p class="mt-2 text-sm text-slate-400 leading-relaxed">${d}</p></li>`).join("")}
+  </ol>
+  <p class="mt-6 text-sm text-slate-400">Related: <a class="underline text-emerald-300" href="/gpt-api">GPT API channels</a> · <a class="underline text-emerald-300" href="/pricing#${anchor}">Pricing</a> · <a class="underline text-emerald-300" href="/openai-api-proxy">OpenAI API proxy guide</a> · <a class="underline text-emerald-300" href="/models">All models</a>.</p>
+</section>
+
+<section class="mx-auto max-w-3xl px-5 pt-14">
+  <h2 class="text-xl font-semibold text-white">FAQ</h2>
+  <div class="mt-8 space-y-3">${faqHtml}</div>
+</section>
+${ctaBlock()}`;
+
+  return {
+    file: `models/${entry.slug}.html`,
+    path,
+    title,
+    description,
+    body,
+    jsonld: faqPageLd(faqs),
+  };
+}
+
+export function allListOnlyModelPages() {
+  return listOnlyModels().map(listOnlyModelPage);
 }

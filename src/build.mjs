@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 import { BRAND, SITE_URL } from "./data.mjs";
 import { page } from "./layout.mjs";
 import { buildLlmsTxt, buildLlmsFullTxt, buildRobotsTxt } from "./llms.mjs";
-import { allModelPageEntries } from "./model-pages.mjs";
+import { allModelPageEntries, allListOnlyModelPages } from "./model-pages.mjs";
 import { listOverseasModels } from "./models-catalog.mjs";
 import { faqPageLd, pricingOffersLd } from "./schema.mjs";
 import * as P from "./pages.mjs";
@@ -94,7 +94,7 @@ for (const p of posts) {
   out.push([`blog/${p.slug}.html`, `/blog/${p.slug}`, `${p.title} — ${BRAND}`, p.description, P.article(p, posts.filter((o) => o !== p).slice(0, 5)),
     jsonld, "article"]);
 }
-const modelPages = allModelPageEntries();
+const modelPages = [...allModelPageEntries(), ...allListOnlyModelPages()];
 for (const mp of modelPages) {
   out.push([mp.file, mp.path, mp.title, mp.description, mp.body, mp.jsonld]);
 }

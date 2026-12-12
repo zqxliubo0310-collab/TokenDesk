@@ -66,20 +66,40 @@ They are included automatically in `sitemap.xml` and `llms.txt`, linked from the
 - `/pricing` hero and the pricing footnote, the enterprise page, home step 3, the home FAQ and
   `/verify` all deep-link to the same anchor.
 
-## 5. Validation performed
+## 5. GPT-6.3 — official list price only (2026-12-12)
 
-- `node src/build.mjs` → 83 pages built, 28 model pages, 28 `/[slug]-api-pricing` aliases.
+`gpt-6.3` is added as a **list-price-only model** (`LIST_ONLY_MODELS` in `src/data.mjs`): it is
+billed at **100% of OpenAI's official list price** because no discounted channel is available yet.
+No USD per-1M figure is published; the exact amount is stated in the written quote until the
+official price is confirmed. When a channel becomes available, move the entry into
+`VENDORS` (`gpt.models`) and delete the `LIST_ONLY_MODELS` entry — every table updates from data.
+
+Surfaces that now show it:
+
+- `/models/gpt-6-3` — dedicated page: H1, pricing-status box, comparison with the discounted GPT
+  channels, 3-step buying guide, FAQ (with `FAQPage` JSON-LD), quote/test-credit CTAs.
+- `/pricing#gpt63` — "temporarily at official list price" table inside the OpenAI GPT section and a
+  `gpt-6.3 (原价)` chip in the section nav.
+- `/gpt-api` — same table in the GPT family page; home GPT block and `/models` index list it.
+- `llms.txt` — model line plus a note that it is at 100% of list with no USD figure published.
+- `sitemap.xml` — `/models/gpt-6-3` included; the 404-safe audit still reports 0 problems.
+
+No dollar amount appears anywhere for gpt-6.3 (verified by text extraction over the built pages).
+
+## 6. Validation performed
+
+- `node src/build.mjs` → 84 pages built, 29 model pages, 28 `/[slug]-api-pricing` aliases.
 - `node node_modules/@tailwindcss/cli/dist/index.mjs -i src/styles.css -o www/styles.css --minify` → 43.7 KB CSS.
-- SEO audit across all 83 HTML pages: 0 broken internal links, 0 duplicate titles/descriptions,
-  0 missing title/description/canonical, exactly one H1 per page, valid JSON-LD, all new pages in
-  sitemap and llms.txt, FAQ schema on the three new pages.
+- SEO audit across all 84 HTML files: 0 broken internal links, 0 duplicate titles/descriptions,
+  0 missing title/description/canonical, exactly one H1 per page, valid JSON-LD, new pages in
+  sitemap and llms.txt, FAQ schema on the three landing pages and the gpt-6.3 model page.
 - HTML structure check across 84 files: 0 nesting errors, 0 duplicate ids.
 
-## 6. Deploy
+## 7. Deploy
 
 1. `npm install && npm run build` (writes `www/`).
 2. Commit/PR this change set and deploy via the usual Vercel flow (`upload_file` or Git
-   auto-deploy on `main`), then verify the three new URLs return 200.
+   auto-deploy on `main`), then verify the new URLs return 200.
 3. In Search Console, request indexing for `/openai-api-proxy`, `/claude-bedrock-relay`,
-   `/deepseek-v4-api` and the six re-titled core pages; watch CTR rather than position for the
-   first two weeks.
+   `/deepseek-v4-api`, `/models/gpt-6-3` and the six re-titled core pages; watch CTR rather than
+   position for the first two weeks.
