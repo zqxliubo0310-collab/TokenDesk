@@ -25,7 +25,7 @@ export function buildLlmsTxt() {
     ["Models catalog", "/models"],
     ["Chinese models", "/chinese-models"],
     ["GPT / Claude / Gemini hubs", "/gpt-api"],
-    ["gpt-6.3 (official list price)", "/models/gpt-6-3"],
+    ["GPT-6.3 Astra (official list price)", "/models/gpt-6-3-astra"],
     ["OpenAI API proxy", "/openai-api-proxy"],
     ["Claude Bedrock relay", "/claude-bedrock-relay"],
     ["DeepSeek V4 API", "/deepseek-v4-api"],

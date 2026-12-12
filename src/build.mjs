@@ -122,11 +122,16 @@ console.log(`built ${out.length + 1} pages -> ${OUT} (${modelPages.length} model
 for (const p of posts) console.log(`  ${p.slug}: ${p.words} words`);
 
 function vercelConfig() {
-  const redirects = listOverseasModels().map(({ slug, path }) => ({
-    source: `/${slug}-api-pricing`,
-    destination: path,
-    statusCode: 308,
-  }));
+  // Keep the earlier gpt-6.3 URL working after the model was renamed to GPT-6.3 Astra.
+  const redirects = [
+    { source: "/models/gpt-6-3", destination: "/models/gpt-6-3-astra", statusCode: 308 },
+    { source: "/gpt-6-3-api-pricing", destination: "/models/gpt-6-3-astra", statusCode: 308 },
+    ...listOverseasModels().map(({ slug, path }) => ({
+      source: `/${slug}-api-pricing`,
+      destination: path,
+      statusCode: 308,
+    })),
+  ];
   return {
     cleanUrls: true,
     trailingSlash: false,

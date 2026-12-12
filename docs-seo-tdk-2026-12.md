@@ -66,25 +66,30 @@ They are included automatically in `sitemap.xml` and `llms.txt`, linked from the
 - `/pricing` hero and the pricing footnote, the enterprise page, home step 3, the home FAQ and
   `/verify` all deep-link to the same anchor.
 
-## 5. GPT-6.3 — official list price only (2026-12-12)
+## 5. GPT-6.3 Astra — official list price only, front-and-centre (2026-12-12)
 
-`gpt-6.3` is added as a **list-price-only model** (`LIST_ONLY_MODELS` in `src/data.mjs`): it is
-billed at **100% of OpenAI's official list price** because no discounted channel is available yet.
-No USD per-1M figure is published; the exact amount is stated in the written quote until the
-official price is confirmed. When a channel becomes available, move the entry into
-`VENDORS` (`gpt.models`) and delete the `LIST_ONLY_MODELS` entry — every table updates from data.
+`gpt-6.3-astra` (display name **GPT-6.3 Astra**) is added as a **list-price-only model**
+(`LIST_ONLY_MODELS` in `src/data.mjs`): it is billed at **100% of OpenAI's official list price**
+because no discounted channel is available yet. No USD per-1M figure is published; the exact
+amount is stated in the written quote until the official price is confirmed. When a channel
+becomes available, move the entry into `VENDORS` (`gpt.models`) and delete the
+`LIST_ONLY_MODELS` entry — every table updates from data.
 
-Surfaces that now show it:
+Most prominent placements:
 
-- `/models/gpt-6-3` — dedicated page: H1, pricing-status box, comparison with the discounted GPT
-  channels, 3-step buying guide, FAQ (with `FAQPage` JSON-LD), quote/test-credit CTAs.
-- `/pricing#gpt63` — "temporarily at official list price" table inside the OpenAI GPT section and a
-  `gpt-6.3 (原价)` chip in the section nav.
-- `/gpt-api` — same table in the GPT family page; home GPT block and `/models` index list it.
-- `llms.txt` — model line plus a note that it is at 100% of list with no USD figure published.
-- `sitemap.xml` — `/models/gpt-6-3` included; the 404-safe audit still reports 0 problems.
+- Home hero: an amber `NEW · GPT-6.3 Astra now available at official list price` pill immediately
+  above the H1, the first row of the hero pricing board (100%, amber), and a full-width feature
+  card directly under the hero.
+- Home GPT block: amber alert linking the model page, placed **above** the GPT channel table.
+- `/pricing` — feature card directly under the pricing hero, and the list-price table is the first
+  block inside `#gpt` (before channel rates) at `#gpt63astra`.
+- `/gpt-api` — feature card directly under the family hero; `/models` lists it first in the GPT card.
+- `/models/gpt-6-3-astra` — dedicated page: H1, pricing-status box, comparison with the discounted
+  GPT channels, 3-step buying guide, FAQ (with `FAQPage` JSON-LD), quote/test-credit CTAs.
+- `llms.txt` / `sitemap.xml` — included. `vercel.json` keeps `/models/gpt-6-3` and
+  `/gpt-6-3-api-pricing` working as 308 redirects to the Astra page.
 
-No dollar amount appears anywhere for gpt-6.3 (verified by text extraction over the built pages).
+No dollar amount appears anywhere for GPT-6.3 Astra (verified by text extraction over the built pages).
 
 ## 6. Validation performed
 
@@ -92,8 +97,10 @@ No dollar amount appears anywhere for gpt-6.3 (verified by text extraction over 
 - `node node_modules/@tailwindcss/cli/dist/index.mjs -i src/styles.css -o www/styles.css --minify` → 43.7 KB CSS.
 - SEO audit across all 84 HTML files: 0 broken internal links, 0 duplicate titles/descriptions,
   0 missing title/description/canonical, exactly one H1 per page, valid JSON-LD, new pages in
-  sitemap and llms.txt, FAQ schema on the three landing pages and the gpt-6.3 model page.
+  sitemap and llms.txt, FAQ schema on the three landing pages and the GPT-6.3 Astra model page.
 - HTML structure check across 84 files: 0 nesting errors, 0 duplicate ids.
+- Placement checks (`verify-td.mjs`): hero pill/board row/feature card, pricing anchor + ordering,
+  gpt-api feature, models ordering, legacy redirect, llms/sitemap — all pass.
 
 ## 7. Deploy
 
@@ -101,5 +108,5 @@ No dollar amount appears anywhere for gpt-6.3 (verified by text extraction over 
 2. Commit/PR this change set and deploy via the usual Vercel flow (`upload_file` or Git
    auto-deploy on `main`), then verify the new URLs return 200.
 3. In Search Console, request indexing for `/openai-api-proxy`, `/claude-bedrock-relay`,
-   `/deepseek-v4-api`, `/models/gpt-6-3` and the six re-titled core pages; watch CTR rather than
-   position for the first two weeks.
+   `/deepseek-v4-api`, `/models/gpt-6-3-astra` and the six re-titled core pages; watch CTR rather
+   than position for the first two weeks.

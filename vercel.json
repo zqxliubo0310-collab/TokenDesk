@@ -23,6 +23,16 @@
   ],
   "redirects": [
     {
+      "source": "/models/gpt-6-3",
+      "destination": "/models/gpt-6-3-astra",
+      "statusCode": 308
+    },
+    {
+      "source": "/gpt-6-3-api-pricing",
+      "destination": "/models/gpt-6-3-astra",
+      "statusCode": 308
+    },
+    {
       "source": "/gpt-6-2-astra-api-pricing",
       "destination": "/models/gpt-6-2-astra",
       "statusCode": 308

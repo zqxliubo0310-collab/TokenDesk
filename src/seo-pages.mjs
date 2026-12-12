@@ -1,6 +1,6 @@
 import { BRAND, CHECKED, SOURCES, SUPPLY, VENDORS, LIST_ONLY_MODELS, CONTACT, pctOf, fmt, channelById } from "./data.mjs";
 import { listOverseasModels } from "./models-catalog.mjs";
-import { sectionHead, ctaBlock, channelTable, modelTable, badge, badges, listOnlyTable, listOnlyForVendor } from "./pages.mjs";
+import { sectionHead, ctaBlock, channelTable, modelTable, badge, badges, listOnlyTable, listOnlyForVendor, listOnlyFeature } from "./pages.mjs";
 
 const vendor = (id) => VENDORS.find((v) => v.id === id);
 const ch = (vendorOrId, id) => channelById(vendorOrId, id);
@@ -53,6 +53,8 @@ export function gptApi() {
   ${secondaryCta("/pricing", "Full pricing tables")}
 </section>
 
+${listOnlyFeature()}
+
 <section class="mx-auto max-w-6xl px-5 pt-16">
   ${sectionHead("What you get", "Prepaid GPT capacity, not a self-serve marketplace")}
   <div class="mt-8 grid gap-5 md:grid-cols-3">
@@ -71,13 +73,6 @@ export function gptApi() {
   <h3 class="mt-10 text-lg font-semibold text-white">Sample per-model prices</h3>
   <div class="mt-4">${modelTable(v, 6)}</div>
   <p class="mt-4 text-sm text-slate-500">Full model list and footnotes: <a class="underline text-emerald-300" href="/pricing#gpt">/pricing#gpt</a>. Deeper channel write-up: <a class="underline text-emerald-300" href="/blog/gpt-api-pricing-by-channel-2026">GPT API pricing by channel</a>.</p>
-  ${listOnlyForVendor(v.id).length ? `
-  <div id="${listOnlyForVendor(v.id)[0].anchor}" class="mt-10 scroll-mt-24">
-    <h3 class="text-lg font-semibold text-white">New model: ${listOnlyForVendor(v.id).map((m) => m.id).join(", ")} — temporarily at official list price</h3>
-    <p class="mt-2 text-sm text-slate-400 max-w-3xl leading-relaxed">No channel discount is applied to ${listOnlyForVendor(v.id).map((m) => m.id).join(", ")} yet, so it is billed at ${pctOf(listOnlyForVendor(v.id)[0].pct)} of OpenAI's official list. The USD per-1M amount is confirmed in your written quote rather than published here.</p>
-    <div class="mt-4">${listOnlyTable()}</div>
-    <p class="mt-3 text-xs text-slate-500">Model page: ${listOnlyForVendor(v.id).map((m) => `<a class="underline text-emerald-300" href="/models/${m.slug}">${m.id}</a>`).join(" · ")}.</p>
-  </div>` : ""}
 </section>
 
 <section class="mx-auto max-w-6xl px-5 pt-16">
@@ -182,10 +177,10 @@ export function modelsIndex() {
       `<span class="text-slate-500 text-xs ml-2">${fmt(e.model.in)}/${fmt(e.model.out)} list → from ${pctOf(Math.min(...e.channels.map((c) => c.pct)))}</span></li>`
     ).join("");
     const listOnlyItems = listOnlyForVendor(v.id).map((m) =>
-      `<li><a class="text-emerald-300 hover:text-emerald-200 font-mono text-sm" href="/models/${m.slug}">${m.id}</a>` +
+      `<li class="rounded-lg border border-amber-400/30 bg-amber-400/[0.06] px-2.5 py-1.5"><a class="text-amber-200 hover:text-amber-100 font-mono text-sm" href="/models/${m.slug}">${m.id}</a>` +
       `<span class="text-amber-200/80 text-xs ml-2">原价 · ${pctOf(m.pct)} of list (no channel discount yet)</span></li>`
     ).join("");
-    return `<div class="rounded-2xl border border-white/10 bg-white/[0.02] p-6"><h3 class="font-semibold text-white">${v.name}</h3><ul class="mt-4 space-y-2">${items}${listOnlyItems}</ul></div>`;
+    return `<div class="rounded-2xl border border-white/10 bg-white/[0.02] p-6"><h3 class="font-semibold text-white">${v.name}</h3><ul class="mt-4 space-y-2">${listOnlyItems}${items}</ul></div>`;
   }).join("");
   return `
 <section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">

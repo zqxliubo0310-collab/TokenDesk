@@ -100,9 +100,10 @@ export const VENDORS = [
 // the written quote states the USD amount at 100% of list.
 export const LIST_ONLY_MODELS = [
   {
-    id: "gpt-6.3",
-    slug: "gpt-6-3",
-    anchor: "gpt63",
+    id: "gpt-6.3-astra",
+    displayName: "GPT-6.3 Astra",
+    slug: "gpt-6-3-astra",
+    anchor: "gpt63astra",
     vendorId: "gpt",
     vendorName: "OpenAI GPT",
     pct: 1,
