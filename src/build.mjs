@@ -122,6 +122,7 @@ copyFileSync(new URL("./favicon.svg", import.meta.url), OUT + "favicon.svg");
 if (existsSync(new URL("./og.png", import.meta.url))) copyFileSync(new URL("./og.png", import.meta.url), OUT + "og.png");
 copyFileSync(new URL("./googlea050d084b5f189f3.html", import.meta.url), OUT + "googlea050d084b5f189f3.html");
 copyFileSync(new URL("./BingSiteAuth.xml", import.meta.url), OUT + "BingSiteAuth.xml");
+copyFileSync(new URL("./f6ebfa09c7ddab39ce6953389293659e.txt", import.meta.url), OUT + "f6ebfa09c7ddab39ce6953389293659e.txt");
 console.log(`built ${out.length + 1} pages -> ${OUT} (${modelPages.length} model pages)`);
 for (const p of posts) console.log(`  ${p.slug}: ${p.words} words`);
 
