@@ -1,3 +1,4 @@
+import { glmFeature } from "./glm-page.mjs";
 import { BRAND, CHECKED, SITE_URL, SOURCES, SUPPLY, VENDORS, CN_MODELS, LIST_ONLY_MODELS, CONTACT, fmt, pctOf } from "./data.mjs";
 
 export const badge = (k) => `<span class="${SUPPLY[k].cls}">${SUPPLY[k].label}</span>`;
@@ -234,6 +235,7 @@ export function home(posts) {
 </section>
 
 ${listOnlyFeature()}
+${glmFeature()}
 
 <section id="supply" class="mx-auto max-w-6xl px-5 pt-20">
   ${sectionHead("Supply types", "Know exactly what you are buying", "API capacity is sold in three very different ways. We name the supply type of every channel so you can match it to your risk, compliance needs and budget.")}
@@ -358,7 +360,7 @@ export function chinese() {
 <section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
   ${sectionHead("Chinese models", "GLM, DeepSeek, Kimi, Qwen, Seedance and Wan", "Leading Chinese models through TokenDesk channels (Zhipu, Volcano Engine, Alibaba Cloud, China Mobile Cloud, Moonshot), plan capacity and self-hosted deployments. You pay the percentage shown of the model's official list price. Prices include 6% tax.", "h1")}
   <div class="mt-8 rounded-2xl border border-emerald-400/20 bg-emerald-400/5 px-5 py-4 text-sm text-slate-300 leading-relaxed">
-    <strong class="text-white">For overseas teams.</strong> Buy prepaid access to the Chinese models we list without opening each Chinese cloud console yourself — request a written quote and settle by <a class="underline text-emerald-300" href="/pay-with-usdt">USDT</a> or <a class="underline text-emerald-300" href="/pay-with-bank-transfer">corporate / international bank transfer</a>. We are an independent supplier; we do not claim to bypass any provider's account rules or Terms of Service. See also <a class="underline text-emerald-300" href="/use-cases/overseas-teams">overseas teams</a> and the dedicated <a class="underline text-emerald-300" href="/deepseek-v4-api">DeepSeek V4 API page</a>.
+    <strong class="text-white">For overseas teams.</strong> Buy prepaid access to the Chinese models we list without opening each Chinese cloud console yourself — request a written quote and settle by <a class="underline text-emerald-300" href="/pay-with-usdt">USDT</a> or <a class="underline text-emerald-300" href="/pay-with-bank-transfer">corporate / international bank transfer</a>. We are an independent supplier; we do not claim to bypass any provider's account rules or Terms of Service. See also <a class="underline text-emerald-300" href="/use-cases/overseas-teams">overseas teams</a> the dedicated <a class="underline text-emerald-300" href="/deepseek-v4-api">DeepSeek V4 API page</a> and <a class="underline text-emerald-300" href="/glm-5-3">why security teams are testing GLM-5.3</a>.
   </div>
   <div class="mt-10 overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.02]">
     <table class="w-full min-w-[820px] text-sm">
