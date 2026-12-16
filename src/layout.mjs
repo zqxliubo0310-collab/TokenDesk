@@ -109,6 +109,14 @@ ${hreflangTags ? hreflangTags + "\n" : ""}<link rel="alternate" type="text/plain
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
 ${type === "article" ? `<style>.has-article-cta body{padding-bottom:5.5rem}@media(min-width:640px){.has-article-cta body{padding-bottom:4.25rem}}</style>` : ""}
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6RPRYXW0E3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6RPRYXW0E3');
+</script>
 <meta name="google-site-verification" content="ZJZIjrzjG-TNIhk6ngLUqfFr3UtDx_d5n5FzO9z4zAU">
 <meta name="msvalidate.01" content="B6C6438DDA7235AAF2E848E08DB87F0D">
 ${schemaScript}
