@@ -3,6 +3,7 @@ import { BRAND, SITE_URL, CONTACT } from "./data.mjs";
 const NAV = [
   ["/pricing", "Pricing"],
   ["/models", "Models"],
+  ["/playground", "Playground"],
   ["/chinese-models", "CN models"],
   ["/docs", "Docs"],
   ["/enterprise", "Enterprise"],
@@ -155,6 +156,7 @@ ${body}
       <ul class="mt-3 space-y-2 text-sm">
         <li><a class="text-slate-300 hover:text-white" href="/pricing">Pricing</a></li>
         <li><a class="text-slate-300 hover:text-white" href="/models">Models</a></li>
+        <li><a class="text-slate-300 hover:text-white" href="/playground">Playground</a></li>
         <li><a class="text-slate-300 hover:text-white" href="/docs">Docs</a></li>
         <li><a class="text-slate-300 hover:text-white" href="/enterprise">Enterprise</a></li>
         <li><a class="text-slate-300 hover:text-white" href="/resellers">Resellers</a></li>

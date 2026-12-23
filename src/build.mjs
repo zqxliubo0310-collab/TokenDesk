@@ -10,6 +10,7 @@ import * as P from "./pages.mjs";
 import * as S from "./seo-pages.mjs";
 import * as L from "./landing-pages.mjs";
 import { glmPage } from "./glm-page.mjs";
+import { playgroundPage } from "./playground-page.mjs";
 import { gptAdaPage } from "./gpt-ada-page.mjs";
 import p1 from "./posts/p1.mjs"; import p2 from "./posts/p2.mjs"; import p3 from "./posts/p3.mjs";
 import p4 from "./posts/p4.mjs"; import p5 from "./posts/p5.mjs"; import p6 from "./posts/p6.mjs";
@@ -56,6 +57,8 @@ const out = [
     undefined, undefined, "glm-5.3 api, glm 5.3, zhipu glm api, z.ai glm-5.3, open-weight model, abliteration"],
   [gptAda.file, gptAda.path, gptAda.title, gptAda.description, gptAda.html, faqPageLd(gptAda.faqs),
     undefined, gptAda.keywords],
+  ["playground.html", "/playground", `GPT-6.3 Astra Live Test Playground & Paid Packs | ${BRAND}`, "Buy a $20 GPT-6.3 Astra live test pack, request the private multi-supplier price sheet after payment, or upgrade to $200 production onboarding. Live playground calls stay locked to gpt-6.3-astra.", playgroundPage(),
+    undefined, undefined, "gpt-6.3 astra playground, gpt-6.3 astra api test, llm api test pack"],
   ["contact.html", "/contact", `Get a quote — ${BRAND}`, "Request a written quote for GPT, Claude, Gemini or Chinese-model API capacity. Prepaid by USDT or corporate bank transfer.", P.contact()],
   ["enterprise.html", "/enterprise", `Enterprise LLM API Capacity: High TPM/RPM & Contracts | ${BRAND}`, "High-tier Azure and Bedrock quota channels with contracted TPM/RPM, written quotes and corporate bank transfer. Built for high-volume production LLM workloads.", P.enterprise(),
     undefined, undefined, "enterprise openai api, high tpm azure openai, dedicated llm capacity, bulk api credits"],
@@ -147,7 +150,7 @@ function vercelConfig() {
   // proxy.ts before the CDN cache. Normal browsers, Googlebot and AI crawlers are untouched.
   const proxy = {
     entrypoint: "proxy.ts",
-    matcher: ["/((?!styles\\.css|favicon\\.svg|og\\.png).*)"],
+    matcher: ["/((?!styles\\.css|favicon\\.svg|og\\.png|api/).*)"],
   };
   const securityHeaders = [
     { key: "X-Content-Type-Options", value: "nosniff" },

@@ -45,7 +45,7 @@
   "proxy": {
     "entrypoint": "proxy.ts",
     "matcher": [
-      "/((?!styles\\.css|favicon\\.svg|og\\.png).*)"
+      "/((?!styles\\.css|favicon\\.svg|og\\.png|api/).*)"
     ]
   },
   "redirects": [
