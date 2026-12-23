@@ -76,7 +76,7 @@ export function playgroundPage() {
   ${sectionHead("Live playground", "GPT-6.3 Astra chat", "Enter the access code from your $20 test pack. The server locks the model, clamps output tokens, and meters remaining test budget from returned usage.")}
   <div id="pg-banner" class="mt-8 hidden rounded-2xl border px-5 py-4 text-sm leading-relaxed" role="status"></div>
   <div class="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
-    <div class="rounded-2xl border border-white/10 bg-[#0b1120] overflow-hidden">
+    <div id="pg-card" class="scroll-mt-24 rounded-2xl border border-white/10 bg-[#0b1120] overflow-hidden">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/5 px-4 py-3">
         <div class="text-sm font-medium text-white">gpt-6.3-astra</div>
         <div id="pg-status" class="text-xs text-slate-500">Waiting for an access code</div>
@@ -93,6 +93,7 @@ export function playgroundPage() {
           <button type="submit" id="pg-send" class="btn-primary text-sm">Send</button>
           <button type="button" id="pg-reset" class="btn-ghost text-sm">New chat</button>
         </div>
+        <p id="pg-inline" class="hidden text-sm leading-relaxed" role="status"></p>
       </form>
     </div>
     <aside class="space-y-4">
@@ -128,6 +129,7 @@ export function playgroundPage() {
   var codeInput = document.getElementById("pg-code");
   var promptInput = document.getElementById("pg-prompt");
   var sendBtn = document.getElementById("pg-send");
+  var inlineEl = document.getElementById("pg-inline");
 
   function money(n) {
     if (typeof n !== "number" || !isFinite(n)) return "—";
@@ -139,8 +141,21 @@ export function playgroundPage() {
     else if (kind === "warn") banner.classList.add("border-amber-400/30", "bg-amber-400/[0.08]", "text-amber-100");
     else banner.classList.add("border-rose-400/30", "bg-rose-400/[0.08]", "text-rose-100");
     banner.textContent = text;
+    inlineEl.classList.remove("hidden", "text-amber-200", "text-rose-200", "text-emerald-200");
+    inlineEl.classList.add(kind === "ok" ? "text-emerald-200" : kind === "warn" ? "text-amber-200" : "text-rose-200");
+    inlineEl.textContent = text;
   }
-  function hideBanner() { banner.classList.add("hidden"); banner.textContent = ""; }
+  function hideBanner() {
+    banner.classList.add("hidden");
+    banner.textContent = "";
+    inlineEl.classList.add("hidden");
+    inlineEl.textContent = "";
+  }
+  function revealResult() {
+    thread.scrollTop = thread.scrollHeight;
+    var card = document.getElementById("pg-card");
+    (card || thread).scrollIntoView({ block: "start", behavior: "smooth" });
+  }
   function escapeHtml(s) {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
@@ -204,6 +219,7 @@ export function playgroundPage() {
         if (res.status === 401) {
           showBanner("error", res.data.message || "That access code is not valid.");
           statusEl.textContent = "Invalid access code";
+          revealResult();
           return;
         }
         if (res.status === 503) {
@@ -232,6 +248,12 @@ export function playgroundPage() {
     renderThread();
     setUsage(null);
     promptInput.value = "";
+    hideBanner();
+    statusEl.textContent = codeInput.value.trim() ? "Access code ready" : "Waiting for an access code";
+    inlineEl.classList.remove("hidden", "text-amber-200", "text-rose-200");
+    inlineEl.classList.add("text-emerald-200");
+    inlineEl.textContent = "Chat cleared.";
+    revealResult();
   });
 
   form.addEventListener("submit", function (e) {
@@ -268,37 +290,47 @@ export function playgroundPage() {
         if (res.status === 401) {
           messages.pop();
           renderThread();
+          promptInput.value = prompt;
           showBanner("error", data.message || (code ? "That access code is not valid." : "Enter the access code delivered after payment."));
           statusEl.textContent = data.error === "missing_access_code" ? "Missing access code" : "Invalid access code";
+          revealResult();
           return;
         }
         if (res.status === 402 || res.status === 429) {
           messages.pop();
           renderThread();
+          promptInput.value = prompt;
           setBudget(data);
           showBanner("error", data.message || "This access code has reached its test budget.");
           statusEl.textContent = "Budget exhausted";
+          revealResult();
           return;
         }
         if (res.status === 503) {
           messages.pop();
           renderThread();
+          promptInput.value = prompt;
           showBanner("warn", data.message || "The playground backend is not configured yet.");
           statusEl.textContent = "Backend unconfigured";
+          revealResult();
           return;
         }
         if (res.status === 413) {
           messages.pop();
           renderThread();
+          promptInput.value = prompt;
           showBanner("error", data.message || "This prompt is over the 16K input ceiling.");
           statusEl.textContent = "Input too large";
+          revealResult();
           return;
         }
         if (!res.status || res.status >= 400) {
           messages.pop();
           renderThread();
+          promptInput.value = prompt;
           showBanner("error", data.message || "The playground could not complete this request.");
           statusEl.textContent = "Request failed";
+          revealResult();
           return;
         }
         messages.push({ role: "assistant", content: data.content || "" });
@@ -311,13 +343,19 @@ export function playgroundPage() {
         } else {
           hideBanner();
           statusEl.textContent = "Last call succeeded";
+          inlineEl.classList.remove("hidden", "text-amber-200", "text-rose-200");
+          inlineEl.classList.add("text-emerald-200");
+          inlineEl.textContent = "Last call succeeded. prompt_tokens " + ((data.usage && data.usage.prompt_tokens) || 0) + ", completion_tokens " + ((data.usage && data.usage.completion_tokens) || 0) + ".";
         }
+        revealResult();
       })
       .catch(function () {
         messages.pop();
         renderThread();
+        promptInput.value = prompt;
         showBanner("warn", "The playground backend is not reachable. Live tests need the serverless function and environment variables.");
         statusEl.textContent = "Backend unconfigured";
+        revealResult();
       })
       .then(function () {
         busy = false;
