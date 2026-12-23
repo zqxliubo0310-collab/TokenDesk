@@ -12,71 +12,83 @@ export function playgroundPage() {
   return `
 <section class="relative overflow-hidden">
   <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(16,185,129,0.16),transparent_60%)]"></div>
-  <div class="relative mx-auto max-w-6xl px-5 pt-16 md:pt-24">
-    ${sectionHead("Paid access", "GPT-6.3 Astra live test playground", "Evaluate gpt-6.3-astra in the browser, request the private multi-supplier price sheet after payment, or upgrade to production onboarding. Access codes and the price sheet are delivered after payment — nothing on this page is a free public API.", "h1")}
-    <p class="mt-4 max-w-3xl text-sm text-slate-400 leading-relaxed">TokenDesk is an independent supplier. This playground is a paid evaluation tool, not an official OpenAI product. Live calls stay locked to <span class="font-mono text-slate-200">gpt-6.3-astra</span>.</p>
-    <div class="mt-8 flex flex-wrap gap-3">
-      <a href="#tiers" class="btn-primary">See paid packs →</a>
-      <a href="#playground" class="btn-ghost">Open the playground</a>
+  <div class="relative mx-auto max-w-6xl px-5 pt-5 pb-1 md:pt-6">
+    <div class="max-w-3xl">
+      <div class="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-400">Paid access</div>
+      <h1 class="mt-1.5 text-2xl md:text-3xl font-semibold tracking-tight text-white">GPT-6.3 Astra live test playground</h1>
+      <p class="mt-2 text-sm text-slate-400 leading-relaxed">Evaluate gpt-6.3-astra in the browser, request the private multi-supplier price sheet after payment, or upgrade to production onboarding. Access codes and the price sheet are delivered after payment — nothing on this page is a free public API.</p>
+      <p class="mt-1.5 text-sm text-slate-400 leading-relaxed">TokenDesk is an independent supplier. This playground is a paid evaluation tool, not an official OpenAI product. Live calls stay locked to <span class="font-mono text-slate-200">gpt-6.3-astra</span>.</p>
     </div>
+    <p class="mt-3 text-sm">
+      <a href="#pg-card" class="text-emerald-300 underline underline-offset-2 hover:text-emerald-200">Already have an access code? Jump to Playground ↓</a>
+    </p>
   </div>
 </section>
 
-<section id="tiers" class="mx-auto max-w-6xl px-5 pt-16">
-  ${sectionHead("Three paid packs", "Pick the pack that matches the next step", "Each checkout button uses a configured payment URL when one is set. Until then it opens a prefilled email so there is always a working contact path.")}
-  <div class="mt-10 grid gap-5 lg:grid-cols-3">
-    <article class="flex flex-col rounded-2xl border border-emerald-400/40 bg-emerald-400/[0.05] p-6">
+<section id="tiers" class="mx-auto max-w-6xl px-5 pt-5 scroll-mt-24">
+  <div class="flex flex-wrap items-end justify-between gap-3">
+    <div class="max-w-2xl">
+      <div class="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-400">Three paid packs</div>
+      <h2 class="mt-1.5 text-xl md:text-2xl font-semibold tracking-tight text-white">Pick the pack that matches the next step</h2>
+      <p class="mt-2 text-sm text-slate-400 leading-relaxed">Each checkout button uses a configured payment URL when one is set. Until then it opens a prefilled email so there is always a working contact path.</p>
+    </div>
+  </div>
+  <div class="mt-5 grid gap-4 lg:grid-cols-3">
+    <article class="flex flex-col rounded-2xl border border-emerald-400/40 bg-emerald-400/[0.05] p-5">
       <div class="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-400">Tier 1</div>
-      <h2 class="mt-3 text-xl font-semibold text-white">GPT-6.3 Astra Live Test Pack</h2>
-      <div class="mt-3 text-3xl font-semibold text-white">$20 <span class="text-sm font-medium text-slate-400">one-time</span></div>
+      <h2 class="mt-2 text-lg font-semibold text-white">GPT-6.3 Astra Live Test Pack</h2>
+      <div class="mt-2 text-2xl font-semibold text-white">$20 <span class="text-sm font-medium text-slate-400">one-time</span></div>
+      <div class="mt-3">${checkoutBtn("checkout-gpt63", CHECKOUT_FALLBACKS.gpt63Test, "Buy $20 test pack")}</div>
       <p class="mt-3 text-sm text-slate-400 leading-relaxed">Paid browser evaluation of <span class="font-mono text-slate-200">gpt-6.3-astra</span>. After payment we send an access code for this playground.</p>
-      <ul class="mt-5 space-y-2 text-sm text-slate-300">
+      <ul class="mt-3 space-y-1.5 text-sm text-slate-300">
         <li class="flex gap-2"><span class="text-emerald-400">✓</span><span>Model locked to <span class="font-mono">gpt-6.3-astra</span></span></li>
         <li class="flex gap-2"><span class="text-emerald-400">✓</span><span>Fair-use cap: up to <strong class="text-white">$8</strong> actual upstream API cost per access code</span></li>
         <li class="flex gap-2"><span class="text-emerald-400">✓</span><span>Max <strong class="text-white">4,096</strong> output tokens per request</span></li>
         <li class="flex gap-2"><span class="text-emerald-400">✓</span><span>Max <strong class="text-white">16K</strong> input context</span></li>
         <li class="flex gap-2"><span class="text-emerald-400">✓</span><span>Access code delivered after payment</span></li>
       </ul>
-      <div class="mt-6">${checkoutBtn("checkout-gpt63", CHECKOUT_FALLBACKS.gpt63Test, "Buy $20 test pack")}</div>
     </article>
 
-    <article class="flex flex-col rounded-2xl border border-white/10 bg-white/[0.02] p-6">
+    <article class="flex flex-col rounded-2xl border border-white/10 bg-white/[0.02] p-5">
       <div class="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-400">Tier 2</div>
-      <h2 class="mt-3 text-xl font-semibold text-white">Full Supplier Price Sheet &amp; Test Availability</h2>
-      <div class="mt-3 text-3xl font-semibold text-white">$20 <span class="text-sm font-medium text-slate-400">one-time</span></div>
+      <h2 class="mt-2 text-lg font-semibold text-white">Full Supplier Price Sheet &amp; Test Availability</h2>
+      <div class="mt-2 text-2xl font-semibold text-white">$20 <span class="text-sm font-medium text-slate-400">one-time</span></div>
+      <div class="mt-3">${checkoutBtn("checkout-sheet", CHECKOUT_FALLBACKS.priceSheet, "Buy $20 price sheet")}</div>
       <p class="mt-3 text-sm text-slate-400 leading-relaxed">For buyers who need the current multi-supplier model price matrix across GPT, Claude, Gemini and DeepSeek routes, plus which routes support testing and the prepayment terms.</p>
-      <ul class="mt-5 space-y-2 text-sm text-slate-300">
+      <ul class="mt-3 space-y-1.5 text-sm text-slate-300">
         <li class="flex gap-2"><span class="text-emerald-400">✓</span><span>GPT / Claude / Gemini / DeepSeek route coverage</span></li>
         <li class="flex gap-2"><span class="text-emerald-400">✓</span><span>Which routes currently support testing</span></li>
         <li class="flex gap-2"><span class="text-emerald-400">✓</span><span>Prepayment terms for each available route</span></li>
         <li class="flex gap-2"><span class="text-emerald-400">✓</span><span>Latest sheet sent privately via email within 1 day (T+1) after payment confirmation</span></li>
       </ul>
-      <p class="mt-4 rounded-xl border border-amber-400/25 bg-amber-400/[0.06] px-3 py-2 text-xs text-amber-100/90 leading-relaxed">Supplier prices and discount percentages are not published on this page. The latest sheet is sent privately via email within 1 day (T+1) after payment confirmation.</p>
-      <div class="mt-6">${checkoutBtn("checkout-sheet", CHECKOUT_FALLBACKS.priceSheet, "Buy $20 price sheet")}</div>
+      <p class="mt-3 rounded-xl border border-amber-400/25 bg-amber-400/[0.06] px-3 py-2 text-xs text-amber-100/90 leading-relaxed">Supplier prices and discount percentages are not published on this page. The latest sheet is sent privately via email within 1 day (T+1) after payment confirmation.</p>
     </article>
 
-    <article class="flex flex-col rounded-2xl border border-white/10 bg-white/[0.02] p-6">
+    <article class="flex flex-col rounded-2xl border border-white/10 bg-white/[0.02] p-5">
       <div class="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300">Tier 3 · Upgrade</div>
-      <h2 class="mt-3 text-xl font-semibold text-white">Production Onboarding &amp; Integration</h2>
-      <div class="mt-3 text-3xl font-semibold text-white">$200 <span class="text-sm font-medium text-slate-400">upgrade</span></div>
+      <h2 class="mt-2 text-lg font-semibold text-white">Production Onboarding &amp; Integration</h2>
+      <div class="mt-2 text-2xl font-semibold text-white">$200 <span class="text-sm font-medium text-slate-400">upgrade</span></div>
+      <div class="mt-3">${checkoutBtn("checkout-onboarding", CHECKOUT_FALLBACKS.onboarding, "Buy $200 onboarding")}</div>
       <p class="mt-3 text-sm text-slate-400 leading-relaxed">For buyers moving from evaluation to production or wholesale: dedicated upstream routing, key and account provisioning, concurrency setup, and direct onboarding support.</p>
-      <ul class="mt-5 space-y-2 text-sm text-slate-300">
+      <ul class="mt-3 space-y-1.5 text-sm text-slate-300">
         <li class="flex gap-2"><span class="text-emerald-400">✓</span><span>Dedicated upstream routing</span></li>
         <li class="flex gap-2"><span class="text-emerald-400">✓</span><span>Key and account provisioning</span></li>
         <li class="flex gap-2"><span class="text-emerald-400">✓</span><span>Concurrency setup</span></li>
         <li class="flex gap-2"><span class="text-emerald-400">✓</span><span>Direct onboarding support</span></li>
       </ul>
-      <div class="mt-6">${checkoutBtn("checkout-onboarding", CHECKOUT_FALLBACKS.onboarding, "Buy $200 onboarding")}</div>
     </article>
   </div>
-  <p class="mt-4 text-xs text-slate-500">Questions before paying? Email <a class="underline text-emerald-300" href="mailto:${mailto}">${mailto}</a>.</p>
+  <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+    <p class="text-xs text-slate-500">Questions before paying? Email <a class="underline text-emerald-300" href="mailto:${mailto}">${mailto}</a>.</p>
+    <a href="#pg-card" class="text-sm text-emerald-300 underline underline-offset-2 hover:text-emerald-200">Already have an access code? Jump to Playground ↓</a>
+  </div>
 </section>
 
-<section id="playground" class="mx-auto max-w-6xl px-5 pt-20">
+<section id="playground" class="mx-auto max-w-6xl px-5 pt-12 scroll-mt-24">
   ${sectionHead("Live playground", "GPT-6.3 Astra chat", "Enter the access code from your $20 test pack. The server locks the model, clamps output tokens, and meters remaining test budget from returned usage.")}
   <div id="pg-banner" class="mt-8 hidden rounded-2xl border px-5 py-4 text-sm leading-relaxed" role="status"></div>
   <div class="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
-    <div id="pg-card" class="scroll-mt-24 rounded-2xl border border-white/10 bg-[#0b1120] overflow-hidden">
+    <div id="pg-card" class="scroll-mt-28 rounded-2xl border border-white/10 bg-[#0b1120] overflow-hidden">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/5 px-4 py-3">
         <div class="text-sm font-medium text-white">gpt-6.3-astra</div>
         <div id="pg-status" class="text-xs text-slate-500">Waiting for an access code</div>

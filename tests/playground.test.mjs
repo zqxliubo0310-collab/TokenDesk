@@ -8,6 +8,7 @@ import {
   handlePlaygroundRequest,
   parseAccessCodes,
 } from "../src/playground-api.mjs";
+import { playgroundPage } from "../src/playground-page.mjs";
 
 const ENV = {
   APIMART_API_KEY: "test-key-not-real",
@@ -23,6 +24,26 @@ function jsonRequest(method, body, url = "https://tokendesk.vercel.app/api/playg
     body: body == null ? undefined : JSON.stringify(body),
   });
 }
+
+describe("playground page layout", () => {
+  it("places the three paid packs above the chat widget", () => {
+    const html = playgroundPage();
+    const tiersAt = html.indexOf('id="tiers"');
+    const playgroundAt = html.indexOf('id="playground"');
+    assert.ok(tiersAt >= 0, "expected a #tiers section");
+    assert.ok(playgroundAt >= 0, "expected a #playground section");
+    assert.ok(tiersAt < playgroundAt, "paid packs should appear above the playground chat");
+    assert.match(html, /GPT-6.3 Astra Live Test Pack/);
+    assert.match(html, /Full Supplier Price Sheet &amp; Test Availability/);
+    assert.match(html, /Production Onboarding &amp; Integration/);
+    assert.match(html, /Already have an access code\? Jump to Playground/);
+    assert.match(html, /href="#pg-card"/);
+    assert.match(html, /id="checkout-gpt63"/);
+    assert.match(html, /id="checkout-sheet"/);
+    assert.match(html, /id="checkout-onboarding"/);
+    assert.match(html, /Supplier prices and discount percentages are not published on this page/);
+  });
+});
 
 describe("playground access codes", () => {
   it("parses comma-separated codes and CODE:BUDGET", () => {
