@@ -60,6 +60,16 @@
       "statusCode": 308
     },
     {
+      "source": "/models/gpt-ada",
+      "destination": "/gpt-ada",
+      "statusCode": 308
+    },
+    {
+      "source": "/gpt-ada-api-pricing",
+      "destination": "/gpt-ada",
+      "statusCode": 308
+    },
+    {
       "source": "/gpt-6-2-astra-api-pricing",
       "destination": "/models/gpt-6-2-astra",
       "statusCode": 308

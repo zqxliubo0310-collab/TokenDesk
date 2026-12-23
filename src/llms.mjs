@@ -26,6 +26,7 @@ export function buildLlmsTxt() {
     ["Chinese models", "/chinese-models"],
     ["GPT / Claude / Gemini hubs", "/gpt-api"],
     ["GPT-6.3 Astra (official list price)", "/models/gpt-6-3-astra"],
+    ["GPT-Ada model overview (inquiry only)", "/gpt-ada"],
     ["GPT-6.3 Astra paid playground and test packs", "/playground"],
     ["OpenAI API proxy", "/openai-api-proxy"],
     ["Claude Bedrock relay", "/claude-bedrock-relay"],
@@ -77,6 +78,7 @@ export function buildLlmsTxt() {
   for (const m of LIST_ONLY_MODELS) {
     p(`- ${m.id}: sold at ${pctOf(m.pct)} of official list price — no channel discount is applied yet. No USD per-1M figure is published; it is confirmed in the written quote (${SITE_URL}/models/${m.slug}).`);
   }
+  p(`- GPT-Ada: public overview only (${SITE_URL}/gpt-ada). Invitation-only OpenAI Voyager model and Microsoft Foundry private preview as of 21 Dec 2026. Inquire via ${SITE_URL}/contact. Not a supply guarantee.`);
   p(`- Do not invent official partnerships, SLA, uptime, SOC2, reviews, Azure tier quotas, or a public API hostname.`);
   p(`- Base URL and key are issued after prepay. Peak TPM/RPM are contracted per quote.`);
   p(`- Sitemap: ${SITE_URL}/sitemap.xml`);

@@ -26,6 +26,19 @@ export function listOverseasModels() {
   return out;
 }
 
+/**
+ * Showcase-only models: dedicated overview pages with no published rates.
+ * Keep these out of VENDORS and LIST_ONLY_MODELS so pricing tables stay unchanged.
+ */
+export const SHOWCASE_MODELS = [
+  {
+    id: "GPT-Ada",
+    displayName: "GPT-Ada",
+    slug: "gpt-ada",
+    path: "/gpt-ada",
+  },
+];
+
 /** Models sold at official list price only (no channel % yet). */
 export function listOnlyModels() {
   return LIST_ONLY_MODELS.map((m) => ({

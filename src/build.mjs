@@ -11,6 +11,7 @@ import * as S from "./seo-pages.mjs";
 import * as L from "./landing-pages.mjs";
 import { glmPage } from "./glm-page.mjs";
 import { playgroundPage } from "./playground-page.mjs";
+import { gptAdaPage } from "./gpt-ada-page.mjs";
 import p1 from "./posts/p1.mjs"; import p2 from "./posts/p2.mjs"; import p3 from "./posts/p3.mjs";
 import p4 from "./posts/p4.mjs"; import p5 from "./posts/p5.mjs"; import p6 from "./posts/p6.mjs";
 import p7 from "./posts/p7.mjs"; import p8 from "./posts/p8.mjs"; import p9 from "./posts/p9.mjs";
@@ -37,6 +38,7 @@ const proxyPage = L.openaiApiProxy();
 const bedrockPage = L.claudeBedrockRelay();
 const deepseekPage = L.deepseekV4Api();
 const glm53Page = glmPage();
+const gptAda = gptAdaPage();
 const out = [
   ["index.html", "/", `${BRAND}: Cheap OpenAI, Claude & Gemini API Relay (30% of List)`, "GPT, Claude, Gemini & DeepSeek APIs from 30% of list. Supply type stated per channel, contracted TPM/RPM, refundable balance, USDT or bank wire, test credit.", home.html,
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: home.faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: strip(a) } })) },
@@ -53,6 +55,8 @@ const out = [
     undefined, "deepseek v4 api, deepseek api pricing, deepseek api outside china, chinese llm api, deepseek relay"],
   ["glm-5-3.html", "/glm-5-3", `GLM-5.3 API: The Open-Weight Model Security Teams Are Testing | ${BRAND}`, "GLM-5.3 is the most cyber-capable open-weight model per NIST CAISI and the subject of Anthropic's September 2026 report. GLM-5.3 / 5.4 API from 35% of list, tax included.", glm53Page.html,
     undefined, undefined, "glm-5.3 api, glm 5.3, zhipu glm api, z.ai glm-5.3, open-weight model, abliteration"],
+  [gptAda.file, gptAda.path, gptAda.title, gptAda.description, gptAda.html, faqPageLd(gptAda.faqs),
+    undefined, gptAda.keywords],
   ["playground.html", "/playground", `GPT-6.3 Astra Live Test Playground & Paid Packs | ${BRAND}`, "Buy a $20 GPT-6.3 Astra live test pack, request the private multi-supplier price sheet after payment, or upgrade to $200 production onboarding. Live playground calls stay locked to gpt-6.3-astra.", playgroundPage(),
     undefined, undefined, "gpt-6.3 astra playground, gpt-6.3 astra api test, llm api test pack"],
   ["contact.html", "/contact", `Get a quote — ${BRAND}`, "Request a written quote for GPT, Claude, Gemini or Chinese-model API capacity. Prepaid by USDT or corporate bank transfer.", P.contact()],
@@ -134,6 +138,8 @@ function vercelConfig() {
   const redirects = [
     { source: "/models/gpt-6-3", destination: "/models/gpt-6-3-astra", statusCode: 308 },
     { source: "/gpt-6-3-api-pricing", destination: "/models/gpt-6-3-astra", statusCode: 308 },
+    { source: "/models/gpt-ada", destination: "/gpt-ada", statusCode: 308 },
+    { source: "/gpt-ada-api-pricing", destination: "/gpt-ada", statusCode: 308 },
     ...listOverseasModels().map(({ slug, path }) => ({
       source: `/${slug}-api-pricing`,
       destination: path,

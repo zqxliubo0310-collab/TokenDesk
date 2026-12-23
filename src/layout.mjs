@@ -123,6 +123,12 @@ ${type === "article" ? `<style>.has-article-cta body{padding-bottom:5.5rem}@medi
 ${schemaScript}
 </head>
 <body class="bg-[#070a12] text-slate-200 antialiased font-sans">
+<a href="/gpt-ada" class="block bg-amber-400 text-[#1a1205] hover:bg-amber-300 transition" aria-label="GPT-Ada model overview and inquiry">
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-2 gap-y-1 px-4 py-2 text-center text-xs font-semibold leading-snug sm:text-sm">
+    <span class="shrink-0 rounded bg-[#1a1205] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-amber-300">New</span>
+    <span>GPT-Ada (Epoch #1) — View model overview &amp; inquire for access →</span>
+  </div>
+</a>
 <header class="sticky top-0 z-40 backdrop-blur bg-[#070a12]/85 border-b border-white/5">
   <div class="mx-auto max-w-6xl px-5 h-16 flex items-center justify-between gap-4 md:gap-6">
     <a href="/" class="flex items-center gap-2 font-semibold text-white shrink-0">
