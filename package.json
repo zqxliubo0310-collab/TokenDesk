@@ -5,7 +5,8 @@
   "main": "index.js",
   "scripts": {
     "build": "node src/build.mjs && npx @tailwindcss/cli -i src/styles.css -o www/styles.css --minify",
-    "serve": "npx serve www -l 48731"
+    "serve": "npx serve www -l 48731",
+    "test": "node --test tests/playground.test.mjs"
   },
   "keywords": [],
   "author": "",

@@ -15,3 +15,4 @@ This is the static B2B site that sells API access. The brand name "TokenDesk" is
   - No partnership or authorization claims.
   - No "no TPM limit" or "no region restriction" guarantees.
   - No fake testimonials, customer counts, SLA numbers or logos.
+- Paid playground: `/playground` plus the Vercel function `api/playground.mjs`. Configure `APIMART_API_KEY`, `PLAYGROUND_ACCESS_CODES`, `PLAYGROUND_MAX_COST_USD`, `WAFFO_CHECKOUT_GPT63_TEST_URL`, `WAFFO_CHECKOUT_PRICE_SHEET_URL`, and `WAFFO_CHECKOUT_ONBOARDING_URL` in Vercel. See `.env.example`. The supplier price sheet is not published on the site; it is emailed within 1 day after payment.

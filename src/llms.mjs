@@ -26,6 +26,7 @@ export function buildLlmsTxt() {
     ["Chinese models", "/chinese-models"],
     ["GPT / Claude / Gemini hubs", "/gpt-api"],
     ["GPT-6.3 Astra (official list price)", "/models/gpt-6-3-astra"],
+    ["GPT-6.3 Astra paid playground and test packs", "/playground"],
     ["OpenAI API proxy", "/openai-api-proxy"],
     ["Claude Bedrock relay", "/claude-bedrock-relay"],
     ["DeepSeek V4 API", "/deepseek-v4-api"],
@@ -72,6 +73,7 @@ export function buildLlmsTxt() {
   p(`## Notes`);
   p("");
   p(`- Limited test credit is available for qualified business buyers — ask on the quote form (${SITE_URL}/contact#test-credit). It is not a free tier and carries no SLA.`);
+  p(`- Paid GPT-6.3 Astra browser testing is on ${SITE_URL}/playground. The $20 live test pack issues an access code after payment. The $20 full supplier price sheet is sent privately by email within 1 day (T+1) after payment confirmation; supplier prices are not published on that page.`);
   for (const m of LIST_ONLY_MODELS) {
     p(`- ${m.id}: sold at ${pctOf(m.pct)} of official list price — no channel discount is applied yet. No USD per-1M figure is published; it is confirmed in the written quote (${SITE_URL}/models/${m.slug}).`);
   }
