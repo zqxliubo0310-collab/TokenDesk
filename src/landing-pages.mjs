@@ -1,5 +1,6 @@
 import { BRAND, CHECKED, SOURCES, VENDORS, CN_MODELS, pctOf, fmt, channelById } from "./data.mjs";
 import { sectionHead, ctaBlock, channelTable, modelTable, badge } from "./pages.mjs";
+import { selfServeCheckoutBlock } from "./checkout.mjs";
 
 const vendor = (id) => VENDORS.find((v) => v.id === id);
 const ch = (v, id) => channelById(v, id);
@@ -59,6 +60,7 @@ export function openaiApiProxy() {
   ${secondaryCta("/pricing#gpt", "GPT rates and model prices")}
   <p class="mt-5 text-xs text-slate-500">Independent supplier — not affiliated with OpenAI or Microsoft.</p>
 </section>
+${selfServeCheckoutBlock()}
 
 <section class="mx-auto max-w-6xl px-5 pt-16">
   ${sectionHead("Definition", "What an OpenAI API proxy is — and what it is not", "A proxy changes where requests go, not what they look like.")}

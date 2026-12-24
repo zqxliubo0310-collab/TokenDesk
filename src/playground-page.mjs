@@ -4,8 +4,8 @@ import { sectionHead } from "./pages.mjs";
 
 const mailto = CONTACT.email;
 
-function checkoutBtn(id, href, label) {
-  return `<a id="${id}" data-checkout="${id}" href="${href}" class="btn-primary w-full justify-center text-sm">${label}</a>`;
+function checkoutBtn(id, href, label, key) {
+  return `<a id="${id}" data-checkout="${key}" href="${href}" class="btn-primary w-full justify-center text-sm">${label}</a>`;
 }
 
 export function playgroundPage() {
@@ -38,7 +38,7 @@ export function playgroundPage() {
       <div class="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-400">Tier 1</div>
       <h2 class="mt-2 text-lg font-semibold text-white">GPT-6.3 Astra Live Test Pack</h2>
       <div class="mt-2 text-2xl font-semibold text-white">$20 <span class="text-sm font-medium text-slate-400">one-time</span></div>
-      <div class="mt-3">${checkoutBtn("checkout-gpt63", CHECKOUT_FALLBACKS.gpt63Test, "Buy $20 test pack")}</div>
+      <div class="mt-3">${checkoutBtn("checkout-gpt63", CHECKOUT_FALLBACKS.gpt63Test, "Buy $20 test pack", "gpt63Test")}</div>
       <p class="mt-3 text-sm text-slate-400 leading-relaxed">Paid browser evaluation of <span class="font-mono text-slate-200">gpt-6.3-astra</span>. After payment we send an access code for this playground.</p>
       <ul class="mt-3 space-y-1.5 text-sm text-slate-300">
         <li class="flex gap-2"><span class="text-emerald-400">✓</span><span>Model locked to <span class="font-mono">gpt-6.3-astra</span></span></li>
@@ -53,7 +53,7 @@ export function playgroundPage() {
       <div class="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-400">Tier 2</div>
       <h2 class="mt-2 text-lg font-semibold text-white">Full Supplier Price Sheet &amp; Test Availability</h2>
       <div class="mt-2 text-2xl font-semibold text-white">$20 <span class="text-sm font-medium text-slate-400">one-time</span></div>
-      <div class="mt-3">${checkoutBtn("checkout-sheet", CHECKOUT_FALLBACKS.priceSheet, "Buy $20 price sheet")}</div>
+      <div class="mt-3">${checkoutBtn("checkout-sheet", CHECKOUT_FALLBACKS.priceSheet, "Buy $20 price sheet", "priceSheet")}</div>
       <p class="mt-3 text-sm text-slate-400 leading-relaxed">For buyers who need the current multi-supplier model price matrix across GPT, Claude, Gemini and DeepSeek routes, plus which routes support testing and the prepayment terms.</p>
       <ul class="mt-3 space-y-1.5 text-sm text-slate-300">
         <li class="flex gap-2"><span class="text-emerald-400">✓</span><span>GPT / Claude / Gemini / DeepSeek route coverage</span></li>
@@ -68,7 +68,7 @@ export function playgroundPage() {
       <div class="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300">Tier 3 · Upgrade</div>
       <h2 class="mt-2 text-lg font-semibold text-white">Production Onboarding &amp; Integration</h2>
       <div class="mt-2 text-2xl font-semibold text-white">$200 <span class="text-sm font-medium text-slate-400">upgrade</span></div>
-      <div class="mt-3">${checkoutBtn("checkout-onboarding", CHECKOUT_FALLBACKS.onboarding, "Buy $200 onboarding")}</div>
+      <div class="mt-3">${checkoutBtn("checkout-onboarding", CHECKOUT_FALLBACKS.onboarding, "Buy $200 onboarding", "onboarding")}</div>
       <p class="mt-3 text-sm text-slate-400 leading-relaxed">For buyers moving from evaluation to production or wholesale: dedicated upstream routing, key and account provisioning, concurrency setup, and direct onboarding support.</p>
       <ul class="mt-3 space-y-1.5 text-sm text-slate-300">
         <li class="flex gap-2"><span class="text-emerald-400">✓</span><span>Dedicated upstream routing</span></li>

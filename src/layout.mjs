@@ -1,4 +1,5 @@
 import { BRAND, SITE_URL, CONTACT } from "./data.mjs";
+import { CHECKOUT_PAGE, checkoutHydrationScript } from "./checkout.mjs";
 
 const NAV = [
   ["/pricing", "Pricing"],
@@ -136,7 +137,10 @@ ${schemaScript}
       <span>${BRAND}</span>
     </a>
     <nav class="hidden md:flex items-center gap-5 lg:gap-6" aria-label="Primary">${nav}</nav>
-    <a href="/contact" class="btn-primary text-sm shrink-0">Get a quote</a>
+    <div class="flex items-center gap-2 shrink-0">
+      <a href="${CHECKOUT_PAGE}" class="btn-primary text-sm py-2 px-3 sm:px-4 whitespace-nowrap">Buy Test Pack ($20)</a>
+      <a href="/contact" class="btn-ghost text-sm py-2 px-3 hidden lg:inline-flex">Get a quote</a>
+    </div>
   </div>
   <nav class="md:hidden flex gap-5 overflow-x-auto px-5 pb-3 -mt-1" aria-label="Mobile">${nav}</nav>
 </header>
@@ -147,7 +151,7 @@ ${body}
   <div class="mx-auto max-w-6xl px-5 py-12 grid gap-10 md:grid-cols-4">
     <div class="md:col-span-2">
       <div class="font-semibold text-white">${BRAND}</div>
-      <p class="mt-3 text-sm text-slate-400 max-w-md">Prepaid API capacity for businesses and resellers: GPT, Claude, Gemini and leading Chinese models, with the supply type stated for every channel. Payment by USDT or corporate bank transfer.</p>
+      <p class="mt-3 text-sm text-slate-400 max-w-md">Prepaid API capacity for businesses and resellers: GPT, Claude, Gemini and leading Chinese models, with the supply type stated for every channel. Small test packs, the price sheet, and onboarding support immediate online checkout. Bulk prepaid balances support USDT or corporate bank transfer.</p>
       <p class="mt-3 text-sm text-slate-400">Contact: <a class="underline hover:text-white" href="mailto:${CONTACT.email}">${CONTACT.email}</a> · <a class="underline hover:text-white" href="${CONTACT.xUrl}" rel="noopener" target="_blank">@${CONTACT.xHandle} on X</a> · <a class="underline hover:text-white" href="/contact">quote form</a></p>
       <p class="mt-3 text-sm text-slate-400">Popular: <a class="underline hover:text-white" href="/openai-api-proxy">OpenAI API proxy</a> · <a class="underline hover:text-white" href="/claude-bedrock-relay">Claude Bedrock relay</a> · <a class="underline hover:text-white" href="/deepseek-v4-api">DeepSeek V4 API</a> · <a class="underline hover:text-white" href="/pricing">pricing</a></p>
     </div>
@@ -157,6 +161,7 @@ ${body}
         <li><a class="text-slate-300 hover:text-white" href="/pricing">Pricing</a></li>
         <li><a class="text-slate-300 hover:text-white" href="/models">Models</a></li>
         <li><a class="text-slate-300 hover:text-white" href="/playground">Playground</a></li>
+        <li><a class="text-slate-300 hover:text-white" href="${CHECKOUT_PAGE}">Checkout</a></li>
         <li><a class="text-slate-300 hover:text-white" href="/docs">Docs</a></li>
         <li><a class="text-slate-300 hover:text-white" href="/enterprise">Enterprise</a></li>
         <li><a class="text-slate-300 hover:text-white" href="/resellers">Resellers</a></li>
@@ -182,6 +187,7 @@ ${body}
   </div>
 </footer>
 ${articleCtaHtml}
+${checkoutHydrationScript()}
 </body>
 </html>`;
 }

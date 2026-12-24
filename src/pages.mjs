@@ -1,5 +1,6 @@
 import { glmFeature } from "./glm-page.mjs";
 import { BRAND, CHECKED, SITE_URL, SOURCES, SUPPLY, VENDORS, CN_MODELS, LIST_ONLY_MODELS, CONTACT, fmt, pctOf } from "./data.mjs";
+import { CHECKOUT_PAGE, quickCheckoutBanner, selfServeCheckoutBlock } from "./checkout.mjs";
 
 export const badge = (k) => `<span class="${SUPPLY[k].cls}">${SUPPLY[k].label}</span>`;
 export const badges = (arr) => arr.map(badge).join(" ");
@@ -134,7 +135,7 @@ export function listOnlyFeature() {
 }
 
 const taxNote = `<div class="rounded-xl border border-white/10 bg-white/[0.02] px-5 py-4 text-sm text-slate-400">
-  <strong class="text-slate-200">Billing notes.</strong> Prices for GPT, Claude and Gemini exclude tax; if you need an invoice, 6% tax is added. Chinese-model prices include 6% tax. All plans are prepaid: your balance is deducted by usage. Pay by USDT or corporate bank transfer.</div>`;
+  <strong class="text-slate-200">Billing notes.</strong> Prices for GPT, Claude and Gemini exclude tax; if you need an invoice, 6% tax is added. Chinese-model prices include 6% tax. All plans are prepaid: your balance is deducted by usage. Small test packs, the price sheet, and onboarding support immediate online checkout. Bulk prepaid balances support USDT or corporate bank transfer.</div>`;
 
 // ---------- HOME ----------
 export function home(posts) {
@@ -177,7 +178,7 @@ export function home(posts) {
   const steps = [
     ["Request a quote", "Tell us the models, supply type, monthly volume and peak TPM/RPM you need."],
     ["Agree terms", "We confirm channel, supply type, rate, contracted TPM/RPM per model and the minimum top-up in writing."],
-    ["Prepay", `Top up by USDT or corporate bank transfer. <a class="underline text-emerald-300" href="/contact#test-credit">Limited test credit</a> is available for qualified business buyers.`],
+    ["Prepay", `Buy small packs online, or top up a bulk prepaid balance by USDT or corporate bank transfer. <a class="underline text-emerald-300" href="/contact#test-credit">Limited test credit</a> is available for qualified business buyers.`],
     ["Go live", "Receive your key and endpoint. Usage is deducted from your balance; unused balance is refundable."],
   ].map(([t, d], i) => `<li class="rounded-2xl border border-white/10 bg-white/[0.02] p-6"><div class="font-mono text-sm text-emerald-400">0${i + 1}</div><h3 class="mt-2 font-semibold text-white">${t}</h3><p class="mt-2 text-sm text-slate-400 leading-relaxed">${d}</p></li>`).join("");
 
@@ -187,7 +188,7 @@ export function home(posts) {
     ["Are you an OpenAI, Anthropic or Google partner?", `No. ${BRAND} is an independent supplier and is not affiliated with, endorsed by, or authorized by OpenAI, Anthropic, Google, Microsoft or AWS. Buying from us does not give you resale rights from those companies.`],
     ["Is there a TPM or RPM limit?", "Yes — every channel has limits. We agree a contracted TPM/RPM per model in your quote and put it in writing. Upstream provider limits also apply."],
     ["Which regions can you serve?", "Tell us where your requests originate when you ask for a quote. We confirm availability for your region and use case before you pay."],
-    ["How does billing work?", "Prepaid. You top up by USDT or corporate bank transfer and usage is deducted per request at your contracted rates. GPT, Claude and Gemini prices exclude tax (add 6% if you need an invoice); Chinese-model prices include 6% tax."],
+    ["How does billing work?", `Prepaid. Small test packs, the price sheet, and onboarding support immediate <a class="underline" href="${CHECKOUT_PAGE}">online checkout</a>. Bulk prepaid balances top up by USDT or corporate bank transfer, and usage is deducted per request at your contracted rates. GPT, Claude and Gemini prices exclude tax (add 6% if you need an invoice); Chinese-model prices include 6% tax.`],
     ["Can I test before committing?", `Yes. Limited test credit is available for qualified business buyers — <a class="underline" href="/contact#test-credit">ask for it in your quote request</a>.`],
     ["Do you work with resellers and platforms?", "Yes. Many buyers are platforms that serve their own customers. Ask for separate keys per project or customer when you request a quote."],
     ["Is unused balance refundable?", `Yes, unused prepaid balance is refundable on request. See the <a class="underline" href="/refund">Refund &amp; Balance Policy</a>.`],
@@ -208,8 +209,8 @@ export function home(posts) {
       <a href="/models/${LIST_ONLY_MODELS[0].slug}" class="mb-4 inline-flex flex-wrap items-center gap-2 rounded-full border border-amber-400/50 bg-amber-400/15 px-3 py-1.5 text-xs font-semibold text-amber-200 hover:bg-amber-400/25 transition"><span class="rounded-full bg-amber-400 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#1a1205]">New</span>${LIST_ONLY_MODELS[0].displayName} now available at official list price →</a>
       <span class="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-300"><span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>Supply type stated for every channel</span>
       <h1 class="mt-6 text-4xl md:text-6xl font-semibold tracking-tight text-white leading-[1.05]">Cheap OpenAI, Claude &amp; Gemini API access from <span class="bg-gradient-to-r from-emerald-300 to-cyan-300 bg-clip-text text-transparent">30% of list price.</span></h1>
-      <p class="mt-6 text-lg text-slate-400 leading-relaxed max-w-xl">Azure official relay 40%, Azure official key 60%, OpenAI official relay 68%, OpenAI official key 70%, OpenAI pool 10%. Claude official relays from 30% (ccmax) and AWS Bedrock from 65%. Gemini via Google Cloud relay at 45%. Prepaid by USDT or corporate bank transfer.</p>
-      <div class="mt-8 flex flex-wrap gap-3"><a href="/contact" class="btn-primary">Get a quote →</a><a href="/playground" class="btn-ghost !border-emerald-400/40 !bg-emerald-400/10">GPT-6.3 Astra playground</a><a href="/contact#test-credit" class="btn-ghost">Get free test credit</a><a href="/pricing" class="btn-ghost">See all prices</a></div>
+      <p class="mt-6 text-lg text-slate-400 leading-relaxed max-w-xl">Azure official relay 40%, Azure official key 60%, OpenAI official relay 68%, OpenAI official key 70%, OpenAI pool 10%. Claude official relays from 30% (ccmax) and AWS Bedrock from 65%. Gemini via Google Cloud relay at 45%. Small test packs, the price sheet, and onboarding support immediate online checkout. Bulk prepaid balances support USDT or corporate bank transfer.</p>
+      <div class="mt-8 flex flex-wrap gap-3"><a href="${CHECKOUT_PAGE}" class="btn-primary">Buy Test Pack ($20) →</a><a href="/contact" class="btn-ghost">Get a quote</a><a href="/playground" class="btn-ghost !border-emerald-400/40 !bg-emerald-400/10">GPT-6.3 Astra playground</a><a href="/contact#test-credit" class="btn-ghost">Get free test credit</a><a href="/pricing" class="btn-ghost">See all prices</a></div>
       ${checkedBanner(allOverseasChannels(), { grouped: true })}
       <p class="mt-5 text-xs text-slate-500">Independent supplier — not affiliated with or authorized by OpenAI, Anthropic or Google. <a class="underline hover:text-slate-300" href="/contact#test-credit">Limited test credit</a> is available for qualified business buyers.</p>
     </div>
@@ -229,7 +230,7 @@ export function home(posts) {
   </div>
   <div class="relative mx-auto max-w-6xl px-5 pb-4">
     <div class="grid grid-cols-2 md:grid-cols-4 gap-px rounded-2xl overflow-hidden border border-white/10 bg-white/10 text-center">
-      ${[["From 40%", "GPT official relay"], ["3 supply types", "labelled per channel"], ["USDT · bank wire", "prepaid balance"], ["Excl. tax", "+6% with invoice"]].map(([a, b]) => `<div class="bg-[#0a0f1a] px-4 py-5"><div class="text-white font-semibold">${a}</div><div class="text-xs text-slate-500 mt-1">${b}</div></div>`).join("")}
+      ${[["From 40%", "GPT official relay"], ["3 supply types", "labelled per channel"], ["Online checkout", "test packs from $20"], ["Excl. tax", "+6% with invoice"]].map(([a, b]) => `<div class="bg-[#0a0f1a] px-4 py-5"><div class="text-white font-semibold">${a}</div><div class="text-xs text-slate-500 mt-1">${b}</div></div>`).join("")}
     </div>
   </div>
 </section>
@@ -268,9 +269,10 @@ ${glmFeature()}
 </section>
 
 <section id="payment" class="mx-auto max-w-6xl px-5 pt-24">
-  ${sectionHead("Payment", "USDT or corporate bank transfer", "Prepaid only. No cards, no subscriptions.")}
-  <div class="mt-10 grid gap-5 md:grid-cols-3">
-    ${card(`<h3 class="text-lg font-semibold text-white">USDT</h3><p class="mt-2 text-sm text-slate-400">Top up your prepaid balance in USDT. Supported networks and the minimum top-up are confirmed in your quote.</p>`)}
+  ${sectionHead("Payment", "Online checkout for small packs; USDT or bank transfer for bulk", "Small test packs, the price sheet, and onboarding support immediate online checkout. Bulk prepaid balances support USDT or corporate bank transfer.")}
+  <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+    ${card(`<h3 class="text-lg font-semibold text-white">Online checkout</h3><p class="mt-2 text-sm text-slate-400">Pay immediately for the $20 GPT-6.3 Astra test pack, the $20 supplier price sheet, or $200 production onboarding. <a class="underline text-emerald-300" href="${CHECKOUT_PAGE}">Open checkout packs</a>.</p>`)}
+    ${card(`<h3 class="text-lg font-semibold text-white">USDT</h3><p class="mt-2 text-sm text-slate-400">Top up a bulk prepaid balance in USDT. Supported networks and the minimum top-up are confirmed in your quote.</p>`)}
     ${card(`<h3 class="text-lg font-semibold text-white">Corporate bank transfer</h3><p class="mt-2 text-sm text-slate-400">Company-to-company transfer against a written quote and contract. Invoices available (6% tax added for GPT, Claude and Gemini).</p>`)}
     ${card(`<h3 class="text-lg font-semibold text-white">Prepaid balance</h3><p class="mt-2 text-sm text-slate-400">Usage is deducted per request at your contracted rates. Unused balance is refundable on request.</p>`)}
   </div>
@@ -317,8 +319,9 @@ export function pricing() {
   return `
 <section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
   ${sectionHead("Pricing", "LLM API pricing by channel", "Each channel is a fixed percentage of the model maker's official list price. Pick the supply type that fits your workload; the per-model tables show what that means in dollars.", "h1")}
+  ${quickCheckoutBanner()}
   ${checkedBanner(allOverseasChannels(), { grouped: true })}
-  <div class="mt-8 flex flex-wrap gap-3"><a href="/contact" class="btn-primary">Get a quote →</a><a href="/contact#test-credit" class="btn-ghost">Get free test credit</a></div>
+  <div class="mt-8 flex flex-wrap gap-3"><a href="${CHECKOUT_PAGE}" class="btn-primary">Buy Test Pack ($20) →</a><a href="/contact" class="btn-ghost">Get a quote</a><a href="/contact#test-credit" class="btn-ghost">Get free test credit</a></div>
   <nav class="mt-8 flex flex-wrap gap-2 text-sm">${VENDORS.map((v) => `<a class="chip" href="#${v.id}">${v.name}</a>`).join("")}${LIST_ONLY_MODELS.map((m) => `<a class="chip" href="#${m.anchor}">${m.id} (原价)</a>`).join("")}<a class="chip" href="/chinese-models">Chinese models</a><a class="chip" href="/openai-api-proxy">OpenAI API proxy</a><a class="chip" href="/claude-bedrock-relay">Claude Bedrock relay</a><a class="chip" href="/deepseek-v4-api">DeepSeek V4 API</a></nav>
   <div class="mt-8">${taxNote}</div>
 </section>
@@ -722,10 +725,13 @@ export function resellers() {
   return `
 <section class="mx-auto max-w-3xl px-5 pt-16 md:pt-24">
   ${sectionHead("Resellers", "Keys for platforms that serve their own customers", "Many TokenDesk buyers are platforms, agencies and resellers — not only end-user companies. Here is what we support.", "h1")}
-  <div class="mt-10 space-y-6 text-slate-400 leading-relaxed">
+</section>
+${selfServeCheckoutBlock()}
+<section class="mx-auto max-w-3xl px-5 pt-10">
+  <div class="space-y-6 text-slate-400 leading-relaxed">
     <p>You can request <strong class="text-slate-200">separate keys per end customer or project</strong>, with per-key spend caps where needed. Usage statements can be exported by key and model so you can bill your own customers.</p>
     <p>Supply type stays labelled: Gemini is <strong class="text-slate-200">official relay</strong>; GPT includes Azure and OpenAI official relay, official key, and an OpenAI <strong class="text-slate-200">pool</strong>; Claude includes AWS Bedrock, Anthropic enterprise-subscription and ccmax official relays. Chinese-model channels are listed on <a class="underline text-emerald-300" href="/chinese-models">/chinese-models</a> with their own supply types.</p>
-    <p>Payment remains prepaid (USDT or corporate bank transfer). You are responsible for your own customer agreements; TokenDesk's relationship is with you. Buying from us does not grant you OpenAI, Anthropic or Google resale rights — see the footer disclaimer and <a class="underline text-emerald-300" href="/terms">Terms</a>.</p>
+    <p>Small test packs, the price sheet, and onboarding support immediate online checkout. Bulk prepaid balances support USDT or corporate bank transfer. You are responsible for your own customer agreements; TokenDesk's relationship is with you. Buying from us does not grant you OpenAI, Anthropic or Google resale rights — see the footer disclaimer and <a class="underline text-emerald-300" href="/terms">Terms</a>.</p>
     <h2 class="text-xl font-semibold text-white pt-4">What to include in a reseller quote</h2>
     <ul class="list-disc pl-6 space-y-2 text-sm">
       <li>Expected number of end-customer keys</li>
