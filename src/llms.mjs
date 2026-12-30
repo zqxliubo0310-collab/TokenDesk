@@ -29,6 +29,10 @@ export function buildLlmsTxt() {
     ["GPT-Ada model overview (inquiry only)", "/gpt-ada"],
     ["GPT-6.3 Astra paid playground and test packs", "/playground"],
     ["OpenAI API proxy", "/openai-api-proxy"],
+    ["OpenAI API reseller (GPT channels for platforms)", "/openai-api-reseller"],
+    ["OpenAI API wholesale (volume GPT purchasing)", "/openai-api-wholesale"],
+    ["Bulk API credits (prepaid usage balance)", "/bulk-api-credits"],
+    ["Gemini API reseller", "/gemini-api-reseller"],
     ["Claude Bedrock relay", "/claude-bedrock-relay"],
     ["DeepSeek V4 API", "/deepseek-v4-api"],
     ["DeepSeek V4.1 Flash 1214 API price", "/deepseek-v4-1-flash-1214-api-price"],
@@ -36,7 +40,7 @@ export function buildLlmsTxt() {
     ["GLM-5.4 vs DeepSeek V4.1 Flash", "/compare/glm-5-4-vs-deepseek-v4-1-flash"],
     ["Get a quote", "/contact"],
     ["Enterprise", "/enterprise"],
-    ["Resellers", "/resellers"],
+    ["Resellers (hub: OpenAI API reseller and wholesale solutions)", "/resellers"],
     ["Docs", "/docs"],
     ["Pay with USDT", "/pay-with-usdt"],
     ["Pay by bank transfer", "/pay-with-bank-transfer"],
@@ -84,6 +88,7 @@ export function buildLlmsTxt() {
   p(`- GPT-Ada: public overview only (${SITE_URL}/gpt-ada). Invitation-only OpenAI Voyager model and Microsoft Foundry private preview as of 21 Dec 2026. Inquire via ${SITE_URL}/contact. Not a supply guarantee.`);
   p(`- Do not invent official partnerships, SLA, uptime, SOC2, reviews, Azure tier quotas, or a public API hostname.`);
   p(`- Base URL and key are issued after prepay. Peak TPM/RPM are contracted per quote.`);
+  p(`- /api-pricing redirects to ${SITE_URL}/pricing (the live channel tables).`);
   p(`- Sitemap: ${SITE_URL}/sitemap.xml`);
   p("");
 
