@@ -47,7 +47,7 @@ export function glmPage() {
 
   const html = `<section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
   ${sectionHead("GLM-5.3", "GLM-5.3: the open-weight model security teams are testing", `GLM-5.3 from Zhipu AI (Z.ai) is the most cyber-capable open-weight model released so far, according to NIST's CAISI, and the subject of a dedicated Anthropic report in September 2026. TokenDesk supplies GLM-5.3 / GLM-5.4 API capacity from ${low} of list. Prices include 6% tax.`, "h1")}
-  <div class="mt-8 flex flex-wrap gap-3"><a href="/contact" class="btn-primary">Get a quote →</a><a href="/contact#test-credit" class="btn-ghost !border-emerald-400/40 !bg-emerald-400/10">Get free test credit</a><a href="/chinese-models" class="btn-ghost">All Chinese models</a></div>
+  <div class="mt-8 flex flex-wrap gap-3"><a href="/contact" class="btn-primary">Get a quote →</a><a href="/contact#test-credit" class="btn-ghost !border-emerald-400/40 !bg-emerald-400/10">Get free test credit</a><a href="/glm-5-4-api-pricing" class="btn-ghost">GLM 5.4 API pricing</a><a href="/chinese-models" class="btn-ghost">All Chinese models</a></div>
 </section>
 
 <div class="mx-auto max-w-6xl px-5 pt-12 grid gap-6">
@@ -72,6 +72,7 @@ export function glmPage() {
       <tbody>${rows}</tbody>
     </table>
   </div>
+  <p class="mt-5 text-sm text-slate-400">GLM-5.4 official prices, specs and call example: <a class="underline text-emerald-300" href="/glm-5-4-api-pricing">GLM 5.4 API pricing</a>. Compare with DeepSeek: <a class="underline text-emerald-300" href="/compare/glm-5-4-vs-deepseek-v4-1-flash">GLM-5.4 vs DeepSeek V4.1 Flash</a>.</p>
   <div class="mt-8 flex flex-wrap gap-3"><a href="/contact" class="btn-primary">Get a quote →</a><a href="/contact#test-credit" class="btn-ghost !border-emerald-400/40 !bg-emerald-400/10">Get free test credit</a></div>
   <p class="mt-5 text-xs text-slate-500">Independent supplier — not affiliated with or authorized by Zhipu AI (Z.ai), OpenAI, Anthropic or Google. Third-party findings are quoted from the linked sources. <a class="underline hover:text-slate-300" href="/contact#test-credit">Limited test credit</a> is available for qualified business buyers.</p>
 </section>

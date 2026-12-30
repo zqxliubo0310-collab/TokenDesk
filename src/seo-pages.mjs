@@ -200,6 +200,11 @@ export function modelsIndex() {
     ${linkCard("/claude-bedrock-relay", "Deep dive", "Claude Bedrock relay", "Claude via AWS Bedrock at 65–70% of Anthropic list, plus caching and Claude Code notes.")}
     ${linkCard("/deepseek-v4-api", "Deep dive", "DeepSeek V4 API", "DeepSeek V4 Pro and Flash access outside China from 40–55% of list, tax included.")}
   </div>
+  <div class="mt-5 grid gap-5 md:grid-cols-3">
+    ${linkCard("/deepseek-v4-1-flash-1214-api-price", "Price", "DeepSeek V4.1 Flash 1214 API price", "Official deepseek-flash peak/off-peak rates, with TokenDesk at 80% of DeepSeek list.")}
+    ${linkCard("/glm-5-4-api-pricing", "Price", "GLM 5.4 API pricing", "Official Z.ai GLM-5.4 prices, 1M context, and how to request a key.")}
+    ${linkCard("/compare/glm-5-4-vs-deepseek-v4-1-flash", "Compare", "GLM-5.4 vs DeepSeek V4.1 Flash", "Official prices, context windows and published specs side by side.")}
+  </div>
 </section>
 
 <section class="mx-auto max-w-6xl px-5 pt-16">
