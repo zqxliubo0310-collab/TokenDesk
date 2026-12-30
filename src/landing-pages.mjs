@@ -34,12 +34,15 @@ export function openaiApiProxy() {
   const cheapestCn = pctOf(Math.min(...CN_MODELS.filter((m) => m.vendor === "DeepSeek").map((m) => m.pct)));
 
   const faqs = [
+    ["What is TokenDesk’s OpenAI API proxy?", `${BRAND} is an independent prepaid API supplier. The OpenAI API proxy is a labelled relay or pool: you call our gateway with an OpenAI-shaped request, and we forward official-relay traffic to Azure OpenAI or OpenAI. We are not affiliated with OpenAI or Microsoft.`],
     ["Is an OpenAI API proxy the same as an OpenAI API key?", `No. An <strong>official key</strong> is issued on the platform; a <strong>relay</strong> forwards through our gateway; a <strong>pool</strong> shares capacity. Every GPT row is labelled.`],
     ["Are you affiliated with OpenAI or Microsoft?", `No. We are independent, not affiliated with or authorized by OpenAI or Microsoft; buying grants no resale rights.`],
     ["Which GPT channel is cheapest?", `The pool is lowest at ${pctOf(ch(v, "oai-pool").pct)} but the most variable supply type. Relays run ${relayLow}–${relayHigh}, keys ${pctOf(ch(v, "az-key").pct)}–${pctOf(ch(v, "oai-key").pct)}; match channel to risk, not price.`],
     ["Do I have to change my code?", `Usually only the base URL and key; channels speak OpenAI Chat Completions. Examples: <a class="underline text-emerald-300" href="/docs/openai-compatible">OpenAI-compatible setup</a>.`],
     ["What TPM and RPM will I get?", `Contracted per model in your quote. No unlimited-capacity claims; upstream limits and throttling still apply. See the <a class="underline text-emerald-300" href="/blog/openai-api-rate-limits-usage-tiers">rate-limit guide</a>.`],
-    ["Can I test the proxy before committing?", `Yes — limited test credit for qualified business buyers. Ask on the <a class="underline text-emerald-300" href="/contact#test-credit">quote form</a>, then run <a class="underline text-emerald-300" href="/verify">verification</a>.`],
+    ["Does TokenDesk accept USDT for proxy access?", `Yes. Bulk prepaid balances support USDT or corporate bank transfer. Supported USDT networks are confirmed on the written quote — this site does not publish a fixed chain list. See <a class="underline text-emerald-300" href="/pay-with-usdt">/pay-with-usdt</a>.`],
+    ["Can I test the proxy before committing?", `Yes — limited test credit for qualified business buyers. Ask on the <a class="underline text-emerald-300" href="/contact#test-credit">quote form</a>, then run <a class="underline text-emerald-300" href="/verify">verification</a>. Small $20 packs also check out online.`],
+    ["Where can I buy GPT capacity to resell or in bulk?", `Reseller keys: <a class="underline text-emerald-300" href="/resellers">/resellers</a> and <a class="underline text-emerald-300" href="/openai-api-reseller">/openai-api-reseller</a>. Volume GPT purchasing: <a class="underline text-emerald-300" href="/openai-api-wholesale">/openai-api-wholesale</a>. Prepaid credits: <a class="underline text-emerald-300" href="/bulk-api-credits">/bulk-api-credits</a>.`],
   ];
 
   const comparisonRows = [
@@ -56,9 +59,10 @@ export function openaiApiProxy() {
   ].map(([n, t, d]) => `<li class="rounded-2xl border border-white/10 bg-white/[0.02] p-6"><div class="font-mono text-sm text-emerald-400">${n}</div><h3 class="mt-2 font-semibold text-white">${t}</h3><p class="mt-2 text-sm text-slate-400 leading-relaxed">${d}</p></li>`).join("");
 
   const html = `<section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
-  ${sectionHead("OpenAI API proxy", "An OpenAI API proxy for B2B teams", `A relay that accepts OpenAI-shaped requests at our base URL and forwards them to Azure OpenAI or OpenAI in the same shape. You pay a fixed percentage of OpenAI's official list, labelled per channel: Azure relay ${relayLow}, Azure key ${pctOf(ch(v, "az-key").pct)}, OpenAI relay ${pctOf(ch(v, "oai").pct)}, OpenAI key ${pctOf(ch(v, "oai-key").pct)}, pool ${pctOf(ch(v, "oai-pool").pct)}. ${BRAND} is an independent supplier.`, "h1")}
+  ${sectionHead("OpenAI API proxy", "An OpenAI API proxy for B2B teams", `${BRAND} is an independent prepaid API supplier for businesses and resellers that need GPT access through a labelled gateway. A relay accepts OpenAI-shaped requests at our base URL and forwards them to Azure OpenAI or OpenAI. You pay a fixed percentage of OpenAI's official list: Azure relay ${relayLow}, Azure key ${pctOf(ch(v, "az-key").pct)}, OpenAI relay ${pctOf(ch(v, "oai").pct)}, OpenAI key ${pctOf(ch(v, "oai-key").pct)}, pool ${pctOf(ch(v, "oai-pool").pct)}. Small packs check out online; bulk balances use USDT or corporate bank transfer.`, "h1")}
   ${secondaryCta("/pricing#gpt", "GPT rates and model prices")}
   <p class="mt-5 text-xs text-slate-500">Independent supplier — not affiliated with OpenAI or Microsoft.</p>
+  <nav class="mt-6 flex flex-wrap gap-2 text-sm" aria-label="Buying cluster"><a class="chip" href="/resellers">Reseller hub</a><a class="chip" href="/openai-api-reseller">OpenAI API reseller</a><a class="chip" href="/openai-api-wholesale">OpenAI API wholesale</a><a class="chip" href="/bulk-api-credits">Bulk API credits</a><a class="chip" href="/pay-with-usdt">Pay with USDT</a></nav>
 </section>
 ${selfServeCheckoutBlock()}
 

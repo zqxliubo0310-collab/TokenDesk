@@ -90,6 +90,7 @@ ${listOnlyFeature()}
     <li>Buyers comparing Azure OpenAI vs OpenAI API paths — see <a class="underline text-emerald-300" href="/compare/azure-openai">Azure OpenAI comparison</a>.</li>
     <li>Coding tools that take a custom base URL (Cursor, Codex) — <a class="underline text-emerald-300" href="/use-cases/ai-coding-tools">AI coding tools use case</a>.</li>
     <li>Teams searching for an OpenAI API proxy — the dedicated <a class="underline text-emerald-300" href="/openai-api-proxy">OpenAI API proxy guide</a> explains the relay model, channels and verification.</li>
+    <li>Platforms that resell GPT — <a class="underline text-emerald-300" href="/openai-api-reseller">OpenAI API reseller</a>. Volume GPT purchasing — <a class="underline text-emerald-300" href="/openai-api-wholesale">OpenAI API wholesale</a>.</li>
   </ul>
 </section>
 
@@ -148,7 +149,7 @@ export function geminiApi() {
   <div class="mt-6">${channelTable(v)}</div>
   <h3 class="mt-10 text-lg font-semibold text-white">Sample per-model prices</h3>
   <div class="mt-4">${modelTable(v, 6)}</div>
-  <p class="mt-4 text-sm text-slate-500">Image models (Nano Banana) are included in the channel coverage — see <a class="underline text-emerald-300" href="/blog/gemini-nano-banana-api-pricing">Gemini Nano Banana API pricing</a> and <a class="underline text-emerald-300" href="/pricing#gemini">/pricing#gemini</a>.</p>
+  <p class="mt-4 text-sm text-slate-500">Image models (Nano Banana) are included in the channel coverage — see <a class="underline text-emerald-300" href="/blog/gemini-nano-banana-api-pricing">Gemini Nano Banana API pricing</a> and <a class="underline text-emerald-300" href="/pricing#gemini">/pricing#gemini</a>. Platforms that resell Gemini: <a class="underline text-emerald-300" href="/gemini-api-reseller">/gemini-api-reseller</a>.</p>
 </section>
 
 <section class="mx-auto max-w-6xl px-5 pt-16">
@@ -375,11 +376,22 @@ ${ctaBlock()}`;
 }
 
 // ---------- 9. Pay USDT ----------
+export const PAY_USDT_FAQS = [
+  ["Does TokenDesk accept USDT?", `Yes. Bulk prepaid balances for GPT, Claude, Gemini and Chinese-model channels support USDT or corporate bank transfer. Small test packs, the price sheet, and onboarding also support immediate online checkout.`],
+  ["Which USDT networks does TokenDesk support?", `Supported networks and the deposit address are confirmed on your written quote. This page does not publish a fixed chain list. Do not send USDT to addresses from third-party pages. Contact us for the current network and minimum.`],
+  ["What is the minimum USDT top-up?", `The minimum top-up is confirmed on the written quote. The site does not publish a fixed public minimum. Contact us for the current amount.`],
+  ["How does paying with USDT work?", `Submit the quote form, receive written payment instructions, transfer USDT as instructed, then receive a key and base URL. Usage deducts from the prepaid balance.`],
+  ["Can I buy OpenAI API credits with USDT?", `Yes. After a quote you can top up a prepaid GPT (or multi-model) balance in USDT. Channel rates are on <a class="underline text-emerald-300" href="/pricing">/pricing</a>. Reseller buying: <a class="underline text-emerald-300" href="/resellers">/resellers</a>.`],
+  ["Are unused USDT balances refundable?", `Unused prepaid balance is refundable on request. Network or currency-conversion fees may be deducted. See the <a class="underline text-emerald-300" href="/refund">Refund &amp; Balance Policy</a>.`],
+];
+
 export function payWithUsdt() {
   return `
 <section class="mx-auto max-w-3xl px-5 pt-16 md:pt-24">
-  ${sectionHead("Payment", "Pay for AI API capacity with USDT", "Prepaid USDT for GPT, Claude, Gemini and Chinese-model channels. Chain and address are confirmed on your written quote — we do not publish a fixed chain list here.", "h1")}
+  ${sectionHead("Payment", "Pay for AI API capacity with USDT", `${BRAND} is an independent prepaid API supplier for businesses and resellers. Bulk GPT, Claude, Gemini and Chinese-model balances can be topped up in USDT. Chain, address and minimum top-up are confirmed on your written quote — we do not publish a fixed chain list here.`, "h1")}
   ${secondaryCta("/contact", "Request a USDT quote")}
+  <p class="mt-5 text-xs text-slate-500">Independent supplier — not affiliated with OpenAI, Anthropic, Google, Microsoft or AWS.</p>
+  <nav class="mt-6 flex flex-wrap gap-2 text-sm" aria-label="Buying cluster"><a class="chip" href="/resellers">Reseller hub</a><a class="chip" href="/bulk-api-credits">Bulk API credits</a><a class="chip" href="/openai-api-proxy">OpenAI API proxy</a><a class="chip" href="/pay-with-bank-transfer">Bank transfer</a></nav>
 </section>
 
 <section class="mx-auto max-w-3xl px-5 pt-12">
@@ -396,7 +408,9 @@ export function payWithUsdt() {
     <h2>What you receive</h2>
     <p>A prepaid balance on the agreed channel(s). Usage deducts at the contracted rate. Unused balance follows the <a href="/refund">Refund &amp; Balance Policy</a>.</p>
     <p>Longer guide: <a href="/blog/pay-for-openai-api-with-usdt">Pay for OpenAI API with USDT</a>. Corporate wire option: <a href="/pay-with-bank-transfer">Pay by bank transfer</a>.</p>
+    <h2>FAQ</h2>
   `)}
+  <div class="mt-6 space-y-3">${faqBlock(PAY_USDT_FAQS)}</div>
 </section>
 ${ctaBlock()}`;
 }
@@ -445,7 +459,7 @@ export function wholesale() {
       <li>Optional per-key caps if you are a platform — see <a href="/resellers">Resellers</a>.</li>
     </ul>
     <h2>Related</h2>
-    <p><a href="/procurement">Procurement process</a> · <a href="/enterprise">Enterprise</a> · <a href="/pricing">Pricing</a></p>
+    <p><a href="/procurement">Procurement process</a> · <a href="/enterprise">Enterprise</a> · <a href="/pricing">Pricing</a> · <a href="/openai-api-wholesale">OpenAI API wholesale</a> · <a href="/resellers">Resellers</a> · <a href="/bulk-api-credits">Bulk API credits</a></p>
   `)}
 </section>
 ${ctaBlock()}`;

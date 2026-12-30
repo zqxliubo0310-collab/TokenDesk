@@ -322,7 +322,7 @@ export function pricing() {
   ${quickCheckoutBanner()}
   ${checkedBanner(allOverseasChannels(), { grouped: true })}
   <div class="mt-8 flex flex-wrap gap-3"><a href="${CHECKOUT_PAGE}" class="btn-primary">Buy Test Pack ($20) →</a><a href="/contact" class="btn-ghost">Get a quote</a><a href="/contact#test-credit" class="btn-ghost">Get free test credit</a></div>
-  <nav class="mt-8 flex flex-wrap gap-2 text-sm">${VENDORS.map((v) => `<a class="chip" href="#${v.id}">${v.name}</a>`).join("")}${LIST_ONLY_MODELS.map((m) => `<a class="chip" href="#${m.anchor}">${m.id} (原价)</a>`).join("")}<a class="chip" href="/chinese-models">Chinese models</a><a class="chip" href="/openai-api-proxy">OpenAI API proxy</a><a class="chip" href="/claude-bedrock-relay">Claude Bedrock relay</a><a class="chip" href="/deepseek-v4-api">DeepSeek V4 API</a><a class="chip" href="/deepseek-v4-1-flash-1214-api-price">DeepSeek V4.1 Flash 1214 price</a><a class="chip" href="/glm-5-4-api-pricing">GLM 5.4 API pricing</a><a class="chip" href="/compare/glm-5-4-vs-deepseek-v4-1-flash">GLM-5.4 vs DeepSeek Flash</a></nav>
+  <nav class="mt-8 flex flex-wrap gap-2 text-sm">${VENDORS.map((v) => `<a class="chip" href="#${v.id}">${v.name}</a>`).join("")}${LIST_ONLY_MODELS.map((m) => `<a class="chip" href="#${m.anchor}">${m.id} (原价)</a>`).join("")}<a class="chip" href="/chinese-models">Chinese models</a><a class="chip" href="/openai-api-proxy">OpenAI API proxy</a><a class="chip" href="/claude-bedrock-relay">Claude Bedrock relay</a><a class="chip" href="/deepseek-v4-api">DeepSeek V4 API</a><a class="chip" href="/deepseek-v4-1-flash-1214-api-price">DeepSeek V4.1 Flash 1214 price</a><a class="chip" href="/glm-5-4-api-pricing">GLM 5.4 API pricing</a><a class="chip" href="/compare/glm-5-4-vs-deepseek-v4-1-flash">GLM-5.4 vs DeepSeek Flash</a><a class="chip" href="/resellers">Resellers</a><a class="chip" href="/bulk-api-credits">Bulk API credits</a></nav>
   <div class="mt-8">${taxNote}</div>
 </section>
 ${listOnlyFeature()}
@@ -429,6 +429,7 @@ export function contact() {
       ${field("Peak RPM", "Peak RPM", "text", "e.g. 5,000")}
       ${select("Buyer type", "Buyer type", ["End user (company)", "Reseller / platform"])}
       ${select("Need an invoice?", "Invoice", ["No", "Yes (6% tax added)"])}
+      ${select("How did you hear about us?", "How heard", ["ChatGPT", "Perplexity", "Google", "Bing", "X", "Other"])}
       <label class="block sm:col-span-2"><span class="text-sm text-slate-300">Model IDs and notes</span>
         <textarea name="Notes" rows="4" class="input mt-1.5" placeholder="e.g. gpt-6.2-sol 80%, claude sonnet 5 20%; want test credit first"></textarea></label>
       <label class="sm:col-span-2 flex gap-3 text-sm text-slate-400"><input type="checkbox" name="Test credit" value="Yes — limited test credit before first top-up" class="mt-1 accent-emerald-400">
@@ -721,10 +722,37 @@ export function enterprise() {
 ${ctaBlock()}`;
 }
 
+export const RESELLERS_FAQS = [
+  ["Who is TokenDesk?", `${BRAND} is an independent prepaid API supplier for businesses and resellers. We sell labelled GPT, Claude, Gemini and Chinese-model channels. We are not affiliated with, endorsed by, or authorized by OpenAI, Anthropic, Google, Microsoft or AWS.`],
+  ["Does TokenDesk offer wholesale API credits?", `Yes. Volume is quoted to your monthly spend and peak TPM/RPM — there is no public tier table. Prepaid balances are the product; see <a class="underline text-emerald-300" href="/bulk-api-credits">bulk API credits</a> and <a class="underline text-emerald-300" href="/wholesale">wholesale</a>. Contact us for current wholesale terms.`],
+  ["How does the reseller program work?", `Request a quote as a reseller or platform. You can ask for separate keys per end customer or project, with per-key spend caps where needed, and usage statements by key and model. TokenDesk’s relationship is with you; you remain responsible for your own customer agreements. Buying from us does not grant OpenAI, Anthropic or Google resale rights.`],
+  ["What is the minimum order amount?", `The site does not publish a fixed minimum order amount. The minimum top-up is confirmed on your written quote. Contact us for the current figure. Small $20 test packs check out online without a bulk quote.`],
+  ["What payment methods are supported?", `Small test packs, the price sheet, and onboarding support immediate online checkout. Bulk prepaid balances support USDT or corporate bank transfer. USDT networks and bank details are issued on the quote only. Invoices for GPT, Claude and Gemini add 6% tax.`],
+  ["How are prices calculated?", `Each labelled channel is a fixed percentage of the model maker’s official list price and follows official price changes. GPT examples: Azure official relay 40%, Azure official key 60%, OpenAI official relay 68%, OpenAI official key 70%, OpenAI pool 10%. Full tables: <a class="underline text-emerald-300" href="/pricing">/pricing</a>. Contact us for current volume terms.`],
+  ["How can businesses contact TokenDesk?", `Use the <a class="underline text-emerald-300" href="/contact">quote form</a>, email <a class="underline text-emerald-300" href="mailto:${CONTACT.email}">${CONTACT.email}</a>, or message <a class="underline text-emerald-300" href="${CONTACT.xUrl}" target="_blank" rel="noopener">@${CONTACT.xHandle}</a> on X.`],
+  ["What is the delivery process?", `Quote → written terms (channel, rate, contracted TPM/RPM, minimum top-up) → prepay → key and base URL. The $20 price sheet is emailed within 1 day after payment; the $20 test pack issues an access code after payment. Bulk key timing is confirmed on the quote — contact us for current delivery details.`],
+];
+
 export function resellers() {
+  const faqHtml = RESELLERS_FAQS.map(([q, a]) => `
+    <details class="group rounded-xl border border-white/10 bg-white/[0.02] px-5 py-4 open:bg-white/[0.04]">
+      <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-white">${q}<span class="text-slate-500 transition group-open:rotate-45 text-xl leading-none">+</span></summary>
+      <p class="mt-3 text-sm text-slate-400 leading-relaxed">${a}</p>
+    </details>`).join("");
   return `
 <section class="mx-auto max-w-3xl px-5 pt-16 md:pt-24">
-  ${sectionHead("Resellers", "Keys for platforms that serve their own customers", "Many TokenDesk buyers are platforms, agencies and resellers — not only end-user companies. Here is what we support.", "h1")}
+  ${sectionHead("Resellers", "OpenAI API Reseller and Wholesale Solutions", `${BRAND} is an independent prepaid API supplier for businesses, platforms and resellers. Small packs check out online; bulk balances use USDT or corporate bank transfer. Minimum top-up and USDT network are confirmed on the written quote. We are not affiliated with OpenAI, Anthropic, Google, Microsoft or AWS.`, "h1")}
+  <div class="mt-8 flex flex-wrap gap-3"><a href="/contact" class="btn-primary">Request a reseller quote →</a><a href="/pricing" class="btn-ghost">Channel rates</a></div>
+  <p class="mt-5 text-xs text-slate-500">Independent supplier — not affiliated with or authorized by OpenAI, Anthropic, Google, Microsoft or AWS. Product names describe compatibility and supply only.</p>
+  <nav class="mt-8 flex flex-wrap gap-2 text-sm" aria-label="Buying cluster">
+    <a class="chip" href="/openai-api-reseller">OpenAI API reseller</a>
+    <a class="chip" href="/openai-api-wholesale">OpenAI API wholesale</a>
+    <a class="chip" href="/bulk-api-credits">Bulk API credits</a>
+    <a class="chip" href="/openai-api-proxy">OpenAI API proxy</a>
+    <a class="chip" href="/pay-with-usdt">Pay with USDT</a>
+    <a class="chip" href="/gemini-api-reseller">Gemini API reseller</a>
+    <a class="chip" href="/wholesale">Multi-model wholesale</a>
+  </nav>
 </section>
 ${selfServeCheckoutBlock()}
 <section class="mx-auto max-w-3xl px-5 pt-10">
@@ -739,7 +767,18 @@ ${selfServeCheckoutBlock()}
       <li>Whether you need per-key hard caps</li>
       <li>Payment method and invoice needs</li>
     </ul>
+    <h2 class="text-xl font-semibold text-white pt-4">Related buying pages</h2>
+    <ul class="list-disc pl-6 space-y-2 text-sm">
+      <li><a class="underline text-emerald-300" href="/openai-api-reseller">OpenAI API reseller</a> — GPT channels for platforms that resell</li>
+      <li><a class="underline text-emerald-300" href="/openai-api-wholesale">OpenAI API wholesale</a> — volume GPT purchasing for your own production use</li>
+      <li><a class="underline text-emerald-300" href="/bulk-api-credits">Bulk API credits</a> — how the prepaid balance works</li>
+      <li><a class="underline text-emerald-300" href="/gemini-api-reseller">Gemini API reseller</a> — Gemini capacity for platforms</li>
+    </ul>
   </div>
+</section>
+<section class="mx-auto max-w-3xl px-5 pt-16">
+  ${sectionHead("FAQ", "Reseller and wholesale questions")}
+  <div class="mt-8 space-y-3">${faqHtml}</div>
 </section>
 ${ctaBlock()}`;
 }

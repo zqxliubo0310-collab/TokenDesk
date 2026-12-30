@@ -13,6 +13,7 @@ import { glmPage } from "./glm-page.mjs";
 import { playgroundPage } from "./playground-page.mjs";
 import { gptAdaPage } from "./gpt-ada-page.mjs";
 import { allSeoModelPages } from "./seo-model-pages.mjs";
+import { allGeoPages } from "./geo-pages.mjs";
 import p1 from "./posts/p1.mjs"; import p2 from "./posts/p2.mjs"; import p3 from "./posts/p3.mjs";
 import p4 from "./posts/p4.mjs"; import p5 from "./posts/p5.mjs"; import p6 from "./posts/p6.mjs";
 import p7 from "./posts/p7.mjs"; import p8 from "./posts/p8.mjs"; import p9 from "./posts/p9.mjs";
@@ -60,13 +61,15 @@ const out = [
     undefined, gptAda.keywords],
   ...allSeoModelPages().map((p) => [p.file, p.path, p.title, p.description, p.html, faqPageLd(p.faqs),
     undefined, p.keywords]),
+  ...allGeoPages().map((p) => [p.file, p.path, p.title, p.description, p.html, faqPageLd(p.faqs),
+    undefined, p.keywords]),
   ["playground.html", "/playground", `GPT-6.3 Astra Live Test Playground & Paid Packs | ${BRAND}`, "Buy a $20 GPT-6.3 Astra live test pack, request the private multi-supplier price sheet after payment, or upgrade to $200 production onboarding. Live playground calls stay locked to gpt-6.3-astra.", playgroundPage(),
     undefined, undefined, "gpt-6.3 astra playground, gpt-6.3 astra api test, llm api test pack"],
   ["contact.html", "/contact", `Get a quote — ${BRAND}`, "Request a written quote for GPT, Claude, Gemini or Chinese-model API capacity. Prepaid by USDT or corporate bank transfer.", P.contact()],
   ["enterprise.html", "/enterprise", `Enterprise LLM API Capacity: High TPM/RPM & Contracts | ${BRAND}`, "High-tier Azure and Bedrock quota channels with contracted TPM/RPM, written quotes and corporate bank transfer. Built for high-volume production LLM workloads.", P.enterprise(),
     undefined, undefined, "enterprise openai api, high tpm azure openai, dedicated llm capacity, bulk api credits"],
-  ["resellers.html", "/resellers", `LLM API for Resellers & Platforms: Sub-Keys & Spend Caps | ${BRAND}`, "Power your AI wrapper or agency with isolated customer API keys, per-key spend caps and wholesale relay rates. Labelled supply types; prepaid USDT or bank transfer.", P.resellers(),
-    undefined, undefined, "openai api reseller, white label llm api, api gateway for agencies"],
+  ["resellers.html", "/resellers", `OpenAI API Reseller & Wholesale API Credits | ${BRAND}`, "Independent prepaid API supplier for businesses and resellers. Separate customer keys, labelled GPT/Claude/Gemini channels, USDT or bank transfer. Minimum top-up confirmed on the quote.", P.resellers(), faqPageLd(P.RESELLERS_FAQS),
+    undefined, "openai api reseller, wholesale api credits, openai api wholesale"],
   ["faq.html", "/faq", `FAQ — ${BRAND}`, "Supply types, rate limits, USDT and bank transfer, refunds, and how TokenDesk works.", P.faqPage(home.faqs), faqPageLd(home.faqs)],
   ["docs.html", "/docs", `Docs: getting started — ${BRAND}`, "From quote to first API call: prepay, receive key and base URL, call the OpenAI-compatible API.", P.docsHome()],
   ["docs/openai-compatible.html", "/docs/openai-compatible", `OpenAI-compatible setup — ${BRAND}`, "Curl and Python examples for TokenDesk's OpenAI-compatible API. Base URL and key are issued after you prepay.", P.docsOpenai()],
@@ -85,7 +88,7 @@ const out = [
   ["compare/openrouter.html", "/compare/openrouter", `OpenRouter alternative for B2B — ${BRAND}`, "Prepaid OpenRouter alternative with USDT or bank transfer, labelled supply types and written quotes.", S.compareOpenrouter()],
   ["compare/azure-openai.html", "/compare/azure-openai", `Azure OpenAI vs OpenAI API — ${BRAND}`, "Compare Azure OpenAI and OpenAI API paths. Azure official relay 40% and official key 60%; OpenAI official relay 68%, official key 70%, and pool 10%.", S.compareAzureOpenai()],
   ["compare/buyers-checklist.html", "/compare/buyers-checklist", `Cheap API alternative checklist — ${BRAND}`, "Twelve due-diligence checks before moving OpenAI, Claude or Gemini spend to any reseller or relay.", S.compareBuyersChecklist()],
-  ["pay-with-usdt.html", "/pay-with-usdt", `Pay for AI API with USDT — ${BRAND}`, "Prepaid USDT for GPT, Claude and Gemini API capacity. Chain details confirmed on your written quote.", S.payWithUsdt()],
+  ["pay-with-usdt.html", "/pay-with-usdt", `Pay for AI API with USDT — ${BRAND}`, "Prepaid USDT for GPT, Claude and Gemini API capacity. Networks, address and minimum top-up are confirmed on your written quote.", S.payWithUsdt(), faqPageLd(S.PAY_USDT_FAQS)],
   ["pay-with-bank-transfer.html", "/pay-with-bank-transfer", `Pay by corporate bank transfer — ${BRAND}`, "对公转账 / corporate wire for prepaid AI API capacity. Bank details issued on the quote only.", S.payWithBankTransfer(), faqPageLd(S.PAY_BANK_FAQS)],
   ["wholesale.html", "/wholesale", `Wholesale / volume prepaid API — ${BRAND}`, "Volume prepaid LLM API capacity quoted to your spend and peak TPM/RPM. No invented public tier table.", S.wholesale()],
   ["procurement.html", "/procurement", `LLM API procurement for teams — ${BRAND}`, "How teams procure GPT, Claude and Gemini API capacity: supply-type diligence, payment and documents.", S.procurement()],
@@ -143,6 +146,7 @@ function vercelConfig() {
     { source: "/gpt-6-3-api-pricing", destination: "/models/gpt-6-3-astra", statusCode: 308 },
     { source: "/models/gpt-ada", destination: "/gpt-ada", statusCode: 308 },
     { source: "/gpt-ada-api-pricing", destination: "/gpt-ada", statusCode: 308 },
+    { source: "/api-pricing", destination: "/pricing", statusCode: 308 },
     ...listOverseasModels().map(({ slug, path }) => ({
       source: `/${slug}-api-pricing`,
       destination: path,
