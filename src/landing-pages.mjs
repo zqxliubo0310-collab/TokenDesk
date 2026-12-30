@@ -335,6 +335,7 @@ curl "$OPENAI_BASE_URL/chat/completions" \\
 ${relatedSection([
     linkCard("/openai-api-proxy", "GPT", "OpenAI API proxy", `GPT channels from ${pctOf(ch(vendor("gpt"), "az").pct)} of OpenAI's list.`),
     linkCard("/claude-bedrock-relay", "Claude", "Claude Bedrock relay", `AWS Bedrock Claude relays from ${pctOf(ch(vendor("claude"), "bra").pct)} of list.`),
+    linkCard("/deepseek-v4-1-flash-1214-api-price", "Price", "DeepSeek V4.1 Flash 1214 API price", "Official deepseek-flash rates and TokenDesk at 80% of list."),
     linkCard("/chinese-models", "Family", "Chinese models", "GLM, DeepSeek, Kimi, Qwen, Seedance and Wan channels."),
   ])}
 
