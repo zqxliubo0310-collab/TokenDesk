@@ -212,7 +212,7 @@ print(r.choices[0].message.content)</pre>
   headers: { Authorization: "Bearer REPLACE_WITH_YOUR_KEY", "Content-Type": "application/json" },
   body: JSON.stringify({ model: "${entry.model.id}", messages: [{ role: "user", content: "ping" }] }),
 });</pre>
-  <p class="mt-4 text-sm text-slate-400">Tools: <a class="underline text-emerald-300" href="/docs/cursor">Cursor docs</a> · <a class="underline text-emerald-300" href="/docs/claude-code">Claude Code docs</a> · <a class="underline text-emerald-300" href="/cursor-openai-compatible-api">Cursor guide</a>.</p>
+  <p class="mt-4 text-sm text-slate-400">Tools: <a class="underline text-emerald-300" href="/docs/cursor">Cursor docs</a> · <a class="underline text-emerald-300" href="/docs/claude-code">Claude Code docs</a> · <a class="underline text-emerald-300" href="/apps/cursor">Cursor guide</a>.</p>
 </section>
 
 <section id="guides" class="mx-auto max-w-6xl px-5 pt-14 scroll-mt-32">

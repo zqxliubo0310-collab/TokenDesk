@@ -578,7 +578,7 @@ export function blogIndex(posts) {
       ["/tpm-rate-limit", "TPM rate limit"],
       ["/ai-api-budget-limits", "AI API budget limits"],
       ["/openai-api-usage-tracking", "OpenAI API usage tracking"],
-      ["/cursor-openai-compatible-api", "Cursor OpenAI-compatible API"],
+      ["/apps/cursor", "Cursor integration"],
       ["/models/gpt-5-6-sol", "GPT-5.6 Sol API pricing"],
     ].map(([href, label]) => `<li><a class="text-emerald-300 hover:text-emerald-200" href="${href}">${label}</a></li>`).join("")}</ul>
   </div>
@@ -696,7 +696,7 @@ print("model returned:", r.model)</pre>
     <li>Streaming works if you need it (<code class="text-emerald-200">stream: true</code>).</li>
   </ul>
   <p class="mt-6 text-sm text-slate-500">Base URLs are issued per account and can change if we migrate infrastructure. Always use the value in your latest quote or welcome message — do not hard-code a hostname from this page.</p>
-  <p class="mt-4 text-sm text-slate-400">What the compatible relay is: <a class="underline text-emerald-300" href="/openai-compatible-api-relay">OpenAI-compatible API relay</a>. Cursor setup: <a class="underline text-emerald-300" href="/cursor-openai-compatible-api">Cursor OpenAI-compatible API</a> and <a class="underline text-emerald-300" href="/docs/cursor">/docs/cursor</a>.</p>
+  <p class="mt-4 text-sm text-slate-400">What the compatible relay is: <a class="underline text-emerald-300" href="/openai-compatible-api-relay">OpenAI-compatible API relay</a>. Cursor setup: <a class="underline text-emerald-300" href="/apps/cursor">Cursor OpenAI-compatible API</a> and <a class="underline text-emerald-300" href="/docs/cursor">/docs/cursor</a>.</p>
 </section>
 ${ctaBlock()}`;
 }

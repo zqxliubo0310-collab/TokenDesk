@@ -93,7 +93,7 @@ ${relatedGuidesBlock({ heading: "GPT limits, quota and pricing guides", items: v
   <ul class="mt-6 list-disc pl-6 space-y-2 text-slate-400 text-sm max-w-3xl">
     <li>Product and agent teams that want GPT at a contracted % of list without card billing.</li>
     <li>Buyers comparing Azure OpenAI vs OpenAI API paths — see <a class="underline text-emerald-300" href="/compare/azure-openai">Azure OpenAI comparison</a>.</li>
-    <li>Coding tools that take a custom base URL (Cursor, Codex) — <a class="underline text-emerald-300" href="/use-cases/ai-coding-tools">AI coding tools use case</a> and <a class="underline text-emerald-300" href="/cursor-openai-compatible-api">Cursor OpenAI-compatible API</a>.</li>
+    <li>Coding tools that take a custom base URL (Cursor, Codex) — <a class="underline text-emerald-300" href="/use-cases/ai-coding-tools">AI coding tools use case</a> and <a class="underline text-emerald-300" href="/apps/cursor">Cursor OpenAI-compatible API</a>.</li>
     <li>Buying prepaid GPT tokens — <a class="underline text-emerald-300" href="/buy-ai-api-tokens">buy AI API tokens</a>. Wholesale GPT supply — <a class="underline text-emerald-300" href="/openai-compatible-api-wholesale-supplier">OpenAI-compatible wholesale supplier</a>.</li>
     <li>Teams searching for an OpenAI API proxy — the dedicated <a class="underline text-emerald-300" href="/openai-api-proxy">OpenAI API proxy guide</a> explains the relay model, channels and verification.</li>
     <li>Platforms that resell GPT — <a class="underline text-emerald-300" href="/openai-api-reseller">OpenAI API reseller</a>. Volume GPT purchasing — <a class="underline text-emerald-300" href="/openai-api-wholesale">OpenAI API wholesale</a>.</li>

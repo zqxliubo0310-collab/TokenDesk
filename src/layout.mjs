@@ -110,6 +110,7 @@ export function page({ title, description, keywords = "", path, body, type = "we
 <meta name="description" content="${esc(description)}">
 ${keywords ? `<meta name="keywords" content="${esc(keywords)}">\n` : ""}<link rel="canonical" href="${url}">
 ${hreflangTags ? hreflangTags + "\n" : ""}<link rel="alternate" type="text/plain" title="LLMs.txt" href="${SITE_URL}/llms.txt">
+${path.startsWith("/models/") && path.split("/").length === 3 ? `<link rel="alternate" type="text/plain" title="Model LLMs.txt" href="${SITE_URL}${path}/llms.txt">` : ""}
 <meta property="og:type" content="${type}">
 <meta property="og:locale" content="${ogLocale}">
 <meta property="og:site_name" content="${BRAND}">

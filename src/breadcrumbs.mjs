@@ -76,7 +76,10 @@ const STATIC = {
   "/tpm-rate-limit": [["Guides", "/blog#guides"], ["TPM rate limit", "/tpm-rate-limit"]],
   "/ai-api-budget-limits": [["Guides", "/blog#guides"], ["AI API budget limits", "/ai-api-budget-limits"]],
   "/openai-api-usage-tracking": [["Guides", "/blog#guides"], ["Usage tracking", "/openai-api-usage-tracking"]],
-  "/cursor-openai-compatible-api": [["Guides", "/blog#guides"], ["Cursor OpenAI-compatible API", "/cursor-openai-compatible-api"]],
+  "/compare": [["Compare", "/compare"]],
+  "/apps": [["Apps", "/apps"]],
+  "/apps/cursor": [["Apps", "/apps"], ["Cursor", "/apps/cursor"]],
+  "/apps/claude-code": [["Apps", "/apps"], ["Claude Code", "/apps/claude-code"]],
 };
 
 function modelCrumbs(path) {
@@ -105,6 +108,9 @@ export function crumbsFor(path, title = "") {
   if (path.startsWith("/models/")) {
     const crumbs = modelCrumbs(path);
     if (crumbs) return [["Home", "/"], ...crumbs];
+  }
+  if (path.startsWith("/compare/") && path.includes("-vs-")) {
+    return [["Home", "/"], ["Compare", "/compare"], [title.replace(/\s+\|\s+TokenDesk$/, "") || path.slice(9), path]];
   }
   if (path.startsWith("/blog/")) {
     const label = String(title).replace(/\s+[—-]\s+TokenDesk$/, "") || path.slice(6);

@@ -16,6 +16,10 @@ import { allSeoModelPages } from "./seo-model-pages.mjs";
 import { allGeoPages } from "./geo-pages.mjs";
 import { allKeywordPages } from "./keyword-pages.mjs";
 import { channelsIndex, allChannelPages } from "./channel-pages.mjs";
+import { compareHub, allComparePairPages } from "./compare-pages.mjs";
+import { appsIndex, appsCursor, appsClaudeCode } from "./apps-pages.mjs";
+import { catalogModels } from "./price-catalog.mjs";
+import { fmt } from "./data.mjs";
 import p1 from "./posts/p1.mjs"; import p2 from "./posts/p2.mjs"; import p3 from "./posts/p3.mjs";
 import p4 from "./posts/p4.mjs"; import p5 from "./posts/p5.mjs"; import p6 from "./posts/p6.mjs";
 import p7 from "./posts/p7.mjs"; import p8 from "./posts/p8.mjs"; import p9 from "./posts/p9.mjs";
@@ -31,6 +35,7 @@ mkdirSync(OUT + "compare", { recursive: true });
 mkdirSync(OUT + "use-cases", { recursive: true });
 mkdirSync(OUT + "models", { recursive: true });
 mkdirSync(OUT + "channels", { recursive: true });
+mkdirSync(OUT + "apps", { recursive: true });
 
 const words = (h) => h.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
 const posts = [p1, p2, p6, p7, p8, p9, p3, p4, p5, p10, p11, p12, p13, p14, p15].map((p) => ({
@@ -91,6 +96,11 @@ const out = [
   ["models.html", "/models", `Models and channels index — ${BRAND}`, "Browse GPT, Claude, Gemini and Chinese-model families TokenDesk sells. Live rates on Pricing.", S.modelsIndex()],
   ["channels.html", "/channels", channelsIndex().title, channelsIndex().description, channelsIndex().html, faqPageLd(channelsIndex().faqs)],
   ...allChannelPages().map((p) => [p.file, p.path, p.title, p.description, p.html, faqPageLd(p.faqs)]),
+  ["compare.html", "/compare", compareHub().title, compareHub().description, compareHub().html],
+  ...allComparePairPages().map((p) => [p.file, p.path, p.title, p.description, p.html, faqPageLd(p.faqs)]),
+  ["apps.html", "/apps", appsIndex().title, appsIndex().description, appsIndex().html],
+  ["apps/cursor.html", "/apps/cursor", appsCursor().title, appsCursor().description, appsCursor().html, faqPageLd(appsCursor().faqs)],
+  ["apps/claude-code.html", "/apps/claude-code", appsClaudeCode().title, appsClaudeCode().description, appsClaudeCode().html, faqPageLd(appsClaudeCode().faqs)],
   ["compare/supply-types.html", "/compare/supply-types", `Official key vs relay vs pool — ${BRAND}`, "Compare official API key, official relay and pool supply types before you buy GPT, Claude or Gemini capacity.", S.compareSupplyTypes()],
   ["compare/openrouter.html", "/compare/openrouter", `OpenRouter alternative for B2B — ${BRAND}`, "Prepaid OpenRouter alternative with USDT or bank transfer, labelled supply types and written quotes.", S.compareOpenrouter()],
   ["compare/azure-openai.html", "/compare/azure-openai", `Azure OpenAI vs OpenAI API — ${BRAND}`, "Compare Azure OpenAI and OpenAI API paths. Azure official relay 40% and official key 60%; OpenAI official relay 68%, official key 70%, and pool 10%.", S.compareAzureOpenai()],
@@ -151,6 +161,33 @@ const searchIndex = [
 writeFileSync(OUT + "search-index.json", JSON.stringify(searchIndex));
 writeFileSync(OUT + "llms.txt", buildLlmsTxt());
 writeFileSync(OUT + "llms-full.txt", buildLlmsFullTxt());
+for (const m of catalogModels()) {
+  mkdirSync(OUT + "models/" + m.slug, { recursive: true });
+  const lines = [
+    `# ${m.displayName}`,
+    "",
+    `> ${m.kind === "reference" ? "OpenRouter reference price; TokenDesk USD rate on quote." : "TokenDesk prepaid B2B channel prices."}`,
+    "",
+    `- Page: ${SITE_URL}${m.path}`,
+    `- Model id: ${m.model.id}`,
+    `- Vendor: ${m.vendorName}`,
+    m.kind === "reference"
+      ? `- Reference price: ${fmt(m.titleInput)} input / ${fmt(m.titleOutput)} output per 1M tokens (OpenRouter, not a TokenDesk quote)`
+      : `- Title price: ${fmt(m.titleInput)} input / ${fmt(m.titleOutput)} output per 1M tokens (${m.titleChannel})`,
+    "",
+    "## Channels",
+    "",
+  ];
+  if (m.kind === "tokendesk") {
+    for (const c of m.channels) {
+      lines.push(`- ${c.label}: ${fmt(c.price.input)} / ${fmt(c.price.output)}${c.price.cacheRead != null ? ` / cache ${fmt(c.price.cacheRead)}` : ""}`);
+    }
+  } else {
+    lines.push("- No published TokenDesk USD channel price yet.");
+  }
+  lines.push("", "## Call example", "", "Use BASE_URL and REPLACE_WITH_YOUR_KEY from the quote. Do not invent a hostname.", "", "```", `curl https://BASE_URL/v1/chat/completions -H "Authorization: Bearer REPLACE_WITH_YOUR_KEY" -d '{"model":"${m.model.id}"}'`, "```", "");
+  writeFileSync(OUT + `models/${m.slug}/llms.txt`, lines.join("\n"));
+}
 copyFileSync(new URL("./favicon.svg", import.meta.url), OUT + "favicon.svg");
 if (existsSync(new URL("./og.png", import.meta.url))) copyFileSync(new URL("./og.png", import.meta.url), OUT + "og.png");
 copyFileSync(new URL("./googlea050d084b5f189f3.html", import.meta.url), OUT + "googlea050d084b5f189f3.html");
@@ -167,6 +204,7 @@ function vercelConfig() {
     { source: "/models/gpt-ada", destination: "/gpt-ada", statusCode: 308 },
     { source: "/gpt-ada-api-pricing", destination: "/gpt-ada", statusCode: 308 },
     { source: "/api-pricing", destination: "/pricing", statusCode: 308 },
+    { source: "/cursor-openai-compatible-api", destination: "/apps/cursor", statusCode: 301 },
     ...listOverseasModels().map(({ slug, path }) => ({
       source: `/${slug}-api-pricing`,
       destination: path,
