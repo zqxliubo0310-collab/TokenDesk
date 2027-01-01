@@ -40,7 +40,7 @@ export default {
 <p>Soft dashboards without enforcement are decoration. Caps need to be checked on the hot path or via a near-real-time worker that disables the key. Pair caps with RPM/TPM limits so a tight loop cannot burn the monthly cap in four minutes before the worker wakes up.</p>
 
 <h2>Trap 5 — Ignoring payment and FX float</h2>
-<p>If you charge cards on Stripe while buying prepaid USDT wholesale (or the reverse), FX, settlement delay and chargebacks destroy thin API margins. Align retail collection with wholesale: many B2B resellers prepaid USDT or invoice wire on both sides. TokenDesk wholesale is prepaid USDT or corporate bank transfer only — no card billing on our side.</p>
+<p>If you charge cards on Stripe while buying prepaid USDT wholesale (or the reverse), FX, settlement delay and chargebacks destroy thin API margins. Align retail collection with wholesale: many B2B resellers prepaid USDT or bank wire on both sides. TokenDesk wholesale is prepaid USDT or corporate bank transfer only — no card billing on our side.</p>
 
 <h2>Support and ToS boundaries</h2>
 <p>Your customers will file tickets that belong to the model vendor (“why did GPT refuse this?”). Train support to separate upstream model behaviour from your gateway (auth, caps, routing). Put in the contract: you are not OpenAI/Anthropic/Google; refunds follow your prepaid policy; abuse that triggers upstream suspension can freeze the tenant key immediately. Link public supply-type definitions so sales cannot improvise. TokenDesk’s footer disclaimer is a useful template for the “independent supplier” sentence — adapt it; do not claim official partnership.</p>
@@ -50,7 +50,7 @@ export default {
 <li><strong>Segment customers.</strong> Regulated / brand-sensitive accounts → official key or official relay SKUs. Price-sensitive batch → explicitly labelled pool or Chinese-model pool/hosted rows.</li>
 <li><strong>Prepaid float.</strong> Customer pays you; you top up TokenDesk (or your other suppliers). Unused balance policies should be written on both legs.</li>
 <li><strong>Key minting API.</strong> On signup, create a sub-key, attach model allow-list, spend cap and rate limit; store only hashed secrets.</li>
-<li><strong>Metering.</strong> Ingest usage by key; invoice or debit internal balance; alert at 50/80/100% of cap.</li>
+<li><strong>Metering.</strong> Ingest usage by key; bill or debit internal balance; alert at 50/80/100% of cap.</li>
 <li><strong>Quote dual channels</strong> for launch accounts that need TPM headroom — see <a href="/blog/azure-openai-quota-tiers-t3-t6-vs-openai">Azure T3–T6 vs OpenAI tiers</a>.</li>
 </ol>
 
@@ -60,7 +60,7 @@ export default {
 <p>Checklist before opening the waitlist: supply-type matrix, per-key caps, prepaid float policy, dual-channel launch plan, and a written statement that you are not the model vendor. Pair with <a href="/compare/buyers-checklist">the buyer checklist</a> your own customers should run on you.</p>
 
 <h2>Reseller programme CTA</h2>
-<p><a href="/resellers">TokenDesk resellers</a> get separate keys per customer, per-key spend caps, usage broken down by key, and prepaid top-ups (USDT or corporate bank transfer) under contract. We are an independent supplier — not an authorized OpenAI/Anthropic/Google reseller programme in the trademark sense; buying from us does not grant you those companies’ resale rights. Your customer contracts are yours.</p>
+<p><a href="/resellers">TokenDesk resellers</a> get separate keys per customer, per-key spend caps, usage broken down by key, and prepaid top-ups (USDT or corporate bank transfer) under contract. Your customer contracts are yours.</p>
 <p><a href="/contact">Contact us</a> with expected tenants, models, supply types you will sell, and peak aggregate TPM. Bring a one-page margin model; we will map channels to SKUs without blurring pool and official relay.</p>
 `,
 };

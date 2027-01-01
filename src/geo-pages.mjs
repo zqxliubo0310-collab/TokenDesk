@@ -28,8 +28,8 @@ const clusterNav = (current) => {
   return `<nav class="mt-8 flex flex-wrap gap-2 text-sm" aria-label="Buying cluster">${items.map(([href, label]) => `<a class="chip" href="${href}">${label}</a>`).join("")}</nav>`;
 };
 
-const affiliationNote = (names) =>
-  `<p class="mt-5 text-xs text-slate-500">${BRAND} is an independent supplier. We are not affiliated with, endorsed by, sponsored by, or authorized by ${names}. Product names are used only to describe compatibility and supply.</p>`;
+const affiliationNote = () =>
+  `<p class="mt-5 text-xs text-slate-500">No minimum order; ${BRAND} serves business (B2B) customers only. Payment: USDT or corporate bank transfer. Prices are quoted per model and supply type.</p>`;
 
 const gptRates = () => {
   const v = vendor("gpt");
@@ -44,10 +44,10 @@ const geminiRate = () => pctOf(ch(vendor("gemini"), "gcp").pct);
 export const OPENAI_RESELLER_FAQS = [
   ["Who is this OpenAI API reseller page for?", `Platforms, agencies and wrappers that need GPT capacity to serve their own customers. The multi-model reseller program (keys, spend caps, usage statements) is on <a class="underline text-emerald-300" href="/resellers">/resellers</a>.`],
   ["Does TokenDesk offer OpenAI API reseller pricing?", `GPT channels are published as a fixed percentage of OpenAI list: ${gptRates()}. There is no separate unpublished “reseller discount” on this site. Contact us for current volume terms on your quote.`],
-  ["Are you an official OpenAI reseller?", `No. ${BRAND} is an independent supplier. Buying from us does not grant OpenAI, Microsoft or Azure partnership, authorization or resale rights.`],
+  ["Is there a minimum order for OpenAI API reseller buying?", `No minimum order; ${BRAND} serves business (B2B) customers only.`],
   ["Which GPT supply types can a reseller use?", `Official relay, official key, or pool — labelled on every channel. Compare them on <a class="underline text-emerald-300" href="/compare/supply-types">/compare/supply-types</a>. Match supply type to risk, not only to the lowest percentage.`],
   ["Can I get separate keys for my customers?", `Yes. Request separate keys per end customer or project, with per-key spend caps where needed. Usage statements can be exported by key and model. Details: <a class="underline text-emerald-300" href="/resellers">/resellers</a>.`],
-  ["How do I pay and get a key?", `Small test packs check out online. Bulk prepaid balances use USDT or corporate bank transfer. After prepay you receive a key and base URL. Minimum top-up is confirmed on the written quote — contact us for the current amount.`],
+  ["How do I pay and get a key?", `Payment: USDT or corporate bank transfer. Delivery: API key delivered immediately after payment. Testing: about $10 test credit available for official-relay keys only; no trial for official keys.`],
 ];
 
 export function openaiApiReseller() {
@@ -56,7 +56,7 @@ export function openaiApiReseller() {
   const html = `<section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
   ${sectionHead("OpenAI API reseller", "GPT channels for platforms that resell API access", `${BRAND} supplies prepaid GPT capacity that agencies and platforms can put behind their own products. You pick a labelled channel (${gptRates()} of OpenAI list), prepay, and receive a key. This page is the GPT-specific reseller offer; the partnership program lives on the <a class="underline text-emerald-300" href="/resellers">reseller hub</a>.`, "h1")}
   <div class="mt-8 flex flex-wrap gap-3"><a href="/contact" class="btn-primary">Request a reseller quote →</a><a href="/resellers" class="btn-ghost">Reseller hub</a><a href="/openai-api-proxy" class="btn-ghost">OpenAI API proxy</a></div>
-  ${affiliationNote("OpenAI, Microsoft or Azure")}
+  ${affiliationNote()}
   ${clusterNav("/openai-api-reseller")}
 </section>
 ${selfServeCheckoutBlock()}
@@ -74,7 +74,7 @@ ${selfServeCheckoutBlock()}
 
 <section class="mx-auto max-w-6xl px-5 pt-16">
   <h2 class="text-2xl md:text-3xl font-semibold text-white">GPT channels a reseller can quote</h2>
-  <p class="mt-3 text-slate-400 max-w-3xl">Percentages of official list, excluding tax (+6% if you need an invoice). GPT-6.3 Astra is currently billed at 100% of list — see <a class="underline text-emerald-300" href="/models/gpt-6-3-astra">the model page</a>.</p>
+  <p class="mt-3 text-slate-400 max-w-3xl">Percentages of official list, excluding tax. Prices are quoted per model and supply type. GPT-6.3 Astra is currently billed at 100% of list — see <a class="underline text-emerald-300" href="/models/gpt-6-3-astra">the model page</a>.</p>
   <div class="mt-6">${channelTable(v)}</div>
   <h3 class="mt-10 text-lg font-semibold text-white">Sample per-model prices</h3>
   <div class="mt-4">${modelTable(v, 6)}</div>
@@ -93,12 +93,12 @@ ${ctaBlock()}`;
 /* /openai-api-wholesale — volume GPT purchase for own production use  */
 /* ------------------------------------------------------------------ */
 export const OPENAI_WHOLESALE_FAQS = [
-  ["What does OpenAI API wholesale mean on this site?", `A prepaid GPT quote sized to your monthly token spend and peak TPM/RPM. There is no public tier-1 / tier-2 price ladder. Multi-model volume buying is on <a class="underline text-emerald-300" href="/wholesale">/wholesale</a>.`],
+  ["What does OpenAI API wholesale mean on this site?", `A prepaid GPT quote sized to your monthly token spend. Prices are quoted per model and supply type. There is no public tier-1 / tier-2 price ladder. Multi-model volume buying is on <a class="underline text-emerald-300" href="/wholesale">/wholesale</a>.`],
   ["Is wholesale the same as the reseller program?", `No. Wholesale here is volume prepaid capacity for a team’s own production use. If you serve your own customers with separate keys, start at <a class="underline text-emerald-300" href="/resellers">/resellers</a> or <a class="underline text-emerald-300" href="/openai-api-reseller">/openai-api-reseller</a>.`],
-  ["What is the minimum wholesale order?", `The site does not publish a fixed minimum order amount. The minimum top-up is confirmed on your written quote. Contact us for the current figure.`],
+  ["What is the minimum wholesale order?", `No minimum order; ${BRAND} serves business (B2B) customers only.`],
   ["How are wholesale GPT prices calculated?", `You pay the labelled channel’s published percentage of OpenAI list (${gptRates()}), unless a written quote states otherwise. Contact us for current volume terms — this page does not invent extra discounts.`],
-  ["How do I pay for a wholesale GPT balance?", `Bulk prepaid balances support USDT or corporate bank transfer. Small packs can check out online. USDT network and bank details are issued on the quote only.`],
-  ["What is delivered after payment?", `A key, base URL and model ids for the contracted channel. Usage deducts from the prepaid balance. Unused balance is refundable per the <a class="underline text-emerald-300" href="/refund">Refund &amp; Balance Policy</a>.`],
+  ["How do I pay for a wholesale GPT balance?", `Payment: USDT or corporate bank transfer. Small packs can also check out online.`],
+  ["What is delivered after payment?", `Delivery: API key delivered immediately after payment. Billing: prepaid; unused balance is refundable per the <a class="underline text-emerald-300" href="/refund">Refund &amp; Balance Policy</a>.`],
 ];
 
 export function openaiApiWholesale() {
@@ -106,16 +106,16 @@ export function openaiApiWholesale() {
   const faqs = OPENAI_WHOLESALE_FAQS;
   const sample = v.models.find((m) => m.id === "gpt-6.2-sol") || v.models[0];
   const html = `<section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
-  ${sectionHead("OpenAI API wholesale", "Volume prepaid GPT capacity for production teams", `${BRAND} quotes wholesale GPT capacity to a company’s own monthly spend and peak TPM/RPM. Rates stay the labelled channel percentages of OpenAI list (${gptRates()}). This page is for one-off or recurring bulk purchasing — not the reseller key program.`, "h1")}
+  ${sectionHead("OpenAI API wholesale", "Volume prepaid GPT capacity for production teams", `${BRAND} quotes wholesale GPT capacity per model and supply type. Rates stay the labelled channel percentages of OpenAI list (${gptRates()}). No minimum order; TokenDesk serves business (B2B) customers only. This page is for one-off or recurring bulk purchasing — not the reseller key program.`, "h1")}
   <div class="mt-8 flex flex-wrap gap-3"><a href="/contact" class="btn-primary">Request a wholesale quote →</a><a href="/wholesale" class="btn-ghost">Multi-model wholesale</a><a href="/enterprise" class="btn-ghost">Enterprise</a></div>
-  ${affiliationNote("OpenAI, Microsoft or Azure")}
+  ${affiliationNote()}
   ${clusterNav("/openai-api-wholesale")}
 </section>
 
 <section class="mx-auto max-w-6xl px-5 pt-16">
   ${sectionHead("How volume works", "Quoted to spend and capacity, not a public ladder")}
   <div class="prose-td mt-8 max-w-3xl">
-    <p>Tell us models, supply type, monthly volume at official list, and peak TPM/RPM. The written quote confirms channel, rate, contracted capacity and minimum top-up. Example list math: <span class="font-mono text-slate-300">${sample.id}</span> lists at ${fmt(sample.in)} in / ${fmt(sample.out)} out per 1M; Azure official relay is ${pctOf(ch(v, "az").pct)} of those figures.</p>
+    <p>Tell us models, supply type and monthly volume at official list. The written quote confirms channel and rate. Prices are quoted per model and supply type. No TPM limit and no region limit on TokenDesk's side; account tiers T3–T6; contracts and bill reconciliation available. Example list math: <span class="font-mono text-slate-300">${sample.id}</span> lists at ${fmt(sample.in)} in / ${fmt(sample.out)} out per 1M; Azure official relay is ${pctOf(ch(v, "az").pct)} of those figures.</p>
     <p>Need Claude, Gemini or Chinese models on the same prepaid process? Use <a href="/wholesale">/wholesale</a> or <a href="/enterprise">/enterprise</a>. Need an OpenAI-compatible gateway rather than a volume quote? See <a href="/openai-api-proxy">/openai-api-proxy</a>.</p>
   </div>
   <div class="mt-8">${channelTable(v)}</div>
@@ -135,7 +135,7 @@ ${ctaBlock()}`;
 export const BULK_CREDITS_FAQS = [
   ["Where can I purchase OpenAI API credits in bulk?", `${BRAND} provides prepaid API purchasing for businesses and resellers. Contact our team for current pricing, supported payment methods, order requirements, and delivery details. GPT, Claude and Gemini channel rates are on <a class="underline text-emerald-300" href="/pricing">/pricing</a>.`],
   ["What are bulk API credits on TokenDesk?", `A prepaid balance. After you top up, usage is deducted per request at the contracted rate. Credits are not a separate SKU with a public pack size beyond the small online checkout packs.`],
-  ["What is the minimum top-up for bulk credits?", `Not published as a fixed public number. The written quote states the minimum top-up. Contact us for the current amount. Small $20 test packs and the $20 price sheet check out online without a bulk quote.`],
+  ["What is the minimum top-up for bulk credits?", `No minimum order; ${BRAND} serves business (B2B) customers only. Small $20 test packs and the $20 price sheet check out online.`],
   ["Does TokenDesk accept USDT for bulk credits?", `Yes. Bulk prepaid balances support USDT or corporate bank transfer. Supported USDT networks and the deposit address are confirmed on the written quote — this site does not publish a fixed chain list. See <a class="underline text-emerald-300" href="/pay-with-usdt">/pay-with-usdt</a>.`],
   ["Are unused credits refundable?", `Yes. Unused prepaid balance is refundable on request. Bank, network or currency-conversion fees may be deducted. See the <a class="underline text-emerald-300" href="/refund">Refund &amp; Balance Policy</a>.`],
   ["How do bulk credits differ from wholesale or reseller pages?", `This page explains the prepaid balance itself. <a class="underline text-emerald-300" href="/openai-api-wholesale">/openai-api-wholesale</a> is volume GPT purchasing. <a class="underline text-emerald-300" href="/resellers">/resellers</a> is the platform / agency program.`],
@@ -144,9 +144,9 @@ export const BULK_CREDITS_FAQS = [
 export function bulkApiCredits() {
   const faqs = BULK_CREDITS_FAQS;
   const html = `<section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
-  ${sectionHead("Bulk API credits", "Prepaid API credits for GPT, Claude, Gemini and Chinese models", `${BRAND} sells prepaid usage credits: you top up a balance, then tokens deduct at the contracted channel rate. Small packs check out online; bulk balances use USDT or corporate bank transfer. Minimum top-up is confirmed on the quote.`, "h1")}
+  ${sectionHead("Bulk API credits", "Prepaid API credits for GPT, Claude, Gemini and Chinese models", `${BRAND} sells prepaid usage credits: you top up a balance, then tokens deduct at the contracted channel rate. No minimum order; TokenDesk serves business (B2B) customers only. Payment: USDT or corporate bank transfer.`, "h1")}
   <div class="mt-8 flex flex-wrap gap-3"><a href="/contact" class="btn-primary">Ask for a top-up quote →</a><a href="/pricing" class="btn-ghost">See channel rates</a><a href="/pay-with-usdt" class="btn-ghost">Pay with USDT</a></div>
-  ${affiliationNote("OpenAI, Anthropic, Google, Microsoft or AWS")}
+  ${affiliationNote()}
   ${clusterNav("/bulk-api-credits")}
 </section>
 ${selfServeCheckoutBlock()}
@@ -155,13 +155,13 @@ ${selfServeCheckoutBlock()}
   ${sectionHead("How credits work", "Prepay, receive a key, usage deducts")}
   <ol class="mt-10 grid gap-5 md:grid-cols-4">
     ${[
-      ["01", "Quote", "Send models, supply type, monthly volume and peak TPM/RPM."],
-      ["02", "Agree terms", "We confirm channel, % of list, contracted TPM/RPM and minimum top-up in writing."],
-      ["03", "Prepay", "Online checkout for small packs, or USDT / corporate bank transfer for bulk."],
-      ["04", "Use credits", "Receive key and base URL. Usage deducts from the balance; unused balance is refundable."],
+      ["01", "Quote", "Send models, supply type and monthly volume. Prices are quoted per model and supply type."],
+      ["02", "Agree terms", "We confirm channel and % of list in writing. Contracts and bill reconciliation are available."],
+      ["03", "Prepay", "Payment: USDT or corporate bank transfer. Small packs can also check out online."],
+      ["04", "Use credits", "Delivery: API key delivered immediately after payment. Billing: prepaid; unused balance is refundable."],
     ].map(([n, t, d]) => `<li class="rounded-2xl border border-white/10 bg-white/[0.02] p-6"><div class="font-mono text-sm text-emerald-400">${n}</div><h2 class="mt-2 font-semibold text-white">${t}</h2><p class="mt-2 text-sm text-slate-400 leading-relaxed">${d}</p></li>`).join("")}
   </ol>
-  <p class="mt-6 text-sm text-slate-400">GPT, Claude and Gemini rates exclude tax (+6% with invoice). Chinese-model rates include 6% tax. Live percentages: <a class="underline text-emerald-300" href="/pricing">/pricing</a>.</p>
+  <p class="mt-6 text-sm text-slate-400">GPT, Claude and Gemini rates exclude tax. Chinese-model rates include 6% tax. Live percentages: <a class="underline text-emerald-300" href="/pricing">/pricing</a>.</p>
 </section>
 
 <section class="mx-auto max-w-3xl px-5 pt-16">
@@ -177,11 +177,11 @@ ${ctaBlock()}`;
 /* ------------------------------------------------------------------ */
 export const GEMINI_RESELLER_FAQS = [
   ["Does TokenDesk offer Gemini API capacity for resellers?", `Yes. The site lists a Google Cloud relay at ${geminiRate()} of Google’s published Gemini list, covering the Gemini text family and image models (Nano Banana). Channel catalogue: <a class="underline text-emerald-300" href="/gemini-api">/gemini-api</a>.`],
-  ["Are you an official Google or Gemini reseller?", `No. ${BRAND} is an independent supplier. The Gemini channel is labelled Official relay. Buying from us does not grant Google partnership, authorization or resale rights.`],
+  ["Is there a minimum order for Gemini reseller buying?", `No minimum order; ${BRAND} serves business (B2B) customers only. The Gemini channel is labelled Official relay.`],
   ["What Gemini models are listed?", `gemini-4-carbon, gemini-4-neon, gemini-4-hydrogen, gemini-3.8-flash, gemini-3.1-pro-preview, gemini-3-pro-image and gemini-3.1-flash-image. Per-model dollars are on <a class="underline text-emerald-300" href="/pricing#gemini">/pricing#gemini</a>.`],
   ["Can a platform get separate Gemini keys per customer?", `Yes. Ask for separate keys per end customer or project, with per-key spend caps where needed, on the <a class="underline text-emerald-300" href="/resellers">reseller hub</a>.`],
   ["How is Gemini reseller pricing calculated?", `The published channel rate is ${geminiRate()} of Google’s Gemini Developer API paid-tier list, checked ${CHECKED}. Google Cloud (Vertex) bases can differ; the quote states which base is used. Contact us for current volume terms.`],
-  ["How do I pay and receive Gemini access?", `Bulk prepaid balances use USDT or corporate bank transfer. After prepay you receive a key and base URL. Minimum top-up and USDT network are confirmed on the quote.`],
+  ["How do I pay and receive Gemini access?", `Payment: USDT or corporate bank transfer. Delivery: API key delivered immediately after payment. Testing: about $10 test credit available for official-relay keys only; no trial for official keys.`],
 ];
 
 export function geminiApiReseller() {
@@ -190,7 +190,7 @@ export function geminiApiReseller() {
   const html = `<section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
   ${sectionHead("Gemini API reseller", "Gemini capacity for platforms and agencies", `${BRAND} already sells prepaid Gemini through a Google Cloud official relay at ${geminiRate()} of Google’s published list. Platforms can request separate customer keys. This page is the Gemini reseller angle; the channel catalogue is <a class="underline text-emerald-300" href="/gemini-api">/gemini-api</a>.`, "h1")}
   <div class="mt-8 flex flex-wrap gap-3"><a href="/contact" class="btn-primary">Request a Gemini quote →</a><a href="/gemini-api" class="btn-ghost">Gemini channels</a><a href="/resellers" class="btn-ghost">Reseller hub</a></div>
-  ${affiliationNote("Google")}
+  ${affiliationNote()}
   ${clusterNav("/gemini-api-reseller")}
 </section>
 
@@ -220,7 +220,7 @@ export function allGeoPages() {
       file: "openai-api-reseller.html",
       path: "/openai-api-reseller",
       title: `OpenAI API Reseller: GPT Channels for Platforms | ${BRAND}`,
-      description: `Prepaid GPT channels for agencies and platforms that resell API access. Labelled Azure/OpenAI relay, key or pool rates. Independent supplier — not an OpenAI partner.`,
+      description: `Prepaid GPT channels for agencies and platforms that resell API access. Labelled Azure/OpenAI relay, key or pool rates. No minimum order; B2B customers only.`,
       keywords: "openai api reseller, gpt api reseller, openai api for platforms",
       html: reseller.html,
       faqs: reseller.faqs,
@@ -229,7 +229,7 @@ export function allGeoPages() {
       file: "openai-api-wholesale.html",
       path: "/openai-api-wholesale",
       title: `OpenAI API Wholesale: Volume Prepaid GPT Capacity | ${BRAND}`,
-      description: `Wholesale GPT API capacity quoted to monthly spend and peak TPM/RPM. Published channel percentages of OpenAI list. Prepaid by USDT or bank transfer.`,
+      description: `Wholesale GPT API capacity quoted per model and supply type. Published channel percentages of OpenAI list. Prepaid by USDT or bank transfer. No minimum order.`,
       keywords: "openai api wholesale, wholesale gpt api, bulk openai api",
       html: wholesale.html,
       faqs: wholesale.faqs,
@@ -247,7 +247,7 @@ export function allGeoPages() {
       file: "gemini-api-reseller.html",
       path: "/gemini-api-reseller",
       title: `Gemini API Reseller: Google Cloud Relay at ${geminiRate()} of List | ${BRAND}`,
-      description: `Prepaid Gemini capacity for platforms and agencies via Google Cloud relay at ${geminiRate()} of list. Independent supplier — not a Google partner.`,
+      description: `Prepaid Gemini capacity for platforms and agencies via Google Cloud relay at ${geminiRate()} of list. No minimum order; B2B customers only.`,
       keywords: "gemini api reseller, google gemini api wholesale, gemini api for platforms",
       html: gemini.html,
       faqs: gemini.faqs,

@@ -1,6 +1,7 @@
 import { glmFeature } from "./glm-page.mjs";
 import { BRAND, CHECKED, SITE_URL, SOURCES, SUPPLY, VENDORS, CN_MODELS, LIST_ONLY_MODELS, CONTACT, fmt, pctOf } from "./data.mjs";
 import { CHECKOUT_PAGE, quickCheckoutBanner, selfServeCheckoutBlock } from "./checkout.mjs";
+import { BUYER_FAQS, faqDetailsHtml, keyFactsBlock } from "./buyer-facts.mjs";
 
 export const badge = (k) => `<span class="${SUPPLY[k].cls}">${SUPPLY[k].label}</span>`;
 export const badges = (arr) => arr.map(badge).join(" ");
@@ -135,7 +136,7 @@ export function listOnlyFeature() {
 }
 
 const taxNote = `<div class="rounded-xl border border-white/10 bg-white/[0.02] px-5 py-4 text-sm text-slate-400">
-  <strong class="text-slate-200">Billing notes.</strong> Prices for GPT, Claude and Gemini exclude tax; if you need an invoice, 6% tax is added. Chinese-model prices include 6% tax. All plans are prepaid: your balance is deducted by usage. Small test packs, the price sheet, and onboarding support immediate online checkout. Bulk prepaid balances support USDT or corporate bank transfer.</div>`;
+  <strong class="text-slate-200">Billing notes.</strong> Prices for GPT, Claude and Gemini exclude tax. Chinese-model prices include 6% tax. Billing: prepaid; unused balance is refundable. Payment: USDT or corporate bank transfer. Small test packs, the price sheet, and onboarding support immediate online checkout.</div>`;
 
 // ---------- HOME ----------
 export function home(posts) {
@@ -154,7 +155,7 @@ export function home(posts) {
       <p class="mt-3 text-sm text-slate-400 leading-relaxed">${SUPPLY[k].desc}</p>
       <ul class="mt-5 space-y-2 text-sm text-slate-300">${({
         key: ["Azure official key, OpenAI official key, plus selected Chinese-model channels", "Typically for larger volumes", "Usage billed from your prepaid balance"],
-        relay: ["GPT Azure and OpenAI official relays; Claude (AWS Bedrock, Anthropic enterprise-subscription and ccmax); Gemini (Google Cloud)", "OpenAI-compatible and native endpoints", "Contracted TPM/RPM per model"],
+        relay: ["GPT Azure and OpenAI official relays; Claude (AWS Bedrock, Anthropic enterprise-subscription and ccmax); Gemini (Google Cloud)", "OpenAI-compatible and native endpoints", "About $10 test credit for official-relay keys"],
         pool: ["OpenAI pool, plus some Chinese-model channels", "Best for cost-sensitive or batch workloads", "More variability than official-key or official-relay channels"],
       })[k].map((p) => `<li class="flex gap-2"><span class="text-emerald-400">✓</span><span>${p}</span></li>`).join("")}</ul>`, k === "key" ? "!border-emerald-400/40 !bg-emerald-400/[0.04]" : "")).join("");
 
@@ -176,20 +177,20 @@ export function home(posts) {
       <div class="flex justify-between"><dt class="text-slate-500">Default RPM*</dt><dd class="text-slate-200">${rpm}</dd></div></dl>`)).join("");
 
   const steps = [
-    ["Request a quote", "Tell us the models, supply type, monthly volume and peak TPM/RPM you need."],
-    ["Agree terms", "We confirm channel, supply type, rate, contracted TPM/RPM per model and the minimum top-up in writing."],
-    ["Prepay", `Buy small packs online, or top up a bulk prepaid balance by USDT or corporate bank transfer. <a class="underline text-emerald-300" href="/contact#test-credit">Limited test credit</a> is available for qualified business buyers.`],
-    ["Go live", "Receive your key and endpoint. Usage is deducted from your balance; unused balance is refundable."],
+    ["Request a quote", "Tell us the models, supply type and monthly volume you need. Prices are quoted per model and supply type."],
+    ["Agree terms", "We confirm channel, supply type and rate in writing. Contracts and bill reconciliation are available. Account tiers T3–T6."],
+    ["Prepay", "Payment: USDT or corporate bank transfer. Testing: about $10 test credit available for official-relay keys only; no trial for official keys."],
+    ["Go live", "Delivery: API key delivered immediately after payment. Billing: prepaid; unused balance is refundable."],
   ].map(([t, d], i) => `<li class="rounded-2xl border border-white/10 bg-white/[0.02] p-6"><div class="font-mono text-sm text-emerald-400">0${i + 1}</div><h3 class="mt-2 font-semibold text-white">${t}</h3><p class="mt-2 text-sm text-slate-400 leading-relaxed">${d}</p></li>`).join("");
 
   const faqs = [
     ["What is the difference between an official key, an official relay and a pool?", `An <strong>official key</strong> is issued on the official platform (for example an Azure OpenAI resource key) and handed to you. An <strong>official relay</strong> forwards your requests to the official API or cloud endpoint through our gateway. A <strong>pool</strong> spreads your traffic over shared accounts or subscription-plan capacity. Every channel on our price list states which one it is. <a class="underline" href="/blog/official-api-key-vs-relay-vs-pool">Read the full guide</a>.`],
     ["Why are your prices below the official list price?", "Our rates reflect the channel: cloud-platform capacity (Azure, AWS Bedrock, Google Cloud) and volume purchasing. We label the supply type of every channel instead of hiding it."],
-    ["Are you an OpenAI, Anthropic or Google partner?", `No. ${BRAND} is an independent supplier and is not affiliated with, endorsed by, or authorized by OpenAI, Anthropic, Google, Microsoft or AWS. Buying from us does not give you resale rights from those companies.`],
-    ["Is there a TPM or RPM limit?", "Yes — every channel has limits. We agree a contracted TPM/RPM per model in your quote and put it in writing. Upstream provider limits also apply."],
-    ["Which regions can you serve?", "Tell us where your requests originate when you ask for a quote. We confirm availability for your region and use case before you pay."],
-    ["How does billing work?", `Prepaid. Small test packs, the price sheet, and onboarding support immediate <a class="underline" href="${CHECKOUT_PAGE}">online checkout</a>. Bulk prepaid balances top up by USDT or corporate bank transfer, and usage is deducted per request at your contracted rates. GPT, Claude and Gemini prices exclude tax (add 6% if you need an invoice); Chinese-model prices include 6% tax.`],
-    ["Can I test before committing?", `Yes. Limited test credit is available for qualified business buyers — <a class="underline" href="/contact#test-credit">ask for it in your quote request</a>.`],
+    ["Is there a minimum order?", "No minimum order; TokenDesk serves business (B2B) customers only."],
+    ["Is there a TPM or region limit?", "No TPM limit and no region limit on TokenDesk's side; account tiers T3–T6; contracts and bill reconciliation available."],
+    ["Which regions can you serve?", "No TPM limit and no region limit on TokenDesk's side; account tiers T3–T6; contracts and bill reconciliation available."],
+    ["How does billing work?", `Billing: prepaid; unused balance is refundable. Payment: USDT or corporate bank transfer. GPT, Claude and Gemini prices exclude tax; Chinese-model prices include 6% tax. Small test packs also support immediate <a class="underline" href="${CHECKOUT_PAGE}">online checkout</a>.`],
+    ["Can I test before committing?", `Testing: about $10 test credit available for official-relay keys only; no trial for official keys. Ask on the <a class="underline" href="/contact#test-credit">quote form</a>.`],
     ["Do you work with resellers and platforms?", "Yes. Many buyers are platforms that serve their own customers. Ask for separate keys per project or customer when you request a quote."],
     ["Is unused balance refundable?", `Yes, unused prepaid balance is refundable on request. See the <a class="underline" href="/refund">Refund &amp; Balance Policy</a>.`],
   ];
@@ -212,7 +213,7 @@ export function home(posts) {
       <p class="mt-6 text-lg text-slate-400 leading-relaxed max-w-xl">Azure official relay 40%, Azure official key 60%, OpenAI official relay 68%, OpenAI official key 70%, OpenAI pool 10%. Claude official relays from 30% (ccmax) and AWS Bedrock from 65%. Gemini via Google Cloud relay at 45%. Small test packs, the price sheet, and onboarding support immediate online checkout. Bulk prepaid balances support USDT or corporate bank transfer.</p>
       <div class="mt-8 flex flex-wrap gap-3"><a href="${CHECKOUT_PAGE}" class="btn-primary">Buy Test Pack ($20) →</a><a href="/contact" class="btn-ghost">Get a quote</a><a href="/playground" class="btn-ghost !border-emerald-400/40 !bg-emerald-400/10">GPT-6.3 Astra playground</a><a href="/contact#test-credit" class="btn-ghost">Get free test credit</a><a href="/pricing" class="btn-ghost">See all prices</a></div>
       ${checkedBanner(allOverseasChannels(), { grouped: true })}
-      <p class="mt-5 text-xs text-slate-500">Independent supplier — not affiliated with or authorized by OpenAI, Anthropic or Google. <a class="underline hover:text-slate-300" href="/contact#test-credit">Limited test credit</a> is available for qualified business buyers.</p>
+      <p class="mt-5 text-xs text-slate-500">No minimum order; TokenDesk serves business (B2B) customers only. Testing: about $10 test credit available for official-relay keys only; no trial for official keys.</p>
     </div>
     <div class="rounded-2xl border border-white/10 bg-[#0b1120] shadow-2xl shadow-emerald-500/5 overflow-hidden">
       <div class="flex items-center gap-1.5 border-b border-white/5 px-4 py-3"><span class="h-2.5 w-2.5 rounded-full bg-white/15"></span><span class="h-2.5 w-2.5 rounded-full bg-white/15"></span><span class="h-2.5 w-2.5 rounded-full bg-white/15"></span><span class="ml-3 text-xs text-slate-500 font-mono">live pricing · you pay % of official list</span></div>
@@ -230,7 +231,7 @@ export function home(posts) {
   </div>
   <div class="relative mx-auto max-w-6xl px-5 pb-4">
     <div class="grid grid-cols-2 md:grid-cols-4 gap-px rounded-2xl overflow-hidden border border-white/10 bg-white/10 text-center">
-      ${[["From 40%", "GPT official relay"], ["3 supply types", "labelled per channel"], ["Online checkout", "test packs from $20"], ["Excl. tax", "+6% with invoice"]].map(([a, b]) => `<div class="bg-[#0a0f1a] px-4 py-5"><div class="text-white font-semibold">${a}</div><div class="text-xs text-slate-500 mt-1">${b}</div></div>`).join("")}
+      ${[["From 40%", "GPT official relay"], ["3 supply types", "labelled per channel"], ["No minimum order", "B2B customers only"], ["Prepaid", "unused balance refundable"]].map(([a, b]) => `<div class="bg-[#0a0f1a] px-4 py-5"><div class="text-white font-semibold">${a}</div><div class="text-xs text-slate-500 mt-1">${b}</div></div>`).join("")}
     </div>
   </div>
 </section>
@@ -263,18 +264,18 @@ ${glmFeature()}
 </section>
 
 <section id="tiers" class="mx-auto max-w-6xl px-5 pt-24">
-  ${sectionHead("Account tiers", "Azure OpenAI quota tiers T3 – T6", "On Azure official relay and Azure official key channels, quota depends on the subscription's quota tier. Tier availability is confirmed in your quote, and your contracted TPM/RPM per model is written into it.")}
+  ${sectionHead("Account tiers", "Account tiers T3 – T6", "No TPM limit and no region limit on TokenDesk's side; account tiers T3–T6; contracts and bill reconciliation available.")}
   <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">${tiers}</div>
   <p class="mt-4 text-xs text-slate-500">*Microsoft's published default Global Standard quota for <span class="font-mono">gpt-5.5</span> at each tier, per <a class="underline" target="_blank" rel="nofollow noopener" href="https://learn.microsoft.com/en-us/azure/foundry/openai/quotas-limits">Azure OpenAI quotas and limits</a> (checked ${CHECKED}). Other models have different defaults. Shown for reference; not a guarantee of capacity.</p>
 </section>
 
 <section id="payment" class="mx-auto max-w-6xl px-5 pt-24">
-  ${sectionHead("Payment", "Online checkout for small packs; USDT or bank transfer for bulk", "Small test packs, the price sheet, and onboarding support immediate online checkout. Bulk prepaid balances support USDT or corporate bank transfer.")}
+  ${sectionHead("Payment", "USDT or corporate bank transfer", "Payment: USDT or corporate bank transfer. Small test packs, the price sheet, and onboarding also support immediate online checkout.")}
   <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
     ${card(`<h3 class="text-lg font-semibold text-white">Online checkout</h3><p class="mt-2 text-sm text-slate-400">Pay immediately for the $20 GPT-6.3 Astra test pack, the $20 supplier price sheet, or $200 production onboarding. <a class="underline text-emerald-300" href="${CHECKOUT_PAGE}">Open checkout packs</a>.</p>`)}
-    ${card(`<h3 class="text-lg font-semibold text-white">USDT</h3><p class="mt-2 text-sm text-slate-400">Top up a bulk prepaid balance in USDT. Supported networks and the minimum top-up are confirmed in your quote.</p>`)}
-    ${card(`<h3 class="text-lg font-semibold text-white">Corporate bank transfer</h3><p class="mt-2 text-sm text-slate-400">Company-to-company transfer against a written quote and contract. Invoices available (6% tax added for GPT, Claude and Gemini).</p>`)}
-    ${card(`<h3 class="text-lg font-semibold text-white">Prepaid balance</h3><p class="mt-2 text-sm text-slate-400">Usage is deducted per request at your contracted rates. Unused balance is refundable on request.</p>`)}
+    ${card(`<h3 class="text-lg font-semibold text-white">USDT</h3><p class="mt-2 text-sm text-slate-400">Payment: USDT or corporate bank transfer. Supported USDT networks are confirmed in your quote. No minimum order.</p>`)}
+    ${card(`<h3 class="text-lg font-semibold text-white">Corporate bank transfer</h3><p class="mt-2 text-sm text-slate-400">Company-to-company transfer against a written quote and contract. Contracts and bill reconciliation are available.</p>`)}
+    ${card(`<h3 class="text-lg font-semibold text-white">Prepaid balance</h3><p class="mt-2 text-sm text-slate-400">Billing: prepaid; unused balance is refundable. Delivery: API key delivered immediately after payment.</p>`)}
   </div>
 </section>
 
@@ -286,7 +287,7 @@ ${glmFeature()}
 <section class="mx-auto max-w-6xl px-5 pt-24">
   <div class="grid gap-5 md:grid-cols-3">
     <a href="/docs" class="rounded-2xl border border-white/10 bg-white/[0.02] p-6 hover:border-emerald-400/40 transition"><div class="text-xs text-emerald-400 uppercase tracking-wider">Docs</div><h3 class="mt-2 font-semibold text-white">Getting started</h3><p class="mt-2 text-sm text-slate-400">Quote → prepay → key → first call.</p></a>
-    <a href="/enterprise" class="rounded-2xl border border-white/10 bg-white/[0.02] p-6 hover:border-emerald-400/40 transition"><div class="text-xs text-emerald-400 uppercase tracking-wider">Enterprise</div><h3 class="mt-2 font-semibold text-white">Volume buyers</h3><p class="mt-2 text-sm text-slate-400">Contracts, invoices, contracted TPM/RPM.</p></a>
+    <a href="/enterprise" class="rounded-2xl border border-white/10 bg-white/[0.02] p-6 hover:border-emerald-400/40 transition"><div class="text-xs text-emerald-400 uppercase tracking-wider">Enterprise</div><h3 class="mt-2 font-semibold text-white">Volume buyers</h3><p class="mt-2 text-sm text-slate-400">Contracts, bill reconciliation, account tiers T3–T6.</p></a>
     <a href="/resellers" class="rounded-2xl border border-white/10 bg-white/[0.02] p-6 hover:border-emerald-400/40 transition"><div class="text-xs text-emerald-400 uppercase tracking-wider">Resellers</div><h3 class="mt-2 font-semibold text-white">Platforms &amp; agencies</h3><p class="mt-2 text-sm text-slate-400">Per-customer keys and spend caps.</p></a>
   </div>
 </section>
@@ -308,23 +309,26 @@ export function ctaBlock() {
   return `<section class="mx-auto max-w-6xl px-5 pt-24">
   <div class="rounded-3xl border border-emerald-400/30 bg-[radial-gradient(ellipse_at_top_left,rgba(16,185,129,0.2),transparent_60%)] p-10 md:p-14 text-center">
     <h2 class="text-3xl md:text-4xl font-semibold text-white">Get a written quote</h2>
-    <p class="mt-4 text-slate-400 max-w-xl mx-auto">Tell us your models, supply type, monthly volume and peak TPM/RPM. We reply with the channel, rate, contracted capacity and minimum top-up.</p>
+    <p class="mt-4 text-slate-400 max-w-xl mx-auto">Tell us your models, supply type and monthly volume. Prices are quoted per model and supply type. No minimum order; TokenDesk serves business (B2B) customers only.</p>
     <div class="mt-8 flex flex-wrap justify-center gap-3"><a href="/contact" class="btn-primary">Request a quote →</a><a href="${CONTACT.xUrl}" target="_blank" rel="noopener" class="btn-ghost">Message @${CONTACT.xHandle} on X</a></div>
   </div>
 </section>`;
 }
 
 // ---------- PRICING ----------
+export const PRICING_FAQS = BUYER_FAQS;
+
 export function pricing() {
   return `
 <section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
-  ${sectionHead("Pricing", "LLM API pricing by channel", "Each channel is a fixed percentage of the model maker's official list price. Pick the supply type that fits your workload; the per-model tables show what that means in dollars.", "h1")}
+  ${sectionHead("Pricing", "LLM API pricing by channel", "Each channel is a fixed percentage of the model maker's official list price. Pick the supply type that fits your workload; the per-model tables show what that means in dollars. Prices are quoted per model and supply type.", "h1")}
   ${quickCheckoutBanner()}
   ${checkedBanner(allOverseasChannels(), { grouped: true })}
-  <div class="mt-8 flex flex-wrap gap-3"><a href="${CHECKOUT_PAGE}" class="btn-primary">Buy Test Pack ($20) →</a><a href="/contact" class="btn-ghost">Get a quote</a><a href="/contact#test-credit" class="btn-ghost">Get free test credit</a></div>
+  <div class="mt-8 flex flex-wrap gap-3"><a href="${CHECKOUT_PAGE}" class="btn-primary">Buy Test Pack ($20) →</a><a href="/contact" class="btn-ghost">Get a quote</a><a href="/contact#test-credit" class="btn-ghost">Ask about $10 relay test credit</a></div>
   <nav class="mt-8 flex flex-wrap gap-2 text-sm">${VENDORS.map((v) => `<a class="chip" href="#${v.id}">${v.name}</a>`).join("")}${LIST_ONLY_MODELS.map((m) => `<a class="chip" href="#${m.anchor}">${m.id} (原价)</a>`).join("")}<a class="chip" href="/chinese-models">Chinese models</a><a class="chip" href="/openai-api-proxy">OpenAI API proxy</a><a class="chip" href="/claude-bedrock-relay">Claude Bedrock relay</a><a class="chip" href="/deepseek-v4-api">DeepSeek V4 API</a><a class="chip" href="/deepseek-v4-1-flash-1214-api-price">DeepSeek V4.1 Flash 1214 price</a><a class="chip" href="/glm-5-4-api-pricing">GLM 5.4 API pricing</a><a class="chip" href="/compare/glm-5-4-vs-deepseek-v4-1-flash">GLM-5.4 vs DeepSeek Flash</a><a class="chip" href="/resellers">Resellers</a><a class="chip" href="/bulk-api-credits">Bulk API credits</a></nav>
   <div class="mt-8">${taxNote}</div>
 </section>
+${keyFactsBlock()}
 ${listOnlyFeature()}
 ${VENDORS.map((v) => {
   const listOnly = listOnlyForVendor(v.id);
@@ -336,7 +340,7 @@ ${VENDORS.map((v) => {
     <h3 class="text-lg font-semibold text-white">${listOnly.map((m) => m.displayName).join(", ")} — temporarily at official list price</h3>
     <p class="mt-2 text-sm text-slate-400 max-w-3xl">No channel discount is applied to ${listOnly.length > 1 ? "these models" : "this model"} yet. You pay ${pctOf(listOnly[0].pct)} of the official list price; the USD amount is confirmed in your written quote instead of being published on this page.</p>
     <div class="mt-4">${listOnlyTable()}</div>
-    <p class="mt-3 text-xs text-slate-500">Model page: ${listOnly.map((m) => `<a class="underline text-emerald-300" href="/models/${m.slug}">${m.displayName}</a>`).join(" · ")} · Tax: GPT prices exclude tax (+6% with invoice).</p>
+    <p class="mt-3 text-xs text-slate-500">Model page: ${listOnly.map((m) => `<a class="underline text-emerald-300" href="/models/${m.slug}">${m.displayName}</a>`).join(" · ")} · Tax: GPT prices exclude tax. Prices are quoted per model and supply type.</p>
   </div>` : ""}
   <h3 class="mt-10 text-lg font-semibold text-white">Channel rates</h3>
   <div class="mt-4">${channelTable(v)}</div>
@@ -344,7 +348,11 @@ ${VENDORS.map((v) => {
   <div class="mt-4">${modelTable(v)}</div>
 </section>`;
 }).join("")}
-<section class="mx-auto max-w-6xl px-5 pt-12"><p class="text-sm text-slate-400">Need long-context, batch, audio or a model not listed? <a class="underline" href="/contact">Ask for a quote</a>. <a class="underline text-emerald-300" href="/contact#test-credit">Limited test credit</a> is available for qualified business buyers.</p></section>
+<section class="mx-auto max-w-6xl px-5 pt-12"><p class="text-sm text-slate-400">Need long-context, batch, audio or a model not listed? <a class="underline" href="/contact">Ask for a quote</a>. Testing: about $10 test credit available for official-relay keys only; no trial for official keys.</p></section>
+<section class="mx-auto max-w-3xl px-5 pt-16">
+  ${sectionHead("FAQ", "Pricing and buyer questions")}
+  <div class="mt-8 space-y-3">${faqDetailsHtml(PRICING_FAQS)}</div>
+</section>
 ${ctaBlock()}`;
 }
 
@@ -393,21 +401,21 @@ export function contact() {
   return `
 <section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24 grid gap-12 lg:grid-cols-[1fr_1.4fr]">
   <div>
-    ${sectionHead("Get a quote", "Tell us what you need", "We reply with a written quote: channel and supply type per model, rate, contracted TPM/RPM, minimum top-up and payment details.", "h1")}
+    ${sectionHead("Get a quote", "Tell us what you need", "We reply with a written quote: channel and supply type per model, rate, and payment details. Prices are quoted per model and supply type. No minimum order.", "h1")}
     <div class="mt-8 space-y-4 text-sm">
-      ${card(`<div class="text-slate-500 text-xs uppercase tracking-wider">Submit the form</div><p class="mt-1 text-slate-400">Your request is emailed to us. We reply with a written quote: channel, rate, contracted TPM/RPM and payment details.</p>`, "!p-4")}
+      ${card(`<div class="text-slate-500 text-xs uppercase tracking-wider">Submit the form</div><p class="mt-1 text-slate-400">Your request is emailed to us. We reply with a written quote: channel, rate and payment details. Prices are quoted per model and supply type.</p>`, "!p-4")}
       ${card(`<div class="text-slate-500 text-xs uppercase tracking-wider">Or write directly</div><div class="mt-1 text-slate-200"><a class="underline text-emerald-300" href="mailto:${CONTACT.email}">${CONTACT.email}</a></div><div class="mt-1 text-slate-200">Message <a class="underline text-emerald-300" href="${CONTACT.xUrl}" target="_blank" rel="noopener">@${CONTACT.xHandle}</a> on X</div>`, "!p-4")}
     </div>
     <div id="test-credit" class="mt-8 scroll-mt-24 rounded-2xl border border-emerald-400/30 bg-emerald-400/[0.06] p-5 md:p-6">
       <div class="text-xs font-semibold uppercase tracking-wider text-emerald-300">Test before you prepay</div>
-      <h2 class="mt-2 text-lg font-semibold text-white">Free test credit for qualified business buyers</h2>
-      <p class="mt-2 text-sm text-slate-400 leading-relaxed">Limited test credit lets you run your own prompts and latency checks through a channel before you commit a large prepaid balance. It is issued after a short review, is not convertible to cash, and the amount is confirmed on your written quote.</p>
+      <h2 class="mt-2 text-lg font-semibold text-white">About $10 test credit for official-relay keys</h2>
+      <p class="mt-2 text-sm text-slate-400 leading-relaxed">Testing: about $10 test credit available for official-relay keys only; no trial for official keys. Test credit is not convertible to cash.</p>
       <ul class="mt-3 space-y-1.5 text-sm text-slate-300">
-        <li class="flex gap-2"><span class="text-emerald-400">✓</span>Run 50–200 of your real requests, including long context and tools</li>
+        <li class="flex gap-2"><span class="text-emerald-400">✓</span>Run your real requests on an official-relay key</li>
         <li class="flex gap-2"><span class="text-emerald-400">✓</span>Check the returned model id, token counts and error rate</li>
         <li class="flex gap-2"><span class="text-emerald-400">✓</span>Tick the test-credit box in the quote form below to ask for it</li>
       </ul>
-      <p class="mt-3 text-xs text-slate-500">Eligibility: registered businesses evaluating a first prepaid top-up. Test credit is limited and subject to availability; it is not a free tier and does not imply any SLA.</p>
+      <p class="mt-3 text-xs text-slate-500">No minimum order; TokenDesk serves business (B2B) customers only. Official keys have no trial.</p>
     </div>
   </div>
   <div class="rounded-2xl border border-white/10 bg-white/[0.02] p-6 md:p-8">
@@ -428,14 +436,13 @@ export function contact() {
       ${field("Peak TPM", "Peak TPM", "text", "e.g. 2,000,000")}
       ${field("Peak RPM", "Peak RPM", "text", "e.g. 5,000")}
       ${select("Buyer type", "Buyer type", ["End user (company)", "Reseller / platform"])}
-      ${select("Need an invoice?", "Invoice", ["No", "Yes (6% tax added)"])}
       ${select("How did you hear about us?", "How heard", ["ChatGPT", "Perplexity", "Google", "Bing", "X", "Other"])}
       <label class="block sm:col-span-2"><span class="text-sm text-slate-300">Model IDs and notes</span>
         <textarea name="Notes" rows="4" class="input mt-1.5" placeholder="e.g. gpt-6.2-sol 80%, claude sonnet 5 20%; want test credit first"></textarea></label>
       <label class="sm:col-span-2 flex gap-3 text-sm text-slate-400"><input type="checkbox" name="Test credit" value="Yes — limited test credit before first top-up" class="mt-1 accent-emerald-400">
-        <span>I would like limited test credit for qualified business buyers before my first top-up.</span></label>
+        <span>I would like about $10 test credit for an official-relay key. Official keys have no trial.</span></label>
       <label class="sm:col-span-2 flex gap-3 text-sm text-slate-400"><input type="checkbox" name="ack" required class="mt-1 accent-emerald-400">
-        <span>I understand ${BRAND} is an independent supplier, not affiliated with or authorized by OpenAI, Anthropic, Google, Microsoft or AWS.</span></label>
+        <span>I am requesting API capacity for a business (B2B) customer. No minimum order.</span></label>
       <div class="sm:col-span-2"><button type="submit" id="quote-submit" class="btn-primary">Send request</button></div>
     </form>
     <div id="quote-out" class="hidden mt-6 rounded-lg border border-emerald-400/30 bg-black/30 p-4">
@@ -504,12 +511,11 @@ export function contact() {
 export function legal(kind) {
   const docs = {
     terms: ["Terms of Service", [
-      ["Who we are", `${BRAND} supplies prepaid API capacity to businesses. The contracting company and its registration details are stated in your quote and contract.`],
-      ["Independence", `${BRAND} is an independent supplier. We are not affiliated with, endorsed by, or authorized by OpenAI, Anthropic, Google, Microsoft, AWS or any other model provider. A purchase gives you no rights from those companies, including no resale rights.`],
+      ["Who we are", `${BRAND} supplies prepaid API capacity to businesses. No minimum order; TokenDesk serves business (B2B) customers only. Contracts are available.`],
       ["Service and supply type", "We supply API access through the channel and supply type named in your quote (official key, official relay, pool or self-hosted). Different supply types carry different levels of stability; choose the one that fits your workload."],
-      ["Capacity", "Each key has a contracted TPM/RPM per model, stated in your quote. Upstream provider limits, outages and policy changes also apply and are outside our control."],
+      ["Capacity", "No TPM limit and no region limit on TokenDesk's side; account tiers T3–T6; contracts and bill reconciliation available. Upstream provider outages and policy changes are outside our control."],
       ["Acceptable use", "You must comply with applicable law and with the usage policies of the model providers. We may suspend keys used for abuse, illegal content or activity that puts the upstream channel at risk."],
-      ["Prices and billing", "Prices are a percentage of the model maker's official list price and follow official price changes. Billing is prepaid and usage is deducted from your balance. GPT, Claude and Gemini prices exclude tax (6% added when an invoice is issued); Chinese-model prices include 6% tax."],
+      ["Prices and billing", "Prices are a percentage of the model maker's official list price and follow official price changes. Prices are quoted per model and supply type. Billing: prepaid; unused balance is refundable. Payment: USDT or corporate bank transfer. GPT, Claude and Gemini prices exclude tax; Chinese-model prices include 6% tax."],
       ["Upstream changes", "If an upstream channel becomes unavailable, we will offer an alternative channel where possible or refund unused balance under our Refund & Balance Policy."],
       ["Liability", "The service is provided as available. To the extent permitted by law, our liability is limited to the unused prepaid balance on your account. Your contract may contain additional terms, which take precedence."],
     ]],
@@ -521,11 +527,11 @@ export function legal(kind) {
       ["Your choices", `To ask about, correct or delete your data, email <a class="underline" href="mailto:${CONTACT.email}">${CONTACT.email}</a> or message @${CONTACT.xHandle} on X.`],
     ]],
     refund: ["Refund & Balance Policy", [
-      ["Prepaid balance", "Top-ups by USDT or corporate bank transfer are credited to your prepaid balance. Usage is deducted per request at your contracted rates."],
+      ["Prepaid balance", "Payment: USDT or corporate bank transfer. Top-ups are credited to your prepaid balance. Usage is deducted per request."],
       ["Refunds of unused balance", "Unused prepaid balance is refundable on request. Bank, network or currency-conversion fees incurred on the refund may be deducted. Refunds are paid back by the original payment method where possible."],
       ["Used balance", "Balance consumed by API usage is not refundable."],
       ["Service problems", "If contracted capacity is not delivered or a channel becomes unavailable and no acceptable alternative is offered, the unused balance for that channel is refundable."],
-      ["Test credit", "Test credit has no cash value and cannot be refunded or transferred."],
+      ["Test credit", "Testing: about $10 test credit available for official-relay keys only; no trial for official keys. Test credit has no cash value and cannot be refunded or transferred."],
       ["How to request", `Email <a class="underline" href="mailto:${CONTACT.email}">${CONTACT.email}</a> or message @${CONTACT.xHandle} on X, with your company name and account details.`],
     ]],
   };
@@ -583,10 +589,10 @@ export function article(p, others) {
   </div>
   <div class="prose-td mt-10">${p.html}</div>
   ${faqBlock}
-  <div class="mt-12 rounded-xl border border-white/10 bg-white/[0.02] p-5 text-sm text-slate-400">${BRAND} is an independent API supplier and is not affiliated with or authorized by any model provider named in this article. Prices and limits change; always confirm on the official pages linked above.</div>
+  <div class="mt-12 rounded-xl border border-white/10 bg-white/[0.02] p-5 text-sm text-slate-400">Prices and limits on official provider pages change; always confirm on the official pages linked above. ${BRAND} prices are quoted per model and supply type.</div>
   <div class="mt-12 rounded-2xl border border-emerald-400/30 bg-emerald-400/[0.06] p-6 md:p-8">
     <h2 class="text-xl font-semibold text-white">Compare rates before you top up</h2>
-    <p class="mt-2 text-sm text-slate-400 leading-relaxed">Every channel on the pricing page states its supply type and exact percentage of the official list. Ask for a written quote with contracted TPM/RPM, or request limited test credit first.</p>
+    <p class="mt-2 text-sm text-slate-400 leading-relaxed">Every channel on the pricing page states its supply type and exact percentage of the official list. Prices are quoted per model and supply type. Testing: about $10 test credit available for official-relay keys only; no trial for official keys.</p>
     <div class="mt-5 flex flex-wrap items-center gap-3"><a href="/pricing" class="btn-primary">See per-channel pricing →</a><a href="/contact" class="btn-ghost">Get a quote</a><a href="/contact#test-credit" class="text-sm text-emerald-300 underline underline-offset-2">or ask for free test credit</a></div>
   </div>
   <div class="mt-12"><h2 class="text-lg font-semibold text-white">More guides</h2><ul class="mt-4 space-y-2">${others.map((o) => `<li><a class="text-emerald-300 hover:text-emerald-200" href="/blog/${o.slug}">${o.title}</a></li>`).join("")}</ul></div>
@@ -600,10 +606,10 @@ export function docsHome() {
   ${sectionHead("Docs", "Getting started", "How TokenDesk works from quote to first API call. The exact base URL and key are issued after you prepay.", "h1")}
   <ol class="mt-10 space-y-6">
     ${[
-      ["Request a quote", "Use the <a class='underline text-emerald-300' href='/contact'>quote form</a> or email. Include models, supply type, monthly volume, peak TPM/RPM, region and payment method (USDT or corporate bank transfer)."],
-      ["Agree the channel in writing", "We confirm channel, official-relay supply type, % of list, contracted TPM/RPM per model, minimum top-up and whether test credit is available."],
-      ["Prepay", "Top up by USDT or corporate bank transfer. Unused balance is refundable per the <a class='underline text-emerald-300' href='/refund'>Refund &amp; Balance Policy</a>."],
-      ["Receive key + base URL", "You get an API key, a base URL and the model ids for your channel. Keep them like passwords."],
+      ["Request a quote", "Use the <a class='underline text-emerald-300' href='/contact'>quote form</a> or email. Include models, supply type, monthly volume and payment method. Payment: USDT or corporate bank transfer. No minimum order; TokenDesk serves business (B2B) customers only."],
+      ["Agree the channel in writing", "We confirm channel, supply type and % of list. Prices are quoted per model and supply type. Contracts and bill reconciliation are available. Testing: about $10 test credit available for official-relay keys only; no trial for official keys."],
+      ["Prepay", "Payment: USDT or corporate bank transfer. Billing: prepaid; unused balance is refundable per the <a class='underline text-emerald-300' href='/refund'>Refund &amp; Balance Policy</a>."],
+      ["Receive key + base URL", "Delivery: API key delivered immediately after payment. You also get a base URL and the model ids for your channel. Keep them like passwords."],
       ["Call the API", "Point your OpenAI-compatible client at the base URL. See <a class='underline text-emerald-300' href='/docs/openai-compatible'>OpenAI-compatible setup</a>."],
       ["Monitor usage", "Usage is deducted from your prepaid balance. Ask for a usage statement by key and model anytime."],
     ].map(([t,d],i)=>`<li class="rounded-2xl border border-white/10 bg-white/[0.02] p-6"><div class="font-mono text-sm text-emerald-400">0${i+1}</div><h2 class="mt-2 text-lg font-semibold text-white">${t}</h2><p class="mt-2 text-sm text-slate-400 leading-relaxed">${d}</p></li>`).join("")}
@@ -682,7 +688,7 @@ export function docsVerify() {
     <li><strong class="text-white">Ramp to your real peak TPM/RPM</strong> for 30–60 minutes. Record error rates and latency.</li>
     <li><strong class="text-white">Reconcile the bill</strong> against tokens reported at your contracted rate.</li>
   </ol>
-  <p class="mt-8 text-sm text-slate-400">Limited test credit is available for qualified business buyers so you can run this before a large top-up. Ask for it on the <a class="underline text-emerald-300" href="/contact">quote form</a>.</p>
+  <p class="mt-8 text-sm text-slate-400">Testing: about $10 test credit available for official-relay keys only; no trial for official keys. Ask for it on the <a class="underline text-emerald-300" href="/contact">quote form</a>.</p>
 </section>
 ${ctaBlock()}`;
 }
@@ -690,15 +696,15 @@ ${ctaBlock()}`;
 export function enterprise() {
   return `
 <section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
-  ${sectionHead("Enterprise", "API capacity for teams that buy in volume", "Written quotes, prepaid USDT or corporate bank transfer, contracted TPM/RPM per model, and every channel labelled by supply type.", "h1")}
+  ${sectionHead("Enterprise", "API capacity for teams that buy in volume", "Written quotes, prepaid USDT or corporate bank transfer, account tiers T3–T6, and every channel labelled by supply type. No minimum order; TokenDesk serves business (B2B) customers only.", "h1")}
   <div class="mt-12 grid gap-5 md:grid-cols-3">
     ${[
-      ["Named channels", "Azure and OpenAI official relay, official key and (for OpenAI) pool; Claude AWS Bedrock, enterprise-subscription and ccmax official relays; Gemini Google Cloud relay — each with a published % of official list price."],
-      ["Contracted capacity", "TPM/RPM per model agreed in writing. We do not advertise “no limits”; upstream limits still apply."],
-      ["Finance-friendly payment", "USDT or company-to-company bank transfer. Invoices available (6% tax on GPT/Claude/Gemini)."],
+      ["Named channels", "Azure and OpenAI official relay, official key and (for OpenAI) pool; Claude AWS Bedrock, enterprise-subscription and ccmax official relays; Gemini Google Cloud relay — each with a published % of official list price. Prices are quoted per model and supply type."],
+      ["Limits and tiers", "No TPM limit and no region limit on TokenDesk's side; account tiers T3–T6; contracts and bill reconciliation available."],
+      ["Finance-friendly payment", "Payment: USDT or corporate bank transfer. Billing: prepaid; unused balance is refundable."],
       ["Reseller-ready", "Separate keys per project or end customer, with per-key spend caps on request."],
-      ["Test before you scale", `Limited test credit for qualified business buyers — <a class="underline text-emerald-300" href="/contact#test-credit">request it with your quote</a>.`],
-      ["Independent supplier", "Not affiliated with or authorized by OpenAI, Anthropic, Google, Microsoft or AWS."],
+      ["Test before you scale", `Testing: about $10 test credit available for official-relay keys only; no trial for official keys. <a class="underline text-emerald-300" href="/contact#test-credit">Request it with your quote</a>.`],
+      ["B2B only", "No minimum order; TokenDesk serves business (B2B) customers only."],
     ].map(([t,d])=>`<div class="rounded-2xl border border-white/10 bg-white/[0.02] p-6"><h2 class="font-semibold text-white">${t}</h2><p class="mt-2 text-sm text-slate-400 leading-relaxed">${d}</p></div>`).join("")}
   </div>
   <div class="mt-14 grid gap-8 lg:grid-cols-2 items-start">
@@ -707,8 +713,8 @@ export function enterprise() {
       <ul class="mt-4 space-y-2 text-sm text-slate-400">
         <li class="flex gap-2"><span class="text-emerald-400">✓</span>Channel and supply type per model family</li>
         <li class="flex gap-2"><span class="text-emerald-400">✓</span>Rate as % of official list (and worked $ / 1M where we have verified list prices)</li>
-        <li class="flex gap-2"><span class="text-emerald-400">✓</span>Contracted TPM/RPM per model</li>
-        <li class="flex gap-2"><span class="text-emerald-400">✓</span>Minimum top-up, USDT network or bank details</li>
+        <li class="flex gap-2"><span class="text-emerald-400">✓</span>Account tiers T3–T6; contracts and bill reconciliation available</li>
+        <li class="flex gap-2"><span class="text-emerald-400">✓</span>USDT network or bank details</li>
         <li class="flex gap-2"><span class="text-emerald-400">✓</span>Refund rule for unused balance</li>
       </ul>
     </div>
@@ -723,27 +729,27 @@ ${ctaBlock()}`;
 }
 
 export const RESELLERS_FAQS = [
-  ["Who is TokenDesk?", `${BRAND} is an independent prepaid API supplier for businesses and resellers. We sell labelled GPT, Claude, Gemini and Chinese-model channels. We are not affiliated with, endorsed by, or authorized by OpenAI, Anthropic, Google, Microsoft or AWS.`],
-  ["Does TokenDesk offer wholesale API credits?", `Yes. Volume is quoted to your monthly spend and peak TPM/RPM — there is no public tier table. Prepaid balances are the product; see <a class="underline text-emerald-300" href="/bulk-api-credits">bulk API credits</a> and <a class="underline text-emerald-300" href="/wholesale">wholesale</a>. Contact us for current wholesale terms.`],
-  ["How does the reseller program work?", `Request a quote as a reseller or platform. You can ask for separate keys per end customer or project, with per-key spend caps where needed, and usage statements by key and model. TokenDesk’s relationship is with you; you remain responsible for your own customer agreements. Buying from us does not grant OpenAI, Anthropic or Google resale rights.`],
-  ["What is the minimum order amount?", `The site does not publish a fixed minimum order amount. The minimum top-up is confirmed on your written quote. Contact us for the current figure. Small $20 test packs check out online without a bulk quote.`],
-  ["What payment methods are supported?", `Small test packs, the price sheet, and onboarding support immediate online checkout. Bulk prepaid balances support USDT or corporate bank transfer. USDT networks and bank details are issued on the quote only. Invoices for GPT, Claude and Gemini add 6% tax.`],
-  ["How are prices calculated?", `Each labelled channel is a fixed percentage of the model maker’s official list price and follows official price changes. GPT examples: Azure official relay 40%, Azure official key 60%, OpenAI official relay 68%, OpenAI official key 70%, OpenAI pool 10%. Full tables: <a class="underline text-emerald-300" href="/pricing">/pricing</a>. Contact us for current volume terms.`],
+  ["Who is TokenDesk?", `${BRAND} is a prepaid API supplier for businesses and resellers. We sell labelled GPT, Claude, Gemini and Chinese-model channels. No minimum order; TokenDesk serves business (B2B) customers only.`],
+  ["Does TokenDesk offer wholesale API credits?", `Yes. Volume is quoted per model and supply type. Prepaid balances are the product; see <a class="underline text-emerald-300" href="/bulk-api-credits">bulk API credits</a> and <a class="underline text-emerald-300" href="/wholesale">wholesale</a>. No TPM limit and no region limit on TokenDesk's side; account tiers T3–T6; contracts and bill reconciliation available.`],
+  ["How does the reseller program work?", `Request a quote as a reseller or platform. You can ask for separate keys per end customer or project, with per-key spend caps where needed, and usage statements by key and model. TokenDesk’s relationship is with you; you remain responsible for your own customer agreements.`],
+  ["What is the minimum order amount?", `No minimum order; TokenDesk serves business (B2B) customers only.`],
+  ["What payment methods are supported?", `Payment: USDT or corporate bank transfer. Small test packs, the price sheet, and onboarding also support immediate online checkout.`],
+  ["How are prices calculated?", `Prices are quoted per model and supply type. Each labelled channel is a fixed percentage of the model maker’s official list price and follows official price changes. GPT examples: Azure official relay 40%, Azure official key 60%, OpenAI official relay 68%, OpenAI official key 70%, OpenAI pool 10%. Full tables: <a class="underline text-emerald-300" href="/pricing">/pricing</a>.`],
   ["How can businesses contact TokenDesk?", `Use the <a class="underline text-emerald-300" href="/contact">quote form</a>, email <a class="underline text-emerald-300" href="mailto:${CONTACT.email}">${CONTACT.email}</a>, or message <a class="underline text-emerald-300" href="${CONTACT.xUrl}" target="_blank" rel="noopener">@${CONTACT.xHandle}</a> on X.`],
-  ["What is the delivery process?", `Quote → written terms (channel, rate, contracted TPM/RPM, minimum top-up) → prepay → key and base URL. The $20 price sheet is emailed within 1 day after payment; the $20 test pack issues an access code after payment. Bulk key timing is confirmed on the quote — contact us for current delivery details.`],
+  ["What is the delivery process?", `Delivery: API key delivered immediately after payment. Billing: prepaid; unused balance is refundable.`],
+  ...BUYER_FAQS.filter(([q]) => ![
+    "What payment methods are supported?",
+    "How does billing work?",
+  ].includes(q)),
 ];
 
 export function resellers() {
-  const faqHtml = RESELLERS_FAQS.map(([q, a]) => `
-    <details class="group rounded-xl border border-white/10 bg-white/[0.02] px-5 py-4 open:bg-white/[0.04]">
-      <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-white">${q}<span class="text-slate-500 transition group-open:rotate-45 text-xl leading-none">+</span></summary>
-      <p class="mt-3 text-sm text-slate-400 leading-relaxed">${a}</p>
-    </details>`).join("");
+  const faqHtml = faqDetailsHtml(RESELLERS_FAQS);
   return `
 <section class="mx-auto max-w-3xl px-5 pt-16 md:pt-24">
-  ${sectionHead("Resellers", "OpenAI API Reseller and Wholesale Solutions", `${BRAND} is an independent prepaid API supplier for businesses, platforms and resellers. Small packs check out online; bulk balances use USDT or corporate bank transfer. Minimum top-up and USDT network are confirmed on the written quote. We are not affiliated with OpenAI, Anthropic, Google, Microsoft or AWS.`, "h1")}
+  ${sectionHead("Resellers", "OpenAI API Reseller and Wholesale Solutions", `${BRAND} is a prepaid API supplier for businesses, platforms and resellers. No minimum order; TokenDesk serves business (B2B) customers only. Payment: USDT or corporate bank transfer. Delivery: API key delivered immediately after payment.`, "h1")}
   <div class="mt-8 flex flex-wrap gap-3"><a href="/contact" class="btn-primary">Request a reseller quote →</a><a href="/pricing" class="btn-ghost">Channel rates</a></div>
-  <p class="mt-5 text-xs text-slate-500">Independent supplier — not affiliated with or authorized by OpenAI, Anthropic, Google, Microsoft or AWS. Product names describe compatibility and supply only.</p>
+  <p class="mt-5 text-xs text-slate-500">Prices are quoted per model and supply type. Testing: about $10 test credit available for official-relay keys only; no trial for official keys.</p>
   <nav class="mt-8 flex flex-wrap gap-2 text-sm" aria-label="Buying cluster">
     <a class="chip" href="/openai-api-reseller">OpenAI API reseller</a>
     <a class="chip" href="/openai-api-wholesale">OpenAI API wholesale</a>
@@ -755,17 +761,18 @@ export function resellers() {
   </nav>
 </section>
 ${selfServeCheckoutBlock()}
+${keyFactsBlock({ compact: true })}
 <section class="mx-auto max-w-3xl px-5 pt-10">
   <div class="space-y-6 text-slate-400 leading-relaxed">
-    <p>You can request <strong class="text-slate-200">separate keys per end customer or project</strong>, with per-key spend caps where needed. Usage statements can be exported by key and model so you can bill your own customers.</p>
+    <p>You can request <strong class="text-slate-200">separate keys per end customer or project</strong>, with per-key spend caps where needed. Usage statements can be exported by key and model so you can bill your own customers. Contracts and bill reconciliation are available.</p>
     <p>Supply type stays labelled: Gemini is <strong class="text-slate-200">official relay</strong>; GPT includes Azure and OpenAI official relay, official key, and an OpenAI <strong class="text-slate-200">pool</strong>; Claude includes AWS Bedrock, Anthropic enterprise-subscription and ccmax official relays. Chinese-model channels are listed on <a class="underline text-emerald-300" href="/chinese-models">/chinese-models</a> with their own supply types.</p>
-    <p>Small test packs, the price sheet, and onboarding support immediate online checkout. Bulk prepaid balances support USDT or corporate bank transfer. You are responsible for your own customer agreements; TokenDesk's relationship is with you. Buying from us does not grant you OpenAI, Anthropic or Google resale rights — see the footer disclaimer and <a class="underline text-emerald-300" href="/terms">Terms</a>.</p>
+    <p>Payment: USDT or corporate bank transfer. Billing: prepaid; unused balance is refundable. You are responsible for your own customer agreements; TokenDesk's relationship is with you. See <a class="underline text-emerald-300" href="/terms">Terms</a>.</p>
     <h2 class="text-xl font-semibold text-white pt-4">What to include in a reseller quote</h2>
     <ul class="list-disc pl-6 space-y-2 text-sm">
       <li>Expected number of end-customer keys</li>
-      <li>Model mix and peak TPM/RPM across all keys</li>
+      <li>Model mix and supply type across all keys</li>
       <li>Whether you need per-key hard caps</li>
-      <li>Payment method and invoice needs</li>
+      <li>Payment method: USDT or corporate bank transfer</li>
     </ul>
     <h2 class="text-xl font-semibold text-white pt-4">Related buying pages</h2>
     <ul class="list-disc pl-6 space-y-2 text-sm">

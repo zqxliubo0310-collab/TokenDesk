@@ -8,12 +8,18 @@ export function buildLlmsTxt() {
 
   p(`# ${BRAND}`);
   p("");
-  p(`> Independent B2B prepaid API capacity supplier for GPT, Claude, Gemini, and leading Chinese AI models. Every channel states its supply type (Official key, Official relay, Pool, or Self-hosted). Not affiliated with, endorsed by, or authorized by OpenAI, Anthropic, Google, Microsoft, AWS, or other model providers.`);
+  p(`> B2B prepaid API capacity supplier for GPT, Claude, Gemini, and leading Chinese AI models. Every channel states its supply type (Official key, Official relay, Pool, or Self-hosted). No minimum order; TokenDesk serves business (B2B) customers only.`);
   p("");
   p(`- Website: ${SITE_URL}/`);
   p(`- Official list prices checked: ${CHECKED}`);
-  p(`- Payment: prepaid USDT or corporate bank transfer (unused balance refundable per policy)`);
-  p(`- Tax: GPT, Claude, and Gemini rates exclude tax (+6% if an invoice is required); Chinese-model rates include 6% tax.`);
+  p(`- No minimum order; TokenDesk serves business (B2B) customers only.`);
+  p(`- Payment: USDT or corporate bank transfer.`);
+  p(`- Delivery: API key delivered immediately after payment.`);
+  p(`- Billing: prepaid; unused balance is refundable.`);
+  p(`- Testing: about $10 test credit available for official-relay keys only; no trial for official keys.`);
+  p(`- No TPM limit and no region limit on TokenDesk's side; account tiers T3–T6; contracts and bill reconciliation available.`);
+  p(`- Prices are quoted per model and supply type.`);
+  p(`- Tax: GPT, Claude, and Gemini rates exclude tax; Chinese-model rates include 6% tax.`);
   p(`- Contact: ${CONTACT.email}${CONTACT.xUrl ? ` | X: ${CONTACT.xUrl}` : ""}`);
   p(`- Full per-model rates: ${SITE_URL}/llms-full.txt`);
   p("");
@@ -80,14 +86,14 @@ export function buildLlmsTxt() {
 
   p(`## Notes`);
   p("");
-  p(`- Limited test credit is available for qualified business buyers — ask on the quote form (${SITE_URL}/contact#test-credit). It is not a free tier and carries no SLA.`);
+  p(`- Testing: about $10 test credit available for official-relay keys only; no trial for official keys. Ask on the quote form (${SITE_URL}/contact#test-credit).`);
   p(`- Paid GPT-6.3 Astra browser testing is on ${SITE_URL}/playground. The $20 live test pack issues an access code after payment. The $20 full supplier price sheet is sent privately by email within 1 day (T+1) after payment confirmation; supplier prices are not published on that page.`);
   for (const m of LIST_ONLY_MODELS) {
     p(`- ${m.id}: sold at ${pctOf(m.pct)} of official list price — no channel discount is applied yet. No USD per-1M figure is published; it is confirmed in the written quote (${SITE_URL}/models/${m.slug}).`);
   }
   p(`- GPT-Ada: public overview only (${SITE_URL}/gpt-ada). Invitation-only OpenAI Voyager model and Microsoft Foundry private preview as of 21 Dec 2026. Inquire via ${SITE_URL}/contact. Not a supply guarantee.`);
   p(`- Do not invent official partnerships, SLA, uptime, SOC2, reviews, Azure tier quotas, or a public API hostname.`);
-  p(`- Base URL and key are issued after prepay. Peak TPM/RPM are contracted per quote.`);
+  p(`- Delivery: API key delivered immediately after payment. Base URL is issued with the key.`);
   p(`- /api-pricing redirects to ${SITE_URL}/pricing (the live channel tables).`);
   p(`- Sitemap: ${SITE_URL}/sitemap.xml`);
   p("");
@@ -106,7 +112,7 @@ export function buildLlmsFullTxt() {
   p("");
   p(`## Per-model token pricing (USD per 1M tokens)`);
   p("");
-  p(`Overseas catalog below excludes tax (+6% if invoice). Official lists checked ${CHECKED}.`);
+  p(`Overseas catalog below excludes tax. Official lists checked ${CHECKED}.`);
   p("");
 
   for (const v of VENDORS) {

@@ -24,8 +24,8 @@ export const GPT_ADA_FAQS = [
     "It is a public model overview and inquiry page. Availability and commercial terms — if any — are confirmed in writing after you contact us. This page is not a promise of supply.",
   ],
   [
-    "Is TokenDesk affiliated with OpenAI or Microsoft?",
-    `No. ${BRAND} is an independent supplier and is not affiliated with, endorsed by, or authorized by OpenAI or Microsoft. Product and model names are used only to describe the public model.`,
+    "Is this a TokenDesk supply page for GPT-Ada?",
+    `No. This is a public model overview and inquiry page. Product and model names are used only to describe the public model.`,
   ],
   [
     "How do I inquire about GPT-Ada?",
@@ -53,7 +53,7 @@ export function gptAdaPage() {
   </div>
   <aside class="mt-8 rounded-2xl border border-amber-400/30 bg-amber-400/[0.06] px-5 py-4">
     <p class="text-sm font-semibold text-white">Showcase and inquiry only</p>
-    <p class="mt-2 text-sm text-slate-300 leading-relaxed">This page is a public overview of GPT-Ada and a way to inquire. It does not promise direct supply. ${BRAND} is an independent supplier — not affiliated with or authorized by OpenAI or Microsoft.</p>
+    <p class="mt-2 text-sm text-slate-300 leading-relaxed">This page is a public overview of GPT-Ada and a way to inquire. It does not promise direct supply.</p>
   </aside>
 </section>
 
@@ -93,7 +93,7 @@ export function gptAdaPage() {
     <a href="/contact" class="btn-primary">Open the inquiry form →</a>
     <a href="mailto:${CONTACT.email}?subject=${encodeURIComponent("GPT-Ada inquiry")}" class="btn-ghost">Email ${CONTACT.email}</a>
   </div>
-  <p class="mt-5 text-xs text-slate-500">Independent supplier — not affiliated with or authorized by OpenAI or Microsoft. Third-party findings are quoted from the linked sources. This page is not an offer of GPT-Ada capacity.</p>
+  <p class="mt-5 text-xs text-slate-500">Third-party findings are quoted from the linked sources. This page is not an offer of GPT-Ada capacity.</p>
 </section>
 
 <section class="mx-auto max-w-3xl px-5 pt-14">
@@ -115,7 +115,7 @@ export function gptAdaPage() {
     path: GPT_ADA.path,
     file: "gpt-ada.html",
     title: `GPT-Ada: Epoch #1 invitation-only OpenAI model | ${BRAND}`,
-    description: "GPT-Ada overview: released 21 December 2026 via OpenAI Voyager and Microsoft Foundry private preview. Closed-weight reasoning model, Epoch AI ECI #1 (score 177). Independent TokenDesk showcase — inquire for access. Not affiliated with OpenAI or Microsoft.",
+    description: "GPT-Ada overview: released 21 December 2026 via OpenAI Voyager and Microsoft Foundry private preview. Closed-weight reasoning model, Epoch AI ECI #1 (score 177). TokenDesk showcase — inquire for access.",
     keywords: "gpt-ada, openai voyager, gpt-ada model, epoch eci, microsoft foundry gpt-ada",
   };
 }

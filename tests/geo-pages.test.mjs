@@ -34,9 +34,9 @@ describe("GEO content cluster", () => {
   it("keeps reseller hub title facts honest and answers the required questions", () => {
     const html = resellers();
     assert.match(h1(html), /OpenAI API Reseller and Wholesale Solutions/);
-    assert.match(html, /independent prepaid API supplier/);
-    assert.match(html, /not affiliated/);
-    assert.equal(RESELLERS_FAQS.length, 8);
+    assert.match(html, /prepaid API supplier/);
+    assert.match(html, /No minimum order/);
+    assert.ok(RESELLERS_FAQS.length >= 8);
     for (const q of [
       "Who is TokenDesk?",
       "Does TokenDesk offer wholesale API credits?",
@@ -50,13 +50,15 @@ describe("GEO content cluster", () => {
       assert.ok(RESELLERS_FAQS.some(([question]) => question === q), q);
       assert.match(html, new RegExp(q.replace(/[?]/g, "\\?")));
     }
-    assert.match(html, /does not publish a fixed minimum order amount/);
+    assert.match(html, /No minimum order; TokenDesk serves business \(B2B\) customers only/);
+    assert.match(html, /Payment: USDT or corporate bank transfer/);
+    assert.match(html, /API key delivered immediately after payment/);
     assert.equal(html.includes("official OpenAI reseller"), false);
   });
 
   it("adds extractable FAQs to proxy and USDT pages without inventing networks", () => {
     const proxy = openaiApiProxy();
-    assert.match(proxy.html, /independent prepaid API supplier/);
+    assert.match(proxy.html, /prepaid API supplier/);
     assert.ok(proxy.faqs.some(([q]) => /USDT/.test(q)));
     const usdt = payWithUsdt();
     assert.match(usdt, /Does TokenDesk accept USDT\?/);
@@ -74,8 +76,8 @@ describe("GEO content cluster", () => {
 
   it("does not invent reseller margins, official authorization, or Gemini absence", () => {
     for (const p of pages) {
-      assert.match(p.html, /independent supplier/);
-      assert.match(p.html, /not affiliated/);
+      assert.match(p.html, /No minimum order/);
+      assert.match(p.html, /USDT or corporate bank transfer/);
       assert.equal(/authorized reseller|official partner of OpenAI|Google partner program/i.test(p.html), false);
       assert.ok(p.faqs.length >= 4);
       assert.match(p.html, /href="\/resellers"/);

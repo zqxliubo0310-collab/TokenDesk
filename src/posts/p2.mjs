@@ -8,7 +8,7 @@ export default {
 
 
 <div class="not-prose my-8 rounded-2xl border border-emerald-400/30 bg-emerald-400/10 p-5 md:p-6">
-<p class="m-0 text-sm md:text-base text-slate-200 leading-relaxed"><strong class="text-white">Don't want to grind OpenAI tiers from Build upward?</strong> Azure official relay channels can contract T3–T6-style TPM (about 4M–15M default reference for <code class="rounded bg-black/30 px-1.5 py-0.5 font-mono text-emerald-200">gpt-5.5</code>) at <strong class="text-emerald-300">40% of list</strong> — supply labelled in writing. <a class="text-emerald-300 underline underline-offset-2 hover:text-emerald-200" href="/#tiers">See Azure tier capacity</a> · <a class="text-emerald-300 underline underline-offset-2 hover:text-emerald-200" href="/models/gpt-5-6-sol">gpt-5.6-sol pricing</a> · <a class="text-emerald-300 underline underline-offset-2 hover:text-emerald-200" href="/contact">Get a quote</a>.</p>
+<p class="m-0 text-sm md:text-base text-slate-200 leading-relaxed"><strong class="text-white">Don't want to grind OpenAI tiers from Build upward?</strong> TokenDesk has no TPM limit on its side; account tiers T3–T6. Compare labelled channel rates on <a class="text-emerald-300 underline underline-offset-2 hover:text-emerald-200" href="/pricing">pricing</a>, or buy a prepaid balance on <a class="text-emerald-300 underline underline-offset-2 hover:text-emerald-200" href="/bulk-api-credits">bulk API credits</a>. <a class="text-emerald-300 underline underline-offset-2 hover:text-emerald-200" href="/#tiers">See account tiers T3–T6</a> · <a class="text-emerald-300 underline underline-offset-2 hover:text-emerald-200" href="/contact">Get a quote</a>.</p>
 </div>
 
 
@@ -66,7 +66,7 @@ export default {
 <p>Newer models start lower: at Tier 1, <code>gpt-6.2-sol</code> has a default Global Standard quota of 250 RPM and 250,000 TPM. You can request more quota in the Foundry portal, but Microsoft states that a request does not guarantee approval and that priority goes to customers actively using their existing quota.</p>
 
 
-<p class="not-prose rounded-xl border border-white/10 bg-white/[0.03] p-4 text-sm text-slate-300 leading-relaxed">Need contracted TPM in the T3–T6 band without waiting on spend tiers? Our Azure official relay is priced at 40% of list with supply type stated on the quote. <a class="text-emerald-300 underline hover:text-emerald-200" href="/#tiers">Azure tier section</a> · <a class="text-emerald-300 underline hover:text-emerald-200" href="/contact">Request a quote</a> with your peak TPM.</p>
+<p class="not-prose rounded-xl border border-white/10 bg-white/[0.03] p-4 text-sm text-slate-300 leading-relaxed">Need T3–T6 account tiers without waiting on OpenAI spend tiers? TokenDesk has no TPM limit on its side. See <a class="text-emerald-300 underline hover:text-emerald-200" href="/pricing">pricing</a> for quoted rates and <a class="text-emerald-300 underline hover:text-emerald-200" href="/bulk-api-credits">bulk API credits</a> for prepaid wholesale balances. <a class="text-emerald-300 underline hover:text-emerald-200" href="/#tiers">Account tiers</a> · <a class="text-emerald-300 underline hover:text-emerald-200" href="/contact">Request a quote</a>.</p>
 
 
 <h2>Reading your limits at runtime</h2>
@@ -84,7 +84,7 @@ export default {
 </ol>
 
 
-<p class="not-prose rounded-xl border border-white/10 bg-white/[0.03] p-4 text-sm text-slate-300 leading-relaxed">If 429s persist after backoff and right-sizing, the bottleneck is usually the tier ceiling — not your client. Skip the grind: <a class="text-emerald-300 underline hover:text-emerald-200" href="/contact">ask for a written TPM/RPM quote</a> on Azure official relay (from 40% of list) or compare channels on <a class="text-emerald-300 underline hover:text-emerald-200" href="/#tiers">/#tiers</a>.</p>
+<p class="not-prose rounded-xl border border-white/10 bg-white/[0.03] p-4 text-sm text-slate-300 leading-relaxed">If 429s persist after backoff and right-sizing, the bottleneck is usually the upstream tier ceiling — not your client. Compare TokenDesk rates on <a class="text-emerald-300 underline hover:text-emerald-200" href="/pricing">/pricing</a> or top up <a class="text-emerald-300 underline hover:text-emerald-200" href="/bulk-api-credits">bulk / wholesale credits</a>. Account tiers T3–T6 are listed on <a class="text-emerald-300 underline hover:text-emerald-200" href="/#tiers">/#tiers</a>.</p>
 
 
 <h2>Planning capacity: a quick method</h2>
@@ -99,6 +99,6 @@ export default {
 <p>Repeat the calculation for each platform you route to. If the total exceeds what your current tiers allow, you can wait for tiers to rise, request more quota, or add capacity through another platform or supplier.</p>
 
 <h2>When a supplier makes sense</h2>
-<p>Climbing tiers takes time and spend. Suppliers that operate many upstream accounts can offer higher throughput from day one — but ask for the <strong>contracted TPM/RPM per model in writing</strong>, and be wary of anyone promising “no limits”: every upstream platform has them. Our <a href="/pricing">pricing page</a> lists GPT official relay from 40% of the official list price (Azure official key 60%; OpenAI official relay 68%; OpenAI official key 70%; OpenAI pool 10%), with the supply type stated, and our <a href="/#tiers">Azure tier section</a> explains what tier-based capacity looks like. <a href="/contact">Request a quote</a> with your peak TPM and we will tell you what we can contract.</p>
+<p>Climbing OpenAI tiers takes time and spend. Every upstream platform still has its own limits. TokenDesk has no TPM limit and no region limit on its side; account tiers T3–T6; contracts and bill reconciliation available. Our <a href="/pricing">pricing page</a> lists GPT official relay from 40% of the official list price (Azure official key 60%; OpenAI official relay 68%; OpenAI official key 70%; OpenAI pool 10%), with the supply type stated. For prepaid volume, see <a href="/bulk-api-credits">bulk API credits</a> and <a href="/wholesale">wholesale</a>. <a href="/contact">Request a quote</a> with your models and supply type.</p>
 `,
 };
