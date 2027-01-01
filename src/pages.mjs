@@ -550,6 +550,29 @@ export function blogIndex(posts) {
 <section class="mx-auto max-w-4xl px-5 pt-16 md:pt-24">
   ${sectionHead("Blog", "Guides for API buyers", "Practical, sourced guides on API pricing, rate limits and supply types.", "h1")}
   <div class="mt-6 flex flex-wrap gap-3"><a href="/pricing" class="btn-primary text-sm">See live pricing →</a><a href="/contact" class="btn-ghost text-sm">Get a quote</a></div>
+  <div class="mt-12">
+    <h2 id="guides" class="text-xl font-semibold text-white">Guides</h2>
+    <p class="mt-2 text-sm text-slate-400">Keyword guides on relays, buying, rate limits, Azure quotas, and editor setup.</p>
+    <ul class="mt-4 grid gap-2 sm:grid-cols-2 text-sm">${[
+      ["/openai-compatible-api-relay", "OpenAI-compatible API relay"],
+      ["/openai-compatible-api-wholesale-supplier", "OpenAI-compatible wholesale supplier"],
+      ["/cheap-openai-api", "Cheap OpenAI API"],
+      ["/buy-ai-api-tokens", "Buy AI API tokens"],
+      ["/resell-ai-api", "Resell AI API access"],
+      ["/openai-api-alternative-pricing", "OpenAI API alternative pricing"],
+      ["/azure-openai-quota", "Azure OpenAI quota"],
+      ["/azure-openai-rate-limits", "Azure OpenAI rate limits"],
+      ["/azure-openai-s0-pricing-tier", "Azure OpenAI S0 pricing tier"],
+      ["/openai-api-rate-limits", "OpenAI API rate limits"],
+      ["/openai-api-usage-tiers", "OpenAI API usage tiers"],
+      ["/openai-scale-tier-priority", "OpenAI Scale Tier and priority"],
+      ["/tpm-rate-limit", "TPM rate limit"],
+      ["/ai-api-budget-limits", "AI API budget limits"],
+      ["/openai-api-usage-tracking", "OpenAI API usage tracking"],
+      ["/cursor-openai-compatible-api", "Cursor OpenAI-compatible API"],
+      ["/models/gpt-5-6-sol", "GPT-5.6 Sol API pricing"],
+    ].map(([href, label]) => `<li><a class="text-emerald-300 hover:text-emerald-200" href="${href}">${label}</a></li>`).join("")}</ul>
+  </div>
   <div class="mt-10 space-y-5">${posts.map((p) => `
     <a href="/blog/${p.slug}" class="block rounded-2xl border border-white/10 bg-white/[0.02] p-6 hover:border-emerald-400/40 transition">
       <div class="text-xs text-slate-500">${p.date} · ${p.minutes} min read</div>

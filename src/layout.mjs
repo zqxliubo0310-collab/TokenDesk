@@ -169,6 +169,7 @@ ${body}
         <li><a class="text-slate-300 hover:text-white" href="/about">About</a></li>
         <li><a class="text-slate-300 hover:text-white" href="/zh">中文</a></li>
         <li><a class="text-slate-300 hover:text-white" href="/blog">Blog</a></li>
+        <li><a class="text-slate-300 hover:text-white" href="/blog#guides">Guides</a></li>
         <li><a class="text-slate-300 hover:text-white" href="/faq">FAQ</a></li>
         <li><a class="text-slate-300 hover:text-white" href="/contact">Get a quote</a></li>
       </ul>
