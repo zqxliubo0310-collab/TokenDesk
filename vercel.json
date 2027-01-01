@@ -80,6 +80,11 @@
       "statusCode": 301
     },
     {
+      "source": "/zh",
+      "destination": "/zh-CN",
+      "statusCode": 301
+    },
+    {
       "source": "/gpt-6-2-astra-api-pricing",
       "destination": "/models/gpt-6-2-astra",
       "statusCode": 308

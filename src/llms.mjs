@@ -51,7 +51,7 @@ export function buildLlmsTxt() {
     ["Pay with USDT", "/pay-with-usdt"],
     ["Pay by bank transfer", "/pay-with-bank-transfer"],
     ["Supply types", "/compare/supply-types"],
-    ["Chinese landing", "/zh"],
+    ["Chinese landing", "/zh-CN"],
     ["About", "/about"],
     ["FAQ", "/faq"],
   ]) p(`- [${label}](${SITE_URL}${path})`);

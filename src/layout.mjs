@@ -2,6 +2,7 @@ import { BRAND, SITE_URL, CONTACT } from "./data.mjs";
 import { checkoutHydrationScript } from "./checkout.mjs";
 import { NAV_MENUS, footerColumns } from "./ia.mjs";
 import { breadcrumbHtml, breadcrumbLd } from "./breadcrumbs.mjs";
+import { LOCALES, UI, localizedPath } from "./i18n.mjs";
 
 export const DISCLAIMER = `No minimum order; ${BRAND} serves business (B2B) customers only. Payment: USDT or corporate bank transfer. Billing: prepaid; unused balance is refundable. Product and model names are trademarks of their respective owners and are used only to describe compatibility and supply.`;
 
@@ -57,12 +58,15 @@ function articleQuoteCta() {
 <script>(function(){try{if(sessionStorage.getItem('td_hide_article_cta')==='1'){var el=document.getElementById('article-quote-cta'); if(el)el.remove(); document.documentElement.classList.remove('has-article-cta');}else{document.documentElement.classList.add('has-article-cta');}}catch(e){document.documentElement.classList.add('has-article-cta');}})();</script>`;
 }
 
-export function page({ title, description, keywords = "", path, body, type = "website", jsonld = null, lang = "en", altUrls = null }) {
-  const url = SITE_URL + (path === "/" ? "/" : path);
+export function page({ title, description, keywords = "", path, body, type = "website", jsonld = null, lang = "en", altUrls = null, locale = "en" }) {
+  const localePath = localizedPath(path, locale);
+  const url = SITE_URL + (localePath === "/" ? "/" : localePath);
+  const ui = UI[locale] || UI.en;
   const articleCtaHtml = type === "article" ? articleQuoteCta() : "";
   const crumbs = breadcrumbHtml(path, title);
   const crumbLd = breadcrumbLd(path, title);
-  const ogLocale = String(lang).toLowerCase().startsWith("zh") ? "zh_CN" : "en_US";
+  const localeMeta = LOCALES.find((l) => l.id === locale) || LOCALES[0];
+  const ogLocale = localeMeta.og;
 
   const desktopNav = NAV_MENUS.map((menu) => {
     if (menu.href) {
@@ -102,7 +106,7 @@ export function page({ title, description, keywords = "", path, body, type = "we
   }).replace(/</g, "\\u003c")}</script>`;
 
   return `<!doctype html>
-<html lang="${lang}" class="scroll-smooth">
+<html lang="${localeMeta.htmlLang}" class="scroll-smooth">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -153,23 +157,27 @@ ${schemaScript}
     <div class="hidden lg:flex items-center gap-3 min-w-0 flex-1">
       <label class="relative min-w-0 flex-1 max-w-xs">
         <span class="sr-only">Search models and docs</span>
-        <input id="site-search" type="search" placeholder="Search models or docs" class="input py-2 text-sm" autocomplete="off" aria-autocomplete="list" aria-controls="site-search-results">
+        <input id="site-search" type="search" placeholder="${ui.search}" class="input py-2 text-sm" autocomplete="off" aria-autocomplete="list" aria-controls="site-search-results">
         <div id="site-search-results" class="absolute left-0 right-0 top-full z-50 mt-1 hidden max-h-72 overflow-auto rounded-xl border border-white/10 bg-[#0b1120] p-2 shadow-xl"></div>
       </label>
       <nav class="flex items-center gap-4" aria-label="Primary">${desktopNav}</nav>
     </div>
     <div class="flex items-center gap-2 shrink-0">
-      <button type="button" id="mobile-menu-btn" class="lg:hidden rounded-lg border border-white/15 px-3 py-2 text-sm text-slate-200" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
-      <a href="/contact" class="btn-primary text-sm py-2 px-3 sm:px-4 whitespace-nowrap">Get a quote</a>
+      <details class="relative">
+        <summary class="cursor-pointer list-none rounded-lg border border-white/15 px-2.5 py-2 text-xs text-slate-200">${localeMeta.native}</summary>
+        <div class="absolute right-0 z-50 mt-2 min-w-[10rem] rounded-xl border border-white/10 bg-[#0b1120] p-2">${LOCALES.map((l) => `<a data-lang-switch="1" class="block rounded-lg px-3 py-2 text-sm text-slate-300 hover:bg-white/5" href="${localizedPath(path, l.id)}">${l.native}</a>`).join("")}</div>
+      </details>
+      <button type="button" id="mobile-menu-btn" class="lg:hidden rounded-lg border border-white/15 px-3 py-2 text-sm text-slate-200" aria-expanded="false" aria-controls="mobile-menu">${ui.menu}</button>
+      <a href="${localizedPath("/contact", locale)}" class="btn-primary text-sm py-2 px-3 sm:px-4 whitespace-nowrap">${ui.quote}</a>
     </div>
   </div>
   <div id="mobile-menu" class="lg:hidden hidden border-t border-white/5 px-5 py-3">
     <label class="block mb-3">
       <span class="sr-only">Search models and docs</span>
-      <input id="site-search-mobile" type="search" placeholder="Search models or docs" class="input py-2 text-sm" autocomplete="off">
+      <input id="site-search-mobile" type="search" placeholder="${ui.search}" class="input py-2 text-sm" autocomplete="off">
       <div id="site-search-results-mobile" class="mt-1 hidden max-h-56 overflow-auto rounded-xl border border-white/10 bg-[#0b1120] p-2"></div>
     </label>
-    <nav aria-label="Mobile">${mobileNav}<a href="/contact" class="mt-2 block py-2 text-sm text-emerald-300">Get a quote</a></nav>
+    <nav aria-label="Mobile">${mobileNav}<a href="${localizedPath("/contact", locale)}" class="mt-2 block py-2 text-sm text-emerald-300">${ui.quote}</a></nav>
   </div>
 </header>
 <main>
