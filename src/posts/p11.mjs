@@ -76,7 +76,7 @@ export default {
 </tbody>
 </table>
 </div>
-<p>TokenDesk is an independent supplier — not an Anthropic, AWS or Microsoft partner. Live per-model numbers: <a href="/pricing#claude">Claude pricing</a>, <a href="/models/claude-opus-5">Opus 5</a>, <a href="/models/claude-sonnet-5">Sonnet 5</a>.</p>
+<p>TokenDesk is a B2B prepaid supplier. Live per-model numbers: <a href="/pricing#claude">Claude pricing</a>, <a href="/models/claude-opus-5">Opus 5</a>, <a href="/models/claude-sonnet-5">Sonnet 5</a>.</p>
 <p>Worked stack: Opus session ~$25 at list → Bedrock A → ≈ <strong>$16.25</strong>; same session after caching + Sonnet-heavy routing might be ~$12 at list → Bedrock ≈ <strong>$7.8</strong> or ccmax ≈ <strong>$3.6</strong>. Latency and regional routing differ; put peak concurrent agents in the quote.</p>
 
 <h2>Switching Claude Code with <code>ANTHROPIC_BASE_URL</code></h2>

@@ -13,7 +13,7 @@ const NAV = [
   ["/faq", "FAQ"],
 ];
 
-export const DISCLAIMER = `${BRAND} is an independent supplier. We are not affiliated with, endorsed by, sponsored by, or authorized by OpenAI, Anthropic, Google, Microsoft, Amazon Web Services, or any other model provider. Product and model names are trademarks of their respective owners and are used only to describe compatibility and supply. Buying from ${BRAND} does not give you any partnership, authorization or resale rights from those companies.`;
+export const DISCLAIMER = `No minimum order; ${BRAND} serves business (B2B) customers only. Payment: USDT or corporate bank transfer. Billing: prepaid; unused balance is refundable. Product and model names are trademarks of their respective owners and are used only to describe compatibility and supply.`;
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
@@ -151,7 +151,7 @@ ${body}
   <div class="mx-auto max-w-6xl px-5 py-12 grid gap-10 md:grid-cols-4">
     <div class="md:col-span-2">
       <div class="font-semibold text-white">${BRAND}</div>
-      <p class="mt-3 text-sm text-slate-400 max-w-md">Prepaid API capacity for businesses and resellers: GPT, Claude, Gemini and leading Chinese models, with the supply type stated for every channel. Small test packs, the price sheet, and onboarding support immediate online checkout. Bulk prepaid balances support USDT or corporate bank transfer.</p>
+      <p class="mt-3 text-sm text-slate-400 max-w-md">Prepaid API capacity for businesses and resellers: GPT, Claude, Gemini and leading Chinese models, with the supply type stated for every channel. No minimum order; TokenDesk serves business (B2B) customers only. Payment: USDT or corporate bank transfer.</p>
       <p class="mt-3 text-sm text-slate-400">Contact: <a class="underline hover:text-white" href="mailto:${CONTACT.email}">${CONTACT.email}</a> · <a class="underline hover:text-white" href="${CONTACT.xUrl}" rel="noopener" target="_blank">@${CONTACT.xHandle} on X</a> · <a class="underline hover:text-white" href="/contact">quote form</a></p>
       <p class="mt-3 text-sm text-slate-400">Popular: <a class="underline hover:text-white" href="/openai-api-proxy">OpenAI API proxy</a> · <a class="underline hover:text-white" href="/resellers">Resellers</a> · <a class="underline hover:text-white" href="/openai-api-reseller">OpenAI API reseller</a> · <a class="underline hover:text-white" href="/bulk-api-credits">Bulk API credits</a> · <a class="underline hover:text-white" href="/pay-with-usdt">Pay with USDT</a> · <a class="underline hover:text-white" href="/claude-bedrock-relay">Claude Bedrock relay</a> · <a class="underline hover:text-white" href="/deepseek-v4-api">DeepSeek V4 API</a> · <a class="underline hover:text-white" href="/pricing">pricing</a></p>
     </div>

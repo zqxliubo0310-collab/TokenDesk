@@ -34,14 +34,14 @@ export function openaiApiProxy() {
   const cheapestCn = pctOf(Math.min(...CN_MODELS.filter((m) => m.vendor === "DeepSeek").map((m) => m.pct)));
 
   const faqs = [
-    ["What is TokenDesk’s OpenAI API proxy?", `${BRAND} is an independent prepaid API supplier. The OpenAI API proxy is a labelled relay or pool: you call our gateway with an OpenAI-shaped request, and we forward official-relay traffic to Azure OpenAI or OpenAI. We are not affiliated with OpenAI or Microsoft.`],
+    ["What is TokenDesk’s OpenAI API proxy?", `${BRAND} is a prepaid API supplier for B2B customers. The OpenAI API proxy is a labelled relay or pool: you call our gateway with an OpenAI-shaped request, and we forward official-relay traffic to Azure OpenAI or OpenAI.`],
     ["Is an OpenAI API proxy the same as an OpenAI API key?", `No. An <strong>official key</strong> is issued on the platform; a <strong>relay</strong> forwards through our gateway; a <strong>pool</strong> shares capacity. Every GPT row is labelled.`],
-    ["Are you affiliated with OpenAI or Microsoft?", `No. We are independent, not affiliated with or authorized by OpenAI or Microsoft; buying grants no resale rights.`],
+    ["Is there a minimum order for proxy access?", `No minimum order; ${BRAND} serves business (B2B) customers only.`],
     ["Which GPT channel is cheapest?", `The pool is lowest at ${pctOf(ch(v, "oai-pool").pct)} but the most variable supply type. Relays run ${relayLow}–${relayHigh}, keys ${pctOf(ch(v, "az-key").pct)}–${pctOf(ch(v, "oai-key").pct)}; match channel to risk, not price.`],
     ["Do I have to change my code?", `Usually only the base URL and key; channels speak OpenAI Chat Completions. Examples: <a class="underline text-emerald-300" href="/docs/openai-compatible">OpenAI-compatible setup</a>.`],
-    ["What TPM and RPM will I get?", `Contracted per model in your quote. No unlimited-capacity claims; upstream limits and throttling still apply. See the <a class="underline text-emerald-300" href="/blog/openai-api-rate-limits-usage-tiers">rate-limit guide</a>.`],
+    ["What TPM and RPM will I get?", `No TPM limit and no region limit on TokenDesk's side; account tiers T3–T6; contracts and bill reconciliation available. See the <a class="underline text-emerald-300" href="/blog/openai-api-rate-limits-usage-tiers">rate-limit guide</a>.`],
     ["Does TokenDesk accept USDT for proxy access?", `Yes. Bulk prepaid balances support USDT or corporate bank transfer. Supported USDT networks are confirmed on the written quote — this site does not publish a fixed chain list. See <a class="underline text-emerald-300" href="/pay-with-usdt">/pay-with-usdt</a>.`],
-    ["Can I test the proxy before committing?", `Yes — limited test credit for qualified business buyers. Ask on the <a class="underline text-emerald-300" href="/contact#test-credit">quote form</a>, then run <a class="underline text-emerald-300" href="/verify">verification</a>. Small $20 packs also check out online.`],
+    ["Can I test the proxy before committing?", `Testing: about $10 test credit available for official-relay keys only; no trial for official keys. Ask on the <a class="underline text-emerald-300" href="/contact#test-credit">quote form</a>, then run <a class="underline text-emerald-300" href="/verify">verification</a>.`],
     ["Where can I buy GPT capacity to resell or in bulk?", `Reseller keys: <a class="underline text-emerald-300" href="/resellers">/resellers</a> and <a class="underline text-emerald-300" href="/openai-api-reseller">/openai-api-reseller</a>. Volume GPT purchasing: <a class="underline text-emerald-300" href="/openai-api-wholesale">/openai-api-wholesale</a>. Prepaid credits: <a class="underline text-emerald-300" href="/bulk-api-credits">/bulk-api-credits</a>.`],
   ];
 
@@ -49,7 +49,7 @@ export function openaiApiProxy() {
     ["Key you hold", "Our gateway key", "Platform-issued key", "Our gateway key"],
     ["GPT rate", `${relayLow} – ${relayHigh} of list`, `${pctOf(ch(v, "az-key").pct)} Azure · ${pctOf(ch(v, "oai-key").pct)} OpenAI`, `${pctOf(ch(v, "oai-pool").pct)} of list`],
     ["Variance", "Low to moderate; upstream limits apply", "Closest to the platform itself", "Higher; lowest headline price"],
-    ["Best for", "Production on one prepaid invoice", "Teams that want the platform key", "Cost-sensitive or batch traffic"],
+    ["Best for", "Production on one prepaid balance", "Teams that want the platform key", "Cost-sensitive or batch traffic"],
   ].map(([a, b, c, d]) => `<tr class="border-t border-white/5 align-top"><td class="py-3 pl-4 pr-3 text-white font-medium">${a}</td><td class="px-3 py-3 text-slate-400">${b}</td><td class="px-3 py-3 text-slate-400">${c}</td><td class="px-3 py-3 pr-4 text-slate-400">${d}</td></tr>`).join("");
 
   const steps = [
@@ -61,7 +61,7 @@ export function openaiApiProxy() {
   const html = `<section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
   ${sectionHead("OpenAI API proxy", "An OpenAI API proxy for B2B teams", `${BRAND} is an independent prepaid API supplier for businesses and resellers that need GPT access through a labelled gateway. A relay accepts OpenAI-shaped requests at our base URL and forwards them to Azure OpenAI or OpenAI. You pay a fixed percentage of OpenAI's official list: Azure relay ${relayLow}, Azure key ${pctOf(ch(v, "az-key").pct)}, OpenAI relay ${pctOf(ch(v, "oai").pct)}, OpenAI key ${pctOf(ch(v, "oai-key").pct)}, pool ${pctOf(ch(v, "oai-pool").pct)}. Small packs check out online; bulk balances use USDT or corporate bank transfer.`, "h1")}
   ${secondaryCta("/pricing#gpt", "GPT rates and model prices")}
-  <p class="mt-5 text-xs text-slate-500">Independent supplier — not affiliated with OpenAI or Microsoft.</p>
+  <p class="mt-5 text-xs text-slate-500">No minimum order; TokenDesk serves business (B2B) customers only. Payment: USDT or corporate bank transfer.</p>
   <nav class="mt-6 flex flex-wrap gap-2 text-sm" aria-label="Buying cluster"><a class="chip" href="/resellers">Reseller hub</a><a class="chip" href="/openai-api-reseller">OpenAI API reseller</a><a class="chip" href="/openai-api-wholesale">OpenAI API wholesale</a><a class="chip" href="/bulk-api-credits">Bulk API credits</a><a class="chip" href="/pay-with-usdt">Pay with USDT</a></nav>
 </section>
 ${selfServeCheckoutBlock()}
@@ -155,7 +155,7 @@ export function claudeBedrockRelay() {
     ["Does prompt caching work through the relay?", `Where supported upstream: cache writes cost 1.25×–2× input and hits a lower rate; our percentage applies to whichever rate incurs.`],
     ["Which AWS region will my traffic use?", `Confirmed in your written quote; availability, latency and residency depend on it. State any requirement before you pay.`],
     ["Can I use Claude Code or Cursor with a Bedrock relay?", `Yes, when the tool accepts a custom endpoint. Set the base URL and key from your welcome message; see the Claude Code and Cursor guides.`],
-    ["Are you an Anthropic or AWS partner?", `No. We are independent, not affiliated with or authorized by Anthropic or AWS; buying grants no resale rights.`],
+    ["Is there a minimum order for Bedrock relay access?", `No minimum order; ${BRAND} serves business (B2B) customers only.`],
   ];
 
   const rows = [
@@ -168,7 +168,7 @@ export function claudeBedrockRelay() {
   const html = `<section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
   ${sectionHead("Claude on AWS Bedrock", "Claude Bedrock relay for B2B teams", `An AWS Bedrock Claude relay is an Official relay: we forward your requests to Claude models served on AWS Bedrock. Rates are a fixed percentage of Anthropic's published list — Bedrock channel A ${a}, channel B ${b}, enterprise-subscription relay ${ent}, ccmax relay ${ccmax}. ${BRAND} is independent of Anthropic and AWS.`, "h1")}
   ${secondaryCta("/pricing#claude", "Full Claude pricing")}
-  <p class="mt-5 text-xs text-slate-500">Independent supplier — not affiliated with or authorized by Anthropic or AWS.</p>
+  <p class="mt-5 text-xs text-slate-500">No minimum order; TokenDesk serves business (B2B) customers only. Testing: about $10 test credit available for official-relay keys only; no trial for official keys.</p>
 </section>
 
 <section class="mx-auto max-w-6xl px-5 pt-16">
@@ -222,7 +222,7 @@ export function claudeBedrockRelay() {
     <li>Contracted TPM/RPM in writing; upstream throttling applies.</li>
     <li>Fable 5 and 5.1 are limited and only listed on channel B.</li>
     <li>If a channel is unavailable we offer an alternative where one exists, or refund unused balance.</li>
-    <li>Limited test credit for qualified business buyers — ask at <a class="underline text-emerald-300" href="/contact#test-credit">/contact#test-credit</a>, then run <a class="underline text-emerald-300" href="/verify">/verify</a> before scaling.</li>
+    <li>Testing: about $10 test credit available for official-relay keys only; no trial for official keys. Ask at <a class="underline text-emerald-300" href="/contact#test-credit">/contact#test-credit</a>, then run <a class="underline text-emerald-300" href="/verify">/verify</a> before scaling.</li>
   </ul>
 </section>
 
@@ -267,20 +267,20 @@ export function deepseekV4Api() {
     ["Which DeepSeek models can I buy?", `DeepSeek V4 Pro (0813) and V4 Flash (0731) at ${rate("DeepSeek V4 Pro (0813)", "Volcano Engine")} via Volcano Engine and ${rate("DeepSeek V4 Pro (0813)", "Alibaba Cloud")} via Alibaba Cloud, plus DeepSeek V4.1 Flash at ${rate("DeepSeek V4.1 Flash", "Volcano Engine")} via Volcano Engine.`],
     ["Do you publish DeepSeek's official prices in USD?", `We do not invent USD official-list prices for Chinese models. The percentage is the contract; the USD value in your quote derives from the platform's own list at quote time. Official list checked ${CHECKED}.`],
     ["How does peak and off-peak billing work?", `Our percentage applies to the official rate in effect for each request. V4 Pro and V4 Flash rows are billed at peak-hour rates; V4.1 Flash has peak and off-peak rates. The exact window and time zone are confirmed in your quote.`],
-    ["Is tax included in DeepSeek prices?", `Yes — Chinese-model catalogue prices include 6% tax. The overseas GPT, Claude and Gemini tables exclude tax and add 6% if you need an invoice.`],
-    ["Can I test DeepSeek V4 before committing?", `Yes — limited test credit for qualified business buyers. Ask on the <a class="underline text-emerald-300" href="/contact#test-credit">quote form</a>, confirm the model id on the wire, then run <a class="underline text-emerald-300" href="/verify">verification</a>.`],
+    ["Is tax included in DeepSeek prices?", `Yes — Chinese-model catalogue prices include 6% tax. The overseas GPT, Claude and Gemini tables exclude tax.`],
+    ["Can I test DeepSeek V4 before committing?", `Testing: about $10 test credit available for official-relay keys only; no trial for official keys. Ask on the <a class="underline text-emerald-300" href="/contact#test-credit">quote form</a>, confirm the model id on the wire, then run <a class="underline text-emerald-300" href="/verify">verification</a>.`],
   ];
 
   const whyCards = [
     ["Account setup", "Chinese cloud platforms usually ask for a Chinese entity and KYB paperwork for enterprise access. We hold the upstream accounts and issue you one prepaid key."],
-    ["One currency, one invoice", "Pay by USDT or corporate bank transfer in USD terms; CNY metering stays on the platform side and you reconcile one prepaid balance."],
+    ["One currency, one prepaid balance", "Pay by USDT or corporate bank transfer in USD terms; CNY metering stays on the platform side and you reconcile one prepaid balance."],
     ["One endpoint", "Volcano Engine and Alibaba Cloud channels sit behind the same OpenAI-compatible base URL — you switch model ids, not integrations."],
   ].map(([t, d]) => `<div class="rounded-2xl border border-white/10 bg-white/[0.02] p-6"><h3 class="font-semibold text-white">${t}</h3><p class="mt-2 text-sm text-slate-400 leading-relaxed">${d}</p></div>`).join("");
 
   const html = `<section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
-  ${sectionHead("DeepSeek V4", "DeepSeek V4 API for teams outside China", `Prepaid access to DeepSeek V4 Pro (0813), V4 Flash (0731) and V4.1 Flash through Volcano Engine and Alibaba Cloud relays. Rates are a percentage of each platform's official list — Volcano Engine ${rate("DeepSeek V4 Pro (0813)", "Volcano Engine")}, Alibaba Cloud ${rate("DeepSeek V4 Pro (0813)", "Alibaba Cloud")}, and DeepSeek V4.1 Flash ${rate("DeepSeek V4.1 Flash", "Volcano Engine")}. Chinese-model prices include 6% tax. ${BRAND} is an independent supplier — not affiliated with DeepSeek, ByteDance or Alibaba Cloud.`, "h1")}
+  ${sectionHead("DeepSeek V4", "DeepSeek V4 API for teams outside China", `Prepaid access to DeepSeek V4 Pro (0813), V4 Flash (0731) and V4.1 Flash through Volcano Engine and Alibaba Cloud relays. Rates are a percentage of each platform's official list — Volcano Engine ${rate("DeepSeek V4 Pro (0813)", "Volcano Engine")}, Alibaba Cloud ${rate("DeepSeek V4 Pro (0813)", "Alibaba Cloud")}, and DeepSeek V4.1 Flash ${rate("DeepSeek V4.1 Flash", "Volcano Engine")}. Chinese-model prices include 6% tax. Prices are quoted per model and supply type.`, "h1")}
   ${secondaryCta("/chinese-models", "All Chinese-model channels")}
-  <p class="mt-5 text-xs text-slate-500">Independent supplier — not affiliated with or authorized by DeepSeek, Volcano Engine (ByteDance) or Alibaba Cloud.</p>
+  <p class="mt-5 text-xs text-slate-500">No minimum order; TokenDesk serves business (B2B) customers only. Payment: USDT or corporate bank transfer.</p>
 </section>
 
 <section class="mx-auto max-w-6xl px-5 pt-16">
@@ -326,9 +326,9 @@ curl "$OPENAI_BASE_URL/chat/completions" \\
   ${sectionHead("Billing", "Peak, off-peak and tax")}
   <div class="mt-8 grid gap-5 md:grid-cols-2">
     <div class="rounded-2xl border border-white/10 bg-white/[0.02] p-6"><h3 class="font-semibold text-white">Peak and off-peak</h3><p class="mt-2 text-sm text-slate-400 leading-relaxed">The platform prices peak and off-peak windows differently; our percentage applies to the official rate in effect for each request. V4 Pro and V4 Flash rows note peak-hour billing, V4.1 Flash both peak and off-peak. The exact window is confirmed in your quote — we do not publish a made-up off-peak discount.</p></div>
-    <div class="rounded-2xl border border-white/10 bg-white/[0.02] p-6"><h3 class="font-semibold text-white">Tax and invoices</h3><p class="mt-2 text-sm text-slate-400 leading-relaxed">Chinese-model prices include 6% tax; the overseas GPT, Claude and Gemini tables exclude tax and add 6% only when an invoice is issued. Prepaid only: USDT or corporate bank transfer, unused balance refundable on request under the <a class="underline text-emerald-300" href="/refund">Refund &amp; Balance Policy</a>.</p></div>
+    <div class="rounded-2xl border border-white/10 bg-white/[0.02] p-6"><h3 class="font-semibold text-white">Tax and billing</h3><p class="mt-2 text-sm text-slate-400 leading-relaxed">Chinese-model prices include 6% tax; the overseas GPT, Claude and Gemini tables exclude tax. Billing: prepaid; unused balance is refundable. Payment: USDT or corporate bank transfer. See the <a class="underline text-emerald-300" href="/refund">Refund &amp; Balance Policy</a>.</p></div>
   </div>
-  <p class="mt-6 text-sm text-slate-400 max-w-3xl">TPM/RPM are contracted per model in writing, and the upstream platform's own limits and throttling sit behind them. See <a class="underline text-emerald-300" href="/compare/supply-types">supply types</a> for relay versus pool.</p>
+  <p class="mt-6 text-sm text-slate-400 max-w-3xl">No TPM limit and no region limit on TokenDesk's side; account tiers T3–T6; contracts and bill reconciliation available. See <a class="underline text-emerald-300" href="/compare/supply-types">supply types</a> for relay versus pool.</p>
 </section>
 
 <section class="mx-auto max-w-3xl px-5 pt-16">

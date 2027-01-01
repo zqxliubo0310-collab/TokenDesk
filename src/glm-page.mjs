@@ -74,7 +74,7 @@ export function glmPage() {
   </div>
   <p class="mt-5 text-sm text-slate-400">GLM-5.4 official prices, specs and call example: <a class="underline text-emerald-300" href="/glm-5-4-api-pricing">GLM 5.4 API pricing</a>. Compare with DeepSeek: <a class="underline text-emerald-300" href="/compare/glm-5-4-vs-deepseek-v4-1-flash">GLM-5.4 vs DeepSeek V4.1 Flash</a>.</p>
   <div class="mt-8 flex flex-wrap gap-3"><a href="/contact" class="btn-primary">Get a quote →</a><a href="/contact#test-credit" class="btn-ghost !border-emerald-400/40 !bg-emerald-400/10">Get free test credit</a></div>
-  <p class="mt-5 text-xs text-slate-500">Independent supplier — not affiliated with or authorized by Zhipu AI (Z.ai), OpenAI, Anthropic or Google. Third-party findings are quoted from the linked sources. <a class="underline hover:text-slate-300" href="/contact#test-credit">Limited test credit</a> is available for qualified business buyers.</p>
+  <p class="mt-5 text-xs text-slate-500">Third-party findings are quoted from the linked sources. Testing: about $10 test credit available for official-relay keys only; no trial for official keys.</p>
 </section>
 ${ctaBlock()}`;
   return { html };

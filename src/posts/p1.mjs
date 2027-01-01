@@ -19,7 +19,7 @@ export default {
 <li><strong>Which upstream?</strong> “Claude via AWS Bedrock” and “Claude via the Anthropic API” are both official, but they have different model availability and regional pricing. Anthropic notes on its <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="nofollow noopener">pricing page</a> that regional endpoints on Bedrock and Google Cloud carry a 10% premium over global endpoints.</li>
 <li><strong>Is the model ever swapped?</strong> A good relay passes the <code>model</code> field through unchanged. Ask how they guarantee that, and test it.</li>
 <li><strong>Data handling.</strong> Your prompts pass through the supplier's gateway. Ask what is logged and for how long.</li>
-<li><strong>Capacity in writing.</strong> Get a contracted TPM/RPM per model rather than “no limits”. Every upstream has limits.</li>
+<li><strong>Limits in writing.</strong> Ask how the seller handles TPM and region. TokenDesk has no TPM limit and no region limit on its side. Every upstream platform still has its own limits.</li>
 </ul>
 
 <h2>3. Pool</h2>
@@ -53,7 +53,7 @@ export default {
 <h3>For an official key</h3>
 <ul>
 <li>Which platform issues the key — OpenAI, Azure, AWS, Google Cloud — and which region or deployment type is it in?</li>
-<li>Whose subscription or organization owns the resource, and who pays the platform's invoice?</li>
+<li>Whose subscription or organization owns the resource, and who pays the platform's bill?</li>
 <li>What quota or tier does the subscription have today, for the exact models you need?</li>
 <li>If the platform suspends the resource, how fast is a replacement issued, and what happens to your balance?</li>
 </ul>
@@ -70,7 +70,7 @@ export default {
 <li>What is a realistic error rate at your peak load, and how are failed requests billed?</li>
 <li>Which features are capped — context length, image size, number of images per request, batch?</li>
 </ul>
-<p>Whatever the supply type, ask for the contracted TPM/RPM per model, the minimum top-up, and the refund rule for unused balance before you pay.</p>
+<p>Whatever the supply type, confirm payment, delivery, testing and the refund rule for unused balance before you pay. No minimum order; TokenDesk serves business (B2B) customers only.</p>
 
 <h2>Which should you choose?</h2>
 <p>Many teams mix them. A common pattern is an official key or official relay for user-facing traffic, and pool capacity for offline jobs where a retry costs nothing. Price the workload, not the token: if a 20% cheaper channel causes 2% failed requests in a checkout flow, it is not cheaper.</p>

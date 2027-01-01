@@ -4,16 +4,16 @@ export default {
   description: "OpenRouter is the default multi-model gateway for many developers. B2B buyers who need USDT or bank transfer, written contracts, and labelled official-relay channels should compare supply type, billing and capacity — not just model count.",
   date: "2026-12-06",
   html: `
-<p><a href="https://openrouter.ai" target="_blank" rel="nofollow noopener">OpenRouter</a> is the best-known multi-model API gateway: hundreds of models, one key, card or invoiced billing for enterprise, and a small fee on credit purchases. Many teams are happy with it. Some B2B buyers still look for an alternative — usually because of payment method, price structure, or the need for a specific upstream channel (for example Azure OpenAI or AWS Bedrock) stated in writing. This guide is a comparison checklist, not a claim that any supplier is “better”.</p>
+<p><a href="https://openrouter.ai" target="_blank" rel="nofollow noopener">OpenRouter</a> is the best-known multi-model API gateway: hundreds of models, one key, card or enterprise billing, and a small fee on credit purchases. Many teams are happy with it. Some B2B buyers still look for an alternative — usually because of payment method, price structure, or the need for a specific upstream channel (for example Azure OpenAI or AWS Bedrock) stated in writing. This guide is a comparison checklist, not a claim that any supplier is “better”.</p>
 
 <h2>What OpenRouter is good at</h2>
 <ul>
 <li>One OpenAI-compatible API for a very large model catalog.</li>
 <li>Automatic fallbacks and provider routing.</li>
 <li>Public rankings and transparent per-model prices close to list (plus a credit-purchase fee on Standard/Business plans).</li>
-<li>Enterprise options: invoiced billing, DPA, security review — see <a href="https://openrouter.ai/enterprise" target="_blank" rel="nofollow noopener">OpenRouter Enterprise</a>.</li>
+<li>Enterprise options: enterprise billing, DPA, security review — see <a href="https://openrouter.ai/enterprise" target="_blank" rel="nofollow noopener">OpenRouter Enterprise</a>.</li>
 </ul>
-<p>If you want maximum model coverage and are fine paying by card or OpenRouter invoice at near-list rates, OpenRouter is the default to beat.</p>
+<p>If you want maximum model coverage and are fine paying by card or OpenRouter enterprise billing at near-list rates, OpenRouter is the default to beat.</p>
 
 <h2>When buyers look elsewhere</h2>
 <ol>
@@ -30,10 +30,10 @@ export default {
 <tr><td>Supply type</td><td>Official key, official relay or pool? Labelled per channel?</td></tr>
 <tr><td>Upstream platform</td><td>OpenAI direct, Azure, Bedrock, Google Cloud, or mixed?</td></tr>
 <tr><td>Price model</td><td>% of official list, list + fee, or opaque “up to X% off”?</td></tr>
-<tr><td>Payment</td><td>Card, invoice, USDT, bank transfer?</td></tr>
+<tr><td>Payment</td><td>Card, USDT, bank transfer?</td></tr>
 <tr><td>Capacity</td><td>Contracted TPM/RPM per model in writing?</td></tr>
 <tr><td>Refunds</td><td>Is unused prepaid balance refundable?</td></tr>
-<tr><td>Entity &amp; contract</td><td>Named company, terms, invoice?</td></tr>
+<tr><td>Entity &amp; contract</td><td>Named company, terms, bill reconciliation?</td></tr>
 <tr><td>Model fidelity</td><td>Can you verify the model is not swapped? (See our <a href="/blog/official-api-key-vs-relay-vs-pool">verification checklist</a>.)</td></tr>
 </tbody>
 </table>

@@ -15,7 +15,7 @@ export default {
 <li><strong>OpenAI official key (70% of list)</strong> — a key issued on the official OpenAI platform and handed to you. Text-family models only; suitable for coding and distillation.</li>
 <li><strong>OpenAI pool (10% of list)</strong> — shared pool capacity for the GPT text family. More variability than official key or official relay.</li>
 </ol>
-<p>Supply type is labelled on each row of <a href="/pricing#gpt">/pricing</a>, and the <a href="/openai-api-proxy">OpenAI API proxy overview</a> explains what those channel labels mean for a client. We do not claim partnership or authorization from OpenAI or Microsoft. Prices exclude tax; invoices add 6%.</p>
+<p>Supply type is labelled on each row of <a href="/pricing#gpt">/pricing</a>, and the <a href="/openai-api-proxy">OpenAI API proxy overview</a> explains what those channel labels mean for a client. Prices are quoted per model and supply type. Prices exclude tax.</p>
 
 <h2>Per-model comparison (USD per 1M tokens, input / output)</h2>
 <table>
@@ -50,7 +50,7 @@ export default {
 <li><strong>OpenAI official key (70%)</strong> — when you want an official OpenAI platform key handed to you. Text-family models only; suitable for coding and distillation.</li>
 <li><strong>OpenAI pool (10%)</strong> — lowest published GPT rate; shared pool capacity for the text family. Expect more variability than official key or official relay. Not for image models.</li>
 </ul>
-<p>Channel availability and contracted TPM/RPM are confirmed in your quote. Upstream outages and provider limits still apply.</p>
+<p>Channel availability is confirmed in your quote. No TPM limit and no region limit on TokenDesk's side; account tiers T3–T6; contracts and bill reconciliation available.</p>
 
 <h2>Batch, Flex and cached input</h2>
 <p>OpenAI's list has more than Standard rates. <strong>Batch</strong> is half of Standard for many models; <strong>Flex</strong> and faster processing modes have their own columns on the <a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="nofollow noopener">official pricing page</a>. TokenDesk's published % of list applies to the Standard short-context rates shown on our pricing tables unless your quote says otherwise. If your workload is batch-friendly, ask us whether a batch path exists on your channel before you assume the Standard % applies.</p>
@@ -60,17 +60,17 @@ export default {
 <h2>How this compares to “up to 90% off” marketing</h2>
 <p>Many gateways advertise a single headline discount. That number is usually the best case on the cheapest model or a pooled channel. TokenDesk publishes the % per channel and the dollar prices for named models so you can calculate the bill before you top up. If a competitor's offer is cheaper on the same official-relay supply type, ask them for the same table: official list, their price, supply type, and checked date.</p>
 <h2>Taxes and prepaid balance</h2>
-<p>The dollar figures above exclude tax. Invoices add 6%. Payment is prepaid; usage is deducted until you top up again. Unused balance is refundable per our <a href="/refund">Refund &amp; Balance Policy</a>.</p>
+<p>The dollar figures above exclude tax. Billing: prepaid; unused balance is refundable per our <a href="/refund">Refund &amp; Balance Policy</a>. Payment: USDT or corporate bank transfer.</p>
 
 <h2>Choosing TPM for GPT workloads</h2>
-<p>Price per token is only half the decision. A channel that is 40% of list but cannot sustain your peak TPM is more expensive than a slightly higher rate that stays up. Use the planning method in our <a href="/blog/openai-api-rate-limits-usage-tiers">rate-limits article</a>: peak RPM × tokens per request × headroom. Put that TPM in the quote. On Azure official relay and Azure official key channels, Microsoft publishes default Global Standard quotas by tier (T1–T6); our homepage shows T3–T6 reference figures for gpt-5.5. Those defaults are not a guarantee of capacity on your key — contracted TPM/RPM in the quote is.</p>
+<p>Price per token is only half the decision. Use the planning method in our <a href="/blog/openai-api-rate-limits-usage-tiers">rate-limits article</a>: peak RPM × tokens per request × headroom. No TPM limit and no region limit on TokenDesk's side; account tiers T3–T6. Our homepage shows T3–T6 reference figures for gpt-5.5 from Microsoft's published defaults.</p>
 
 <h2>What this page is not</h2>
 <ul>
 <li>It is not an OpenAI or Microsoft price list — those live on the official pages linked above.</li>
-<li>It is not a promise of “no rate limits”. Capacity is contracted per model.</li>
+<li>TokenDesk has no TPM limit on its side. Upstream provider limits can still apply.</li>
 <li>It is not a partnership claim. TokenDesk is an independent supplier.</li>
 </ul>
-<p><a href="/contact">Get a quote</a> with your model mix and monthly volume at list price. We reply with the channel, the effective rate, and the minimum top-up (USDT or corporate bank transfer).</p>
+<p><a href="/contact">Get a quote</a> with your model mix and monthly volume at list price. We reply with the channel and the effective rate. Payment: USDT or corporate bank transfer. No minimum order.</p>
 `,
 };

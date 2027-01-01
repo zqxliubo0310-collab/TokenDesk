@@ -80,15 +80,15 @@ export const DEEPSEEK_1214_FAQS = [
   ["What is the cheapest DeepSeek V4.1 Flash API option on this page?", `On this page the TokenDesk rate is ${pctOf(DEEPSEEK_FLASH_PCT)} of DeepSeek's official <code>deepseek-flash</code> list, including cache-hit, cache-miss and output tokens, at both peak and off-peak. Off-peak official rates are already 50% of peak, so scheduling flexible work off-peak still lowers the bill. Other DeepSeek channels (Volcano Engine / Alibaba Cloud relays) are listed separately on <a class="underline text-emerald-300" href="/deepseek-v4-api">/deepseek-v4-api</a>.`],
   ["Which model name should I send?", `Use <code>deepseek-flash</code>. DeepSeek still accepts the retired names <code>deepseek-v4-flash</code> and <code>deepseek-v4-flash-vision-exp</code>, but those requests are served by DeepSeek-V4.1-Flash-1214 and billed at the Flash price.`],
   ["How do peak and off-peak hours work?", `DeepSeek lists peak hours as 01:00–04:00 and 06:00–10:00 UTC, Monday through Friday, excluding Chinese public holidays. All other hours are off-peak, including weekends and Chinese public holidays in full. Off-peak rates are half of peak.`],
-  ["How do I request a key or quote?", `Send the <a class="underline text-emerald-300" href="/contact">quote form</a> with model <code>deepseek-flash</code>, expected monthly volume and peak TPM/RPM. After you prepay by USDT or international wire you receive a key and base URL. ${BRAND} is an independent supplier, not a DeepSeek partner.`],
+  ["How do I request a key or quote?", `Send the <a class="underline text-emerald-300" href="/contact">quote form</a> with model <code>deepseek-flash</code>, expected monthly volume and peak TPM/RPM. After you prepay by USDT or international wire you receive a key and base URL. Delivery: API key delivered immediately after payment.`],
 ];
 
 export function deepseekFlash1214Page() {
   const faqs = DEEPSEEK_1214_FAQS;
   const html = `<section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
-  ${sectionHead("DeepSeek V4.1 Flash 1214", "DeepSeek V4.1 Flash 1214 API price", `Official per-token prices for DeepSeek-V4.1-Flash-1214 (API model name <code class="text-emerald-200">deepseek-flash</code>), with ${BRAND} at ${pctOf(DEEPSEEK_FLASH_PCT)} of DeepSeek's official list. Built for overseas developers, resellers and enterprises that need a key without a China entity or phone. Prepaid by USDT or international wire. ${BRAND} is an independent supplier — not affiliated with DeepSeek.`, "h1")}
+  ${sectionHead("DeepSeek V4.1 Flash 1214", "DeepSeek V4.1 Flash 1214 API price", `Official per-token prices for DeepSeek-V4.1-Flash-1214 (API model name <code class="text-emerald-200">deepseek-flash</code>), with ${BRAND} at ${pctOf(DEEPSEEK_FLASH_PCT)} of DeepSeek's official list. Built for overseas developers, resellers and enterprises that need a key without a China entity or phone. Prepaid by USDT or international wire. Prices are quoted per model and supply type.`, "h1")}
   <div class="mt-8 flex flex-wrap gap-3"><a href="/contact" class="btn-primary">Request a key / quote →</a><a href="/deepseek-v4-api" class="btn-ghost">Other DeepSeek V4 channels</a><a href="/compare/glm-5-4-vs-deepseek-v4-1-flash" class="btn-ghost">GLM-5.4 vs DeepSeek V4.1 Flash</a></div>
-  <p class="mt-5 text-xs text-slate-500">Official list checked ${SEO_CHECKED}. Independent supplier — not affiliated with or authorized by DeepSeek.</p>
+  <p class="mt-5 text-xs text-slate-500">Official list checked ${SEO_CHECKED}. No minimum order; TokenDesk serves business (B2B) customers only.</p>
 </section>
 
 <section class="mx-auto max-w-6xl px-5 pt-12">
@@ -144,7 +144,7 @@ export function deepseekFlash1214Page() {
       </tbody>
     </table>
   </div>
-  <p class="mt-4 text-sm text-slate-500">1214 cost follows the same Flash schedule: DeepSeek's 14 Dec note says the calling method is unchanged, and the pricing table bills <code>deepseek-flash</code> at these rates. Concurrency limit on DeepSeek's official API is 2,500 for <code>deepseek-flash</code> (${src(SOURCES.dsRateLimit, "Rate Limit &amp; Isolation")}); contracted TPM/RPM on a ${BRAND} key are confirmed in your quote. Catalogue relays for other DeepSeek V4 ids: <a class="underline text-emerald-300" href="/deepseek-v4-api">/deepseek-v4-api</a>.</p>
+  <p class="mt-4 text-sm text-slate-500">1214 cost follows the same Flash schedule: DeepSeek's 14 Dec note says the calling method is unchanged, and the pricing table bills <code>deepseek-flash</code> at these rates. Concurrency limit on DeepSeek's official API is 2,500 for <code>deepseek-flash</code> (${src(SOURCES.dsRateLimit, "Rate Limit &amp; Isolation")}); TokenDesk has no TPM limit on its side. Catalogue relays for other DeepSeek V4 ids: <a class="underline text-emerald-300" href="/deepseek-v4-api">/deepseek-v4-api</a>.</p>
 </section>
 
 <section class="mx-auto max-w-6xl px-5 pt-16">
@@ -233,7 +233,7 @@ export const GLM54_FAQS = [
   ["Does TokenDesk already list GLM-5.4?", glmCatalog.length
     ? `Yes. The Chinese-model catalogue already lists <strong>GLM-5.3 / GLM-5.4</strong> on Zhipu coding-plan capacity at ${pctOf(glmCatalogLow)} of list (pool). This page does not invent a separate GLM-5.4-only discount. Contact us for GLM-5.4 access and volume pricing. See <a class="underline text-emerald-300" href="/chinese-models">/chinese-models</a> and <a class="underline text-emerald-300" href="/glm-5-3">/glm-5-3</a>.`
     : `This page does not state a TokenDesk discount for GLM-5.4. Contact us for GLM-5.4 access and volume pricing.`],
-  ["Is TokenDesk affiliated with Z.ai?", `No. ${BRAND} is an independent supplier and is not affiliated with, endorsed by, or authorized by Zhipu AI (Z.ai).`],
+  ["Is there a minimum order for GLM-5.4?", `No minimum order; ${BRAND} serves business (B2B) customers only.`],
 ];
 
 export function glm54PricingPage() {
@@ -243,9 +243,9 @@ export function glm54PricingPage() {
     : `This page does not state a TokenDesk discount or stock claim for GLM-5.4.`;
 
   const html = `<section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
-  ${sectionHead("GLM-5.4", "GLM 5.4 API pricing", `Official Z.ai prices and specs for GLM-5.4 (API model code <code class="text-emerald-200">glm-5.4</code>): ${usd(GLM54.input)} / ${usd(GLM54.output)} per 1M input / output tokens, 1M context, 128K max output. Contact us for GLM-5.4 access and volume pricing. ${BRAND} is an independent supplier — not affiliated with Z.ai.`, "h1")}
+  ${sectionHead("GLM-5.4", "GLM 5.4 API pricing", `Official Z.ai prices and specs for GLM-5.4 (API model code <code class="text-emerald-200">glm-5.4</code>): ${usd(GLM54.input)} / ${usd(GLM54.output)} per 1M input / output tokens, 1M context, 128K max output. Contact us for GLM-5.4 access and volume pricing. Prices are quoted per model and supply type.`, "h1")}
   <div class="mt-8 flex flex-wrap gap-3"><a href="/contact" class="btn-primary">Contact us for GLM-5.4 access and volume pricing →</a><a href="/glm-5-3" class="btn-ghost">GLM-5.3 page</a><a href="/compare/glm-5-4-vs-deepseek-v4-1-flash" class="btn-ghost">GLM-5.4 vs DeepSeek V4.1 Flash</a></div>
-  <p class="mt-5 text-xs text-slate-500">Official list checked ${SEO_CHECKED}. Independent supplier — not affiliated with or authorized by Zhipu AI (Z.ai).</p>
+  <p class="mt-5 text-xs text-slate-500">Official list checked ${SEO_CHECKED}. No minimum order; TokenDesk serves business (B2B) customers only.</p>
 </section>
 
 <section class="mx-auto max-w-6xl px-5 pt-12">

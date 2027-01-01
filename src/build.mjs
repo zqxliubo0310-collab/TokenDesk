@@ -43,10 +43,10 @@ const deepseekPage = L.deepseekV4Api();
 const glm53Page = glmPage();
 const gptAda = gptAdaPage();
 const out = [
-  ["index.html", "/", `${BRAND}: Cheap OpenAI, Claude & Gemini API Relay (30% of List)`, "GPT, Claude, Gemini & DeepSeek APIs from 30% of list. Supply type stated per channel, contracted TPM/RPM, refundable balance, USDT or bank wire, test credit.", home.html,
+  ["index.html", "/", `${BRAND}: Cheap OpenAI, Claude & Gemini API Relay (30% of List)`, "GPT, Claude, Gemini & DeepSeek APIs from 30% of list. Supply type stated per channel, refundable prepaid balance, USDT or bank wire. No minimum order; B2B only.", home.html,
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: home.faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: strip(a) } })) },
     undefined, "cheap openai api, openai api proxy, claude api relay, gemini api discount, azure openai key, llm api reseller"],
-  ["pricing.html", "/pricing", `LLM API Pricing: GPT, Claude & Gemini from 30% of List | ${BRAND}`, "Compare transparent per-channel rates for GPT, Claude and Gemini: official keys, cloud relays or pools, refundable prepaid balance, contracted TPM/RPM.", P.pricing(), pricingOffersLd(),
+  ["pricing.html", "/pricing", `LLM API Pricing: GPT, Claude & Gemini from 30% of List | ${BRAND}`, "Compare transparent per-channel rates for GPT, Claude and Gemini: official keys, cloud relays or pools, refundable prepaid balance. No minimum order; B2B only.", P.pricing(), [pricingOffersLd(), faqPageLd(P.PRICING_FAQS)],
     undefined, "openai api pricing discount, cheap claude api, azure openai pricing, llm api rate comparison"],
   ["chinese-models.html", "/chinese-models", `Chinese LLM APIs from 35% of List: DeepSeek, Qwen, GLM & Kimi`, "DeepSeek V4, Qwen, GLM & Kimi APIs from 35% of official list, tax included. Zhipu, Volcano Engine and Alibaba Cloud channels; USDT or bank transfer.", P.chinese(),
     undefined, undefined, "deepseek api discount, qwen api proxy, kimi api relay, chinese llm api"],
@@ -69,9 +69,9 @@ const out = [
   ["playground.html", "/playground", `GPT-6.3 Astra Live Test Playground & Paid Packs | ${BRAND}`, "Buy a $20 GPT-6.3 Astra live test pack, request the private multi-supplier price sheet after payment, or upgrade to $200 production onboarding. Live playground calls stay locked to gpt-6.3-astra.", playgroundPage(),
     undefined, undefined, "gpt-6.3 astra playground, gpt-6.3 astra api test, llm api test pack"],
   ["contact.html", "/contact", `Get a quote — ${BRAND}`, "Request a written quote for GPT, Claude, Gemini or Chinese-model API capacity. Prepaid by USDT or corporate bank transfer.", P.contact()],
-  ["enterprise.html", "/enterprise", `Enterprise LLM API Capacity: High TPM/RPM & Contracts | ${BRAND}`, "High-tier Azure and Bedrock quota channels with contracted TPM/RPM, written quotes and corporate bank transfer. Built for high-volume production LLM workloads.", P.enterprise(),
+  ["enterprise.html", "/enterprise", `Enterprise LLM API Capacity: High TPM/RPM & Contracts | ${BRAND}`, "Account tiers T3–T6, written quotes, contracts and corporate bank transfer. Built for high-volume production LLM workloads. No minimum order; B2B only.", P.enterprise(),
     undefined, undefined, "enterprise openai api, high tpm azure openai, dedicated llm capacity, bulk api credits"],
-  ["resellers.html", "/resellers", `OpenAI API Reseller & Wholesale API Credits | ${BRAND}`, "Independent prepaid API supplier for businesses and resellers. Separate customer keys, labelled GPT/Claude/Gemini channels, USDT or bank transfer. Minimum top-up confirmed on the quote.", P.resellers(), faqPageLd(P.RESELLERS_FAQS),
+  ["resellers.html", "/resellers", `OpenAI API Reseller & Wholesale API Credits | ${BRAND}`, "Prepaid API supplier for businesses and resellers. Separate customer keys, labelled GPT/Claude/Gemini channels, USDT or bank transfer. No minimum order; B2B only.", P.resellers(), faqPageLd(P.RESELLERS_FAQS),
     undefined, "openai api reseller, wholesale api credits, openai api wholesale"],
   ["faq.html", "/faq", `FAQ — ${BRAND}`, "Supply types, rate limits, USDT and bank transfer, refunds, and how TokenDesk works.", P.faqPage(home.faqs), faqPageLd(home.faqs)],
   ["docs.html", "/docs", `Docs: getting started — ${BRAND}`, "From quote to first API call: prepay, receive key and base URL, call the OpenAI-compatible API.", P.docsHome()],
@@ -91,7 +91,7 @@ const out = [
   ["compare/openrouter.html", "/compare/openrouter", `OpenRouter alternative for B2B — ${BRAND}`, "Prepaid OpenRouter alternative with USDT or bank transfer, labelled supply types and written quotes.", S.compareOpenrouter()],
   ["compare/azure-openai.html", "/compare/azure-openai", `Azure OpenAI vs OpenAI API — ${BRAND}`, "Compare Azure OpenAI and OpenAI API paths. Azure official relay 40% and official key 60%; OpenAI official relay 68%, official key 70%, and pool 10%.", S.compareAzureOpenai()],
   ["compare/buyers-checklist.html", "/compare/buyers-checklist", `Cheap API alternative checklist — ${BRAND}`, "Twelve due-diligence checks before moving OpenAI, Claude or Gemini spend to any reseller or relay.", S.compareBuyersChecklist()],
-  ["pay-with-usdt.html", "/pay-with-usdt", `Pay for AI API with USDT — ${BRAND}`, "Prepaid USDT for GPT, Claude and Gemini API capacity. Networks, address and minimum top-up are confirmed on your written quote.", S.payWithUsdt(), faqPageLd(S.PAY_USDT_FAQS)],
+  ["pay-with-usdt.html", "/pay-with-usdt", `Pay for AI API with USDT — ${BRAND}`, "Prepaid USDT for GPT, Claude and Gemini API capacity. Networks and address are confirmed on your written quote. No minimum order.", S.payWithUsdt(), faqPageLd(S.PAY_USDT_FAQS)],
   ["pay-with-bank-transfer.html", "/pay-with-bank-transfer", `Pay by corporate bank transfer — ${BRAND}`, "对公转账 / corporate wire for prepaid AI API capacity. Bank details issued on the quote only.", S.payWithBankTransfer(), faqPageLd(S.PAY_BANK_FAQS)],
   ["wholesale.html", "/wholesale", `Wholesale / volume prepaid API — ${BRAND}`, "Volume prepaid LLM API capacity quoted to your spend and peak TPM/RPM. No invented public tier table.", S.wholesale()],
   ["procurement.html", "/procurement", `LLM API procurement for teams — ${BRAND}`, "How teams procure GPT, Claude and Gemini API capacity: supply-type diligence, payment and documents.", S.procurement()],
@@ -103,7 +103,7 @@ const out = [
   ["use-cases/ai-coding-tools.html", "/use-cases/ai-coding-tools", `AI coding tools on prepaid channels — ${BRAND}`, "Run Claude Code, Cursor and Codex on prepaid GPT/Claude channels with labelled supply types.", S.useAiCodingTools()],
   ["use-cases/agent-workloads.html", "/use-cases/agent-workloads", `Agent workloads on prepaid capacity — ${BRAND}`, "Multi-model agents and automation on prepaid GPT, Claude and Gemini capacity.", S.useAgentWorkloads()],
   ["use-cases/overseas-teams.html", "/use-cases/overseas-teams", `Overseas / multi-region teams — ${BRAND}`, "USDT or corporate bank transfer for GPT/Claude API capacity across regions. Honest region note.", S.useOverseasTeams()],
-  ["zh.html", "/zh", `TokenDesk 中文落地页 — 预付费 GPT / Claude / Gemini API`, "面向企业的预付费 AI API 渠道：官转/官key标明供应类型，支持 USDT 与对公转账。独立供应商，非官方合作伙伴。", S.zhLanding()],
+  ["zh.html", "/zh", `TokenDesk 中文落地页 — 预付费 GPT / Claude / Gemini API`, "面向企业的预付费 AI API 渠道：官转/官key标明供应类型，支持 USDT 与对公转账。无最低起订量，仅服务企业客户。", S.zhLanding()],
   ["about.html", "/about", `About ${BRAND}`, "Who TokenDesk is: independent prepaid API supplier for GPT, Claude, Gemini and Chinese models.", S.aboutPage()],
 ];
 for (const p of posts) {
