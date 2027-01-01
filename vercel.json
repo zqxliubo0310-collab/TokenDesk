@@ -75,6 +75,11 @@
       "statusCode": 308
     },
     {
+      "source": "/cursor-openai-compatible-api",
+      "destination": "/apps/cursor",
+      "statusCode": 301
+    },
+    {
       "source": "/gpt-6-2-astra-api-pricing",
       "destination": "/models/gpt-6-2-astra",
       "statusCode": 308

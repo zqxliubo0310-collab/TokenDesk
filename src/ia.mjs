@@ -25,7 +25,7 @@ export const AZURE_GUIDES = [
   ["/azure-openai-s0-pricing-tier", "Azure OpenAI S0 pricing tier"],
 ];
 
-export const CURSOR_GUIDE_PATH = "/cursor-openai-compatible-api";
+export const CURSOR_GUIDE_PATH = "/apps/cursor";
 
 export const KEYWORD_GUIDE_PATHS = [
   ...BUYING_GUIDES.map(([href]) => href),
@@ -56,12 +56,18 @@ export const NAV_MENUS = [
       ["/claude-api", "Anthropic"],
       ["/gemini-api", "Google"],
       ["/chinese-models", "Chinese models"],
+      ["/compare", "Compare"],
     ],
   },
   {
     id: "channels",
     label: "Channels",
     items: [
+      ["/channels", "All channels"],
+      ["/channels/official-key", "Official key"],
+      ["/channels/official-relay", "Official relay"],
+      ["/channels/pool", "Pool"],
+      ["/channels/self-hosted", "Self-hosted"],
       ["/compare/supply-types", "Supply types"],
       ["/verify", "Verify the model"],
     ],
@@ -78,6 +84,7 @@ export const NAV_MENUS = [
       ["/use-cases/ai-coding-tools", "AI coding tools"],
       ["/use-cases/agent-workloads", "Agent workloads"],
       ["/use-cases/overseas-teams", "Overseas teams"],
+      ["/apps", "Apps"],
       [CHECKOUT_PAGE, "Buy Test Pack ($20)"],
     ],
   },
@@ -102,10 +109,12 @@ export function footerColumns() {
       title: "Models",
       links: [
         ["/models", "All models"],
+        ["/compare", "Compare"],
         ["/gpt-api", "OpenAI GPT"],
         ["/claude-api", "Anthropic Claude"],
         ["/gemini-api", "Google Gemini"],
         ["/chinese-models", "Chinese models"],
+        ["/channels", "Channels"],
       ],
     },
     {
@@ -132,7 +141,9 @@ export function footerColumns() {
         ["/docs", "Docs"],
         ["/docs/quickstart", "Quickstart"],
         ["/docs/openai-compatible", "OpenAI-compatible setup"],
-        [CURSOR_GUIDE_PATH, "Cursor OpenAI-compatible API"],
+        ["/apps", "Apps"],
+        ["/apps/cursor", "Cursor"],
+        ["/apps/claude-code", "Claude Code"],
         ["/verify", "Verify the model"],
         ["/llms.txt", "llms.txt"],
       ],

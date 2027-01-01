@@ -84,7 +84,7 @@ add({
       <p>Ask which upstream serves each model family. Ask whether the gateway passes the model id through unchanged. Ask how usage is metered — input, output, and cached tokens — and how you export a statement by key. Ask what happens to unused prepaid balance. Official platforms still have their own limits; a relay does not repeal OpenAI or Azure quotas. See <a href="/tpm-rate-limit">TPM rate limits</a> and <a href="/openai-api-rate-limits">OpenAI API rate limits</a> for the upstream side.</p>
       <p>If you will resell access to your own customers, start from the business guide at <a href="/resell-ai-api">/resell-ai-api</a> and the program page at <a href="/resellers">/resellers</a>. If you need volume purchasing rather than a gateway explanation, see <a href="/openai-compatible-api-wholesale-supplier">OpenAI-compatible wholesale supply</a>.</p>` },
     { h: "How a first call usually looks", html: `
-      <p>After payment you receive a key and a base URL. Point the client at that base URL, set the model id from the quote, and send a short prompt. Log the response model, token usage, and any error body. Only then raise concurrency. Cursor users who need the same base URL and key inside the editor should read <a href="/cursor-openai-compatible-api">Cursor OpenAI-compatible API</a> and the shorter setup notes at <a href="/docs/cursor">/docs/cursor</a>.</p>
+      <p>After payment you receive a key and a base URL. Point the client at that base URL, set the model id from the quote, and send a short prompt. Log the response model, token usage, and any error body. Only then raise concurrency. Cursor users who need the same base URL and key inside the editor should read <a href="/apps/cursor">Cursor OpenAI-compatible API</a> and the shorter setup notes at <a href="/docs/cursor">/docs/cursor</a>.</p>
       <p>${BRAND} issues the key immediately after payment. There is no public hostname on this site — the base URL comes with the key. Keep both like passwords, and use separate keys if different products should not share one balance.</p>` },
   ],
   faqs: [
@@ -286,7 +286,7 @@ add({
       <p>Interactive traffic cares about latency and 429s as much as the token rate. A lower price that hits rate limits at the daily peak is not an alternative in practice. Check the usage tier and the model’s RPM and TPM on the official limits page, and design backoff. Guides: <a href="/openai-api-rate-limits">OpenAI API rate limits</a> and <a href="/openai-api-usage-tiers">usage tiers</a>.</p>
       <p>For this use case, buyers often compare an official OpenAI key with an Azure OpenAI path or a labelled relay. Azure quotas are a separate system; see <a href="/azure-openai-quota">Azure OpenAI quota</a> and <a href="/compare/azure-openai">Azure OpenAI vs OpenAI API</a>.</p>` },
     { h: "Coding agents and editor traffic", html: `
-      <p>Coding agents generate many requests per task and large prompts. Alternative pricing here depends on cache hits, model choice, and whether the editor can use a custom base URL. Cursor setup is on <a href="/cursor-openai-compatible-api">/cursor-openai-compatible-api</a>. Claude Code setup is on <a href="/docs/claude-code">/docs/claude-code</a>. Price a full task, not a single completion.</p>
+      <p>Coding agents generate many requests per task and large prompts. Alternative pricing here depends on cache hits, model choice, and whether the editor can use a custom base URL. Cursor setup is on <a href="/apps/cursor">/apps/cursor</a>. Claude Code setup is on <a href="/docs/claude-code">/docs/claude-code</a>. Price a full task, not a single completion.</p>
       <p>If the agent must call a specific GPT model, verify that model id. GPT-5.6 Sol official list pricing is summarized on <a href="/models/gpt-5-6-sol">/models/gpt-5-6-sol</a>; the TokenDesk rate is confirmed on the quote.</p>` },
     { h: "When a B2B alternative quote is the right next step", html: `
       <p>Use a supplier quote when official self-serve billing does not fit the business: USDT or corporate bank transfer, a prepaid balance, or one commercial relationship across model families. ${BRAND} serves B2B customers only, with no minimum order. The key is delivered immediately after payment. Unused balance is refundable. Official-relay keys can use about $10 of test credit; official keys have no trial.</p>
@@ -303,7 +303,7 @@ add({
     ["/cheap-openai-api", "Guide", "Cheap OpenAI API", "What cheaper GPT access means."],
     ["/pricing", "Buying", "Pricing", "Channel tables by model and supply type."],
     ["/compare/azure-openai", "Existing", "Azure vs OpenAI", "Two official paths with different quotas."],
-    ["/cursor-openai-compatible-api", "Guide", "Cursor compatible API", "Editor traffic on a custom base URL."],
+    ["/apps/cursor", "Guide", "Cursor compatible API", "Editor traffic on a custom base URL."],
   ],
 });
 
@@ -676,7 +676,7 @@ add({
 });
 
 add({
-  path: "/cursor-openai-compatible-api",
+  path: "/apps/cursor",
   title: "Cursor OpenAI-Compatible API Key and Base URL",
   description: "How to use a Cursor OpenAI-compatible API: custom base URL and key in the Cursor editor, what still bypasses the override, and how to verify the model.",
   keywords: "cursor openai compatible api, cursor custom base url, cursor openai api key",
@@ -716,8 +716,8 @@ add({
   ],
 });
 
-export const KEYWORD_GUIDES = pages.map((p) => ({ path: p.path, title: p.title, description: p.description }));
+export const KEYWORD_GUIDES = pages.filter((p) => p.path !== "/apps/cursor").map((p) => ({ path: p.path, title: p.title, description: p.description }));
 
 export function allKeywordPages() {
-  return pages;
+  return pages.filter((p) => p.path !== "/apps/cursor");
 }

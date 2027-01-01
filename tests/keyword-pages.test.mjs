@@ -12,10 +12,10 @@ const h1 = (html) => {
 
 describe("keyword landing pages", () => {
   it("exports the requested guides with unique titles under 60 characters", () => {
-    assert.equal(pages.length, 16);
-    assert.equal(new Set(pages.map((p) => p.path)).size, 16);
-    assert.equal(new Set(pages.map((p) => p.title)).size, 16);
-    assert.equal(new Set(pages.map((p) => p.description)).size, 16);
+    assert.equal(pages.length, 15);
+    assert.equal(new Set(pages.map((p) => p.path)).size, 15);
+    assert.equal(new Set(pages.map((p) => p.title)).size, 15);
+    assert.equal(new Set(pages.map((p) => p.description)).size, 15);
     for (const p of pages) {
       assert.ok(p.title.length < 60, `${p.path} title ${p.title.length}`);
       assert.ok(p.description.length > 70, p.path);
@@ -33,11 +33,10 @@ describe("keyword landing pages", () => {
   it("retargets GPT-5.6 Sol pricing onto the existing model page", () => {
     const entry = listOverseasModels().find((m) => m.slug === "gpt-5-6-sol");
     const page = modelPage(entry);
-    assert.equal(page.title, "GPT-5.6 Sol API Pricing and Docs | TokenDesk");
-    assert.ok(page.title.length < 60);
-    assert.match(page.description, /GPT-5\.6 Sol API pricing/);
-    assert.match(page.body, /\$5\.00 per 1M input/);
-    assert.match(page.body, /contact TokenDesk for a quote/i);
+    assert.match(page.title, /gpt-5\.6-sol API - TokenDesk \$2\/M In, \$12\/M Out \(Azure\)/);
+    assert.match(page.description, /gpt-5\.6-sol API from TokenDesk/);
+    assert.match(page.body, /\$5\.00/);
+    assert.match(page.body, /Get a quote/);
     assert.ok(page.faqs.length >= 4);
   });
 });

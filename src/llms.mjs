@@ -57,6 +57,12 @@ export function buildLlmsTxt() {
   ]) p(`- [${label}](${SITE_URL}${path})`);
   p("");
 
+  p(`## Model llms.txt`);
+  p("");
+  for (const e of listOverseasModels()) p(`- [${e.model.id}](${SITE_URL}${e.path}/llms.txt)`);
+  for (const m of LIST_ONLY_MODELS) p(`- [${m.displayName || m.id}](${SITE_URL}/models/${m.slug}/llms.txt)`);
+  p("");
+
   p(`## Guides`);
   p("");
   for (const [label, path] of [
@@ -75,7 +81,10 @@ export function buildLlmsTxt() {
     ["TPM rate limit", "/tpm-rate-limit"],
     ["AI API budget limits", "/ai-api-budget-limits"],
     ["OpenAI API usage tracking", "/openai-api-usage-tracking"],
-    ["Cursor OpenAI-compatible API", "/cursor-openai-compatible-api"],
+    ["Cursor integration", "/apps/cursor"],
+    ["Claude Code integration", "/apps/claude-code"],
+    ["Compare models", "/compare"],
+    ["Channels", "/channels"],
     ["GPT-5.6 Sol API pricing", "/models/gpt-5-6-sol"],
   ]) p(`- [${label}](${SITE_URL}${path})`);
   p("");

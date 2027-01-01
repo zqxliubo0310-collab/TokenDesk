@@ -3,6 +3,8 @@ import { listOverseasModels } from "./models-catalog.mjs";
 import { sectionHead, ctaBlock, channelTable, modelTable, badge, badges, listOnlyTable, listOnlyForVendor, listOnlyFeature } from "./pages.mjs";
 import { keyFactsBlock } from "./buyer-facts.mjs";
 import { relatedGuidesBlock, vendorGuideLinks } from "./ia.mjs";
+import { catalogModels, modelsForVendor } from "./price-catalog.mjs";
+import { fmt as fmtPrice } from "./data.mjs";
 
 const vendor = (id) => VENDORS.find((v) => v.id === id);
 const ch = (vendorOrId, id) => channelById(vendorOrId, id);
@@ -73,7 +75,7 @@ ${listOnlyFeature()}
   <p class="mt-3 text-slate-400 max-w-2xl">Rates are a fixed percentage of <a class="underline text-emerald-300" href="${SOURCES.openai}" rel="noopener" target="_blank">OpenAI's published list</a>. Checked ${CHECKED}. Tax notes are on <a class="underline text-emerald-300" href="/pricing">Pricing</a>.</p>
   <div class="mt-6">${channelTable(v)}</div>
   <h3 class="mt-10 text-lg font-semibold text-white">All GPT models</h3>
-  <div class="mt-4">${modelTable(v)}</div>
+  <div class="mt-4">${catalogTable(modelsForVendor("gpt"))}</div>
   <p class="mt-4 text-sm text-slate-500">Full model list and footnotes: <a class="underline text-emerald-300" href="/pricing#gpt">/pricing#gpt</a>. Deeper channel write-up: <a class="underline text-emerald-300" href="/blog/gpt-api-pricing-by-channel-2026">GPT API pricing by channel</a>.</p>
 </section>
 ${relatedGuidesBlock({ heading: "GPT limits, quota and pricing guides", items: vendorGuideLinks("gpt") })}
@@ -91,7 +93,7 @@ ${relatedGuidesBlock({ heading: "GPT limits, quota and pricing guides", items: v
   <ul class="mt-6 list-disc pl-6 space-y-2 text-slate-400 text-sm max-w-3xl">
     <li>Product and agent teams that want GPT at a contracted % of list without card billing.</li>
     <li>Buyers comparing Azure OpenAI vs OpenAI API paths — see <a class="underline text-emerald-300" href="/compare/azure-openai">Azure OpenAI comparison</a>.</li>
-    <li>Coding tools that take a custom base URL (Cursor, Codex) — <a class="underline text-emerald-300" href="/use-cases/ai-coding-tools">AI coding tools use case</a> and <a class="underline text-emerald-300" href="/cursor-openai-compatible-api">Cursor OpenAI-compatible API</a>.</li>
+    <li>Coding tools that take a custom base URL (Cursor, Codex) — <a class="underline text-emerald-300" href="/use-cases/ai-coding-tools">AI coding tools use case</a> and <a class="underline text-emerald-300" href="/apps/cursor">Cursor OpenAI-compatible API</a>.</li>
     <li>Buying prepaid GPT tokens — <a class="underline text-emerald-300" href="/buy-ai-api-tokens">buy AI API tokens</a>. Wholesale GPT supply — <a class="underline text-emerald-300" href="/openai-compatible-api-wholesale-supplier">OpenAI-compatible wholesale supplier</a>.</li>
     <li>Teams searching for an OpenAI API proxy — the dedicated <a class="underline text-emerald-300" href="/openai-api-proxy">OpenAI API proxy guide</a> explains the relay model, channels and verification.</li>
     <li>Platforms that resell GPT — <a class="underline text-emerald-300" href="/openai-api-reseller">OpenAI API reseller</a>. Volume GPT purchasing — <a class="underline text-emerald-300" href="/openai-api-wholesale">OpenAI API wholesale</a>.</li>
@@ -119,7 +121,7 @@ export function claudeApi() {
   <p class="mt-3 text-slate-400 max-w-2xl">Percentages of <a class="underline text-emerald-300" href="${SOURCES.anthropic}" rel="noopener" target="_blank">Anthropic's published Claude API rates</a>. Checked ${CHECKED}.</p>
   <div class="mt-6">${channelTable(v)}</div>
   <h3 class="mt-10 text-lg font-semibold text-white">All Claude models</h3>
-  <div class="mt-4">${modelTable(v)}</div>
+  <div class="mt-4">${catalogTable(modelsForVendor("claude"))}</div>
   <p class="mt-4 text-sm text-slate-500">Full tables: <a class="underline text-emerald-300" href="/pricing#claude">/pricing#claude</a> · Guide: <a class="underline text-emerald-300" href="/blog/claude-api-pricing-2026">Claude API pricing 2026</a>.</p>
 </section>
 ${relatedGuidesBlock({ heading: "Claude buying and limits guides", items: vendorGuideLinks("claude") })}
@@ -153,7 +155,7 @@ export function geminiApi() {
   <p class="mt-3 text-slate-400 max-w-2xl">Rates as a percentage of the <a class="underline text-emerald-300" href="${SOURCES.google}" rel="noopener" target="_blank">Gemini Developer API paid-tier list</a>. Google Cloud (Vertex) bases can differ; your quote states which base is used. Checked ${CHECKED}.</p>
   <div class="mt-6">${channelTable(v)}</div>
   <h3 class="mt-10 text-lg font-semibold text-white">All Gemini models</h3>
-  <div class="mt-4">${modelTable(v)}</div>
+  <div class="mt-4">${catalogTable(modelsForVendor("gemini"))}</div>
   <p class="mt-4 text-sm text-slate-500">Image models (Nano Banana) are included in the channel coverage — see <a class="underline text-emerald-300" href="/blog/gemini-nano-banana-api-pricing">Gemini Nano Banana API pricing</a> and <a class="underline text-emerald-300" href="/pricing#gemini">/pricing#gemini</a>. Platforms that resell Gemini: <a class="underline text-emerald-300" href="/gemini-api-reseller">/gemini-api-reseller</a>.</p>
 </section>
 ${relatedGuidesBlock({ heading: "Gemini buying and limits guides", items: vendorGuideLinks("gemini") })}
@@ -172,58 +174,182 @@ ${relatedGuidesBlock({ heading: "Gemini buying and limits guides", items: vendor
 ${ctaBlock()}`;
 }
 
+function catalogRows(models) {
+  return models.map((m) => {
+    const supplies = [...new Set((m.channels || []).flatMap((c) => c.supply || []))].join(" ");
+    const input = m.kind === "reference" ? "" : String(m.titleInput);
+    const output = m.kind === "reference" ? "" : String(m.titleOutput);
+    const priceLabel = m.kind === "reference"
+      ? `OpenRouter ref. ${fmtPrice(m.titleInput)} / ${fmtPrice(m.titleOutput)}`
+      : `${fmtPrice(m.titleInput)} / ${fmtPrice(m.titleOutput)}`;
+    const source = m.kind === "reference" ? "OpenRouter reference" : `TokenDesk · ${m.titleChannel}`;
+    return `<article class="model-row rounded-2xl border border-white/10 bg-white/[0.02] p-5" data-name="${m.displayName} ${m.model.id}" data-vendor="${m.vendorId}" data-supply="${supplies}" data-modality="${m.modality}" data-input="${input}" data-output="${output}" data-ref="${m.kind === "reference" ? "1" : "0"}">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <a class="font-mono text-emerald-300 hover:text-emerald-200" href="${m.path}">${m.displayName}</a>
+          <div class="mt-1 text-xs text-slate-500">${m.vendorName} · ${m.model.id}</div>
+        </div>
+        <div class="text-right">
+          <div class="font-mono text-sm text-white">${priceLabel}</div>
+          <div class="text-xs text-slate-500">${source}</div>
+        </div>
+      </div>
+      <p class="mt-3 text-sm text-slate-400">${m.modality === "image" ? "Image model. Prices use image-token units where noted on the model page." : "Text model on labelled TokenDesk channels."}</p>
+      <div class="mt-4 flex flex-wrap gap-2">
+        <a class="btn-ghost text-sm py-2" href="${m.path}">Details</a>
+        <a class="btn-primary text-sm py-2" href="/contact?model=${m.slug}">Quote</a>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+function catalogTable(models) {
+  return `<div class="overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.02]">
+    <table class="w-full min-w-[860px] text-sm" id="models-table">
+      <thead class="text-left text-xs uppercase tracking-wider text-slate-400"><tr>
+        <th class="py-3 pl-4 pr-3">Model</th><th class="px-3 py-3">Vendor</th><th class="px-3 py-3">Supply</th>
+        <th class="px-3 py-3 text-right">Input /1M</th><th class="px-3 py-3 text-right">Output /1M</th>
+        <th class="px-3 py-3 text-right">Cache read</th><th class="px-3 py-3">Context</th><th class="px-3 py-3 pr-4">Quote</th>
+      </tr></thead>
+      <tbody>${models.map((m) => `<tr class="model-row border-t border-white/5" data-name="${m.displayName} ${m.model.id}" data-vendor="${m.vendorId}" data-supply="${[...new Set((m.channels || []).flatMap((c) => c.supply || []))].join(" ")}" data-modality="${m.modality}" data-input="${m.kind === "reference" ? "" : m.titleInput}" data-output="${m.kind === "reference" ? "" : m.titleOutput}" data-ref="${m.kind === "reference" ? "1" : "0"}">
+        <td class="py-3 pl-4 pr-3"><a class="font-mono text-emerald-300" href="${m.path}">${m.displayName}</a></td>
+        <td class="px-3 py-3 text-slate-300">${m.vendorName}</td>
+        <td class="px-3 py-3 text-slate-400">${m.kind === "reference" ? "Quote" : [...new Set(m.channels.flatMap((c) => c.supply))].join(", ")}</td>
+        <td class="px-3 py-3 text-right font-mono">${m.kind === "reference" ? "Ref. " + fmtPrice(m.titleInput) : fmtPrice(m.titleInput)}</td>
+        <td class="px-3 py-3 text-right font-mono">${m.kind === "reference" ? "Ref. " + fmtPrice(m.titleOutput) : fmtPrice(m.titleOutput)}</td>
+        <td class="px-3 py-3 text-right font-mono">${m.model.cache != null && m.best ? fmtPrice(m.model.cache * m.best.pct) : "—"}</td>
+        <td class="px-3 py-3 text-slate-500">${m.model.id === "gpt-5.6-sol" ? "1,050,000" : "—"}</td>
+        <td class="px-3 py-3 pr-4"><a class="text-emerald-300 underline" href="/contact?model=${m.slug}">Quote</a></td>
+      </tr>`).join("")}</tbody>
+    </table>
+  </div>`;
+}
+
 // ---------- 4. Models index ----------
 export function modelsIndex() {
-  const byVendor = {};
-  for (const e of listOverseasModels()) {
-    (byVendor[e.vendor.id] ||= []).push(e);
-  }
-  const modelLists = VENDORS.map((v) => {
-    const items = (byVendor[v.id] || []).map((e) =>
-      `<li><a class="text-emerald-300 hover:text-emerald-200 font-mono text-sm" href="${e.path}">${e.model.id}</a>` +
-      `<span class="text-slate-500 text-xs ml-2">${fmt(e.model.in)}/${fmt(e.model.out)} list → from ${pctOf(Math.min(...e.channels.map((c) => c.pct)))}</span></li>`
-    ).join("");
-    const listOnlyItems = listOnlyForVendor(v.id).map((m) =>
-      `<li class="rounded-lg border border-amber-400/30 bg-amber-400/[0.06] px-2.5 py-1.5"><a class="text-amber-200 hover:text-amber-100 font-mono text-sm" href="/models/${m.slug}">${m.id}</a>` +
-      `<span class="text-amber-200/80 text-xs ml-2">原价 · ${pctOf(m.pct)} of list (no channel discount yet)</span></li>`
-    ).join("");
-    return `<div class="rounded-2xl border border-white/10 bg-white/[0.02] p-6"><h3 class="font-semibold text-white">${v.name}</h3><ul class="mt-4 space-y-2">${listOnlyItems}${items}</ul></div>`;
-  }).join("");
+  const models = catalogModels();
+  const textCount = models.filter((m) => m.modality === "text").length;
+  const imageCount = models.filter((m) => m.modality === "image").length;
   return `
-<section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
-  ${sectionHead("Models", "Models and channels index", `Families we sell today, plus per-model rate pages. Live tables also on Pricing. Official lists checked ${CHECKED}.`, "h1")}
-  ${secondaryCta("/pricing", "See live rates")}
+<section class="mx-auto max-w-6xl px-5 pt-10 md:pt-14">
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    ${sectionHead("Models", "Models", "Browse TokenDesk GPT, Claude and Gemini model pages. Filter by vendor, supply type and modality. Prices use TokenDesk channel rates except GPT-6.3 Astra, which shows an OpenRouter reference.", "h1")}
+    <a href="/compare/supply-types" class="btn-ghost text-sm">Compare supply types</a>
+  </div>
+  <div class="mt-6 flex flex-wrap gap-3">
+    <input id="model-search" class="input max-w-sm" type="search" placeholder="Search model name or ID">
+    <button type="button" class="chip" data-view="list">List</button>
+    <button type="button" class="chip" data-view="table">Table</button>
+    <select id="model-sort" class="input max-w-[14rem]">
+      <option value="default">Default order</option>
+      <option value="name">Name</option>
+      <option value="input">Input price</option>
+      <option value="output">Output price</option>
+    </select>
+  </div>
+  <div class="mt-4 flex flex-wrap gap-2 text-sm">
+    <button type="button" class="chip" data-modality-tab="all">All (${models.length})</button>
+    <button type="button" class="chip" data-modality-tab="text">Text (${textCount})</button>
+    ${imageCount ? `<button type="button" class="chip" data-modality-tab="image">Image (${imageCount})</button>` : ""}
+  </div>
 </section>
-
-<section class="mx-auto max-w-6xl px-5 pt-12">
-  <div class="grid gap-5 md:grid-cols-2">
-    ${linkCard("/gpt-api", "Family", "OpenAI GPT", `Azure official relay ${pctOf(ch("gpt", "az").pct)} · Azure official key ${pctOf(ch("gpt", "az-key").pct)} · OpenAI official relay ${pctOf(ch("gpt", "oai").pct)} · OpenAI official key ${pctOf(ch("gpt", "oai-key").pct)} · OpenAI pool ${pctOf(ch("gpt", "oai-pool").pct)}.`)}
-    ${linkCard("/claude-api", "Family", "Anthropic Claude", `AWS Bedrock ${pctOf(ch("claude", "bra").pct)}–${pctOf(ch("claude", "brb").pct)} · enterprise-subscription official relay ${pctOf(ch("claude", "an-ent").pct)} · ccmax official relay ${pctOf(ch("claude", "an-ccmax").pct)}.`)}
-    ${linkCard("/gemini-api", "Family", "Google Gemini", `Google Cloud relay at ${pctOf(ch("gemini", "gcp").pct)} of list, including Nano Banana image models. Official relay.`)}
-    ${linkCard("/chinese-models", "Family", "Chinese models", "DeepSeek, Kimi, GLM, Qwen, Seedance, Wan — Official key, Official relay, Pool or Self-hosted, labelled per row. USDT or bank transfer for overseas teams.")}
-  </div>
-  <div class="mt-5 grid gap-5 md:grid-cols-3">
-    ${linkCard("/openai-api-proxy", "Deep dive", "OpenAI API proxy", "How an OpenAI-compatible relay differs from a key or a pool, with GPT channels and rates.")}
-    ${linkCard("/claude-bedrock-relay", "Deep dive", "Claude Bedrock relay", "Claude via AWS Bedrock at 65–70% of Anthropic list, plus caching and Claude Code notes.")}
-    ${linkCard("/deepseek-v4-api", "Deep dive", "DeepSeek V4 API", "DeepSeek V4 Pro and Flash access outside China from 40–55% of list, tax included.")}
-  </div>
-  <div class="mt-5 grid gap-5 md:grid-cols-3">
-    ${linkCard("/deepseek-v4-1-flash-1214-api-price", "Price", "DeepSeek V4.1 Flash 1214 API price", "Official deepseek-flash peak/off-peak rates, with TokenDesk at 80% of DeepSeek list.")}
-    ${linkCard("/glm-5-4-api-pricing", "Price", "GLM 5.4 API pricing", "Official Z.ai GLM-5.4 prices, 1M context, and how to request a key.")}
-    ${linkCard("/compare/glm-5-4-vs-deepseek-v4-1-flash", "Compare", "GLM-5.4 vs DeepSeek V4.1 Flash", "Official prices, context windows and published specs side by side.")}
+<section class="mx-auto max-w-6xl px-5 pt-8 grid gap-8 lg:grid-cols-[16rem_1fr]">
+  <aside class="space-y-5 text-sm">
+    <div>
+      <div class="text-xs uppercase tracking-wider text-slate-500">Vendor</div>
+      <label class="mt-2 flex gap-2"><input type="checkbox" data-filter-vendor="gpt" checked> OpenAI</label>
+      <label class="mt-2 flex gap-2"><input type="checkbox" data-filter-vendor="claude" checked> Anthropic</label>
+      <label class="mt-2 flex gap-2"><input type="checkbox" data-filter-vendor="gemini" checked> Google</label>
+    </div>
+    <div>
+      <div class="text-xs uppercase tracking-wider text-slate-500">Supply type</div>
+      <label class="mt-2 flex gap-2"><input type="checkbox" data-filter-supply="key"> Official key</label>
+      <label class="mt-2 flex gap-2"><input type="checkbox" data-filter-supply="relay"> Official relay</label>
+      <label class="mt-2 flex gap-2"><input type="checkbox" data-filter-supply="pool"> Pool</label>
+    </div>
+    <button type="button" id="clear-filters" class="text-emerald-300 underline">Clear filters</button>
+  </aside>
+  <div class="min-w-0">
+    <div id="models-list" class="grid gap-4">${catalogRows(models)}</div>
+    <div id="models-table-wrap" class="hidden max-w-full overflow-x-auto">${catalogTable(models)}</div>
+    <p id="models-empty" class="hidden mt-6 text-sm text-slate-400">No models match. <button type="button" class="text-emerald-300 underline" id="clear-filters-empty">Clear filters</button> or <a class="text-emerald-300 underline" href="/contact">request a quote</a>.</p>
   </div>
 </section>
-
 <section class="mx-auto max-w-6xl px-5 pt-16">
-  ${sectionHead("Per-model pages", "Official list vs channel rates")}
-  <div class="mt-8 grid gap-5 lg:grid-cols-3">${modelLists}</div>
+  <div class="grid gap-5 md:grid-cols-2">
+    ${linkCard("/gpt-api", "Family", "OpenAI GPT", "All GPT model pages and labelled channels.")}
+    ${linkCard("/claude-api", "Family", "Anthropic Claude", "All Claude model pages and labelled channels.")}
+    ${linkCard("/gemini-api", "Family", "Google Gemini", "All Gemini model pages, including image models.")}
+    ${linkCard("/chinese-models", "Family", "Chinese models", "DeepSeek, Kimi, GLM, Qwen, Seedance and Wan. Models without a /models page stay on this family page.")}
+  </div>
+  <p class="mt-6 text-sm text-slate-400">Guides: <a class="underline text-emerald-300" href="/cheap-openai-api">cheap OpenAI API</a> · <a class="underline text-emerald-300" href="/tpm-rate-limit">TPM rate limit</a> · <a class="underline text-emerald-300" href="/pricing">pricing</a> · <a class="underline text-emerald-300" href="/channels">channels</a>.</p>
 </section>
-
-<section class="mx-auto max-w-3xl px-5 pt-16">
-  ${sectionHead("Request a model", "If it is not listed")}
-  ${proseWrap(`<p>Tell us the model id, expected monthly volume and peak TPM/RPM on the <a href="/contact">quote form</a>. We only list families we can actually supply. We do not invent catalogue size.</p>
-  <p>Before you buy at scale, read <a href="/compare/supply-types">official key vs relay vs pool</a> and run <a href="/verify">verification</a>.</p>`)}
-</section>
+<script>
+(() => {
+  const rows = () => [...document.querySelectorAll(".model-row")];
+  const apply = () => {
+    const q = (document.getElementById("model-search").value || "").toLowerCase();
+    const vendors = [...document.querySelectorAll("[data-filter-vendor]:checked")].map((el) => el.getAttribute("data-filter-vendor"));
+    const supplies = [...document.querySelectorAll("[data-filter-supply]:checked")].map((el) => el.getAttribute("data-filter-supply"));
+    const modality = document.querySelector("[data-modality-tab].ring-1")?.getAttribute("data-modality-tab") || "all";
+    let visible = 0;
+    rows().forEach((row) => {
+      const name = (row.getAttribute("data-name") || "").toLowerCase();
+      const vendorOk = vendors.includes(row.getAttribute("data-vendor"));
+      const supply = row.getAttribute("data-supply") || "";
+      const supplyOk = !supplies.length || supplies.some((s) => supply.split(" ").includes(s)) || row.getAttribute("data-ref") === "1";
+      const modalityOk = modality === "all" || row.getAttribute("data-modality") === modality;
+      const show = name.includes(q) && vendorOk && supplyOk && modalityOk;
+      row.hidden = !show;
+      if (show && row.tagName === "ARTICLE") visible += 1;
+    });
+    document.getElementById("models-empty").classList.toggle("hidden", visible > 0 || document.getElementById("models-table-wrap").classList.contains("hidden") === false && [...document.querySelectorAll("#models-table .model-row")].some((r) => !r.hidden));
+  };
+  const sortRows = () => {
+    const mode = document.getElementById("model-sort").value;
+    const sort = (parent) => {
+      const items = [...parent.querySelectorAll(":scope > .model-row, tbody > .model-row")];
+      const list = parent.tagName === "TABLE" ? [...parent.querySelectorAll("tbody .model-row")] : items;
+      list.sort((a, b) => {
+        if (mode === "name") return a.getAttribute("data-name").localeCompare(b.getAttribute("data-name"));
+        if (mode === "input" || mode === "output") {
+          const ar = a.getAttribute("data-ref") === "1" ? 1 : 0;
+          const br = b.getAttribute("data-ref") === "1" ? 1 : 0;
+          if (ar !== br) return ar - br;
+          return Number(a.getAttribute(mode === "input" ? "data-input" : "data-output") || 0) - Number(b.getAttribute(mode === "input" ? "data-input" : "data-output") || 0);
+        }
+        return 0;
+      });
+      const host = parent.tagName === "TABLE" ? parent.querySelector("tbody") : parent;
+      list.forEach((el) => host.appendChild(el));
+    };
+    sort(document.getElementById("models-list"));
+    sort(document.getElementById("models-table"));
+  };
+  document.getElementById("model-search").addEventListener("input", apply);
+  document.querySelectorAll("[data-filter-vendor], [data-filter-supply]").forEach((el) => el.addEventListener("change", apply));
+  document.querySelectorAll("[data-modality-tab]").forEach((btn) => btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-modality-tab]").forEach((b) => b.classList.remove("ring-1", "ring-emerald-400"));
+    btn.classList.add("ring-1", "ring-emerald-400");
+    apply();
+  }));
+  document.querySelectorAll("[data-view]").forEach((btn) => btn.addEventListener("click", () => {
+    const table = btn.getAttribute("data-view") === "table";
+    document.getElementById("models-list").classList.toggle("hidden", table);
+    document.getElementById("models-table-wrap").classList.toggle("hidden", !table);
+  }));
+  document.getElementById("model-sort").addEventListener("change", () => { sortRows(); apply(); });
+  const clear = () => {
+    document.getElementById("model-search").value = "";
+    document.querySelectorAll("[data-filter-vendor]").forEach((el) => { el.checked = true; });
+    document.querySelectorAll("[data-filter-supply]").forEach((el) => { el.checked = false; });
+    document.querySelectorAll("[data-modality-tab]").forEach((b) => b.classList.remove("ring-1", "ring-emerald-400"));
+    apply();
+  };
+  document.getElementById("clear-filters").addEventListener("click", clear);
+  document.getElementById("clear-filters-empty").addEventListener("click", clear);
+})();
+</script>
 ${ctaBlock()}`;
 }
 
