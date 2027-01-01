@@ -62,6 +62,11 @@ export const NAV_MENUS = [
     id: "channels",
     label: "Channels",
     items: [
+      ["/channels", "All channels"],
+      ["/channels/official-key", "Official key"],
+      ["/channels/official-relay", "Official relay"],
+      ["/channels/pool", "Pool"],
+      ["/channels/self-hosted", "Self-hosted"],
       ["/compare/supply-types", "Supply types"],
       ["/verify", "Verify the model"],
     ],
@@ -106,6 +111,7 @@ export function footerColumns() {
         ["/claude-api", "Anthropic Claude"],
         ["/gemini-api", "Google Gemini"],
         ["/chinese-models", "Chinese models"],
+        ["/channels", "Channels"],
       ],
     },
     {

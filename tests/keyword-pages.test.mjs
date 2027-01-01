@@ -33,11 +33,10 @@ describe("keyword landing pages", () => {
   it("retargets GPT-5.6 Sol pricing onto the existing model page", () => {
     const entry = listOverseasModels().find((m) => m.slug === "gpt-5-6-sol");
     const page = modelPage(entry);
-    assert.equal(page.title, "GPT-5.6 Sol API Pricing and Docs | TokenDesk");
-    assert.ok(page.title.length < 60);
-    assert.match(page.description, /GPT-5\.6 Sol API pricing/);
-    assert.match(page.body, /\$5\.00 per 1M input/);
-    assert.match(page.body, /contact TokenDesk for a quote/i);
+    assert.match(page.title, /gpt-5\.6-sol API - TokenDesk \$2\/M In, \$12\/M Out \(Azure\)/);
+    assert.match(page.description, /gpt-5\.6-sol API from TokenDesk/);
+    assert.match(page.body, /\$5\.00/);
+    assert.match(page.body, /Get a quote/);
     assert.ok(page.faqs.length >= 4);
   });
 });

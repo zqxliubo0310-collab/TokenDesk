@@ -1,241 +1,274 @@
-import { BRAND, CHECKED, VENDORS, SOURCES, fmt, pctOf } from "./data.mjs";
-import { ctaBlock, badges, checkedBanner, channelPctLine } from "./pages.mjs";
+import { BRAND, CHECKED, SOURCES, SUPPLY, fmt } from "./data.mjs";
+import { ctaBlock, badges } from "./pages.mjs";
 import { listOverseasModels, listOnlyModels } from "./models-catalog.mjs";
 import { productLd, faqPageLd } from "./schema.mjs";
+import {
+  OPENROUTER_ASTRA,
+  catalogBySlug,
+  catalogModels,
+  modelDescription,
+  modelTitle,
+  modelsForVendor,
+} from "./price-catalog.mjs";
 
 export { listOverseasModels, modelSlug } from "./models-catalog.mjs";
 
-/** Short SERP channel name: "Azure official relay" → "Azure". */
-function shortChannelLabel(label) {
-  return String(label)
-    .replace(/\s+official relay$/i, "")
-    .replace(/\s+official key$/i, " key")
-    .replace(/\s+relay$/i, "")
-    .trim();
+const SOL_SPECS = {
+  context: "1,050,000 tokens",
+  maxOutput: "128,000 tokens",
+  inputModality: "Text and image",
+  outputModality: "Text",
+  docs: "https://developers.openai.com/api/docs/models/gpt-5.6-sol",
+};
+
+function specsFor(entry) {
+  if (entry.model.id === "gpt-5.6-sol") return SOL_SPECS;
+  const specs = {};
+  if (entry.modality === "image") {
+    specs.inputModality = "Text and image";
+    specs.outputModality = "Image tokens";
+  } else {
+    specs.inputModality = "Text";
+    specs.outputModality = "Text";
+  }
+  return specs;
 }
 
-/** Best titled rate: lowest % among non-pool channels (pool is a different product). */
-function bestTitleChannel(channels) {
-  const preferred = channels.filter((c) => !(c.supply || []).includes("pool"));
-  const pool = preferred.length ? preferred : channels;
-  return pool.slice().sort((a, b) => a.pct - b.pct || String(a.label).localeCompare(b.label))[0];
+function quoteHref(entry, channel) {
+  const q = new URLSearchParams({ model: entry.slug });
+  if (channel) q.set("channel", channel);
+  return `/contact?${q.toString()}`;
 }
 
-export function modelPage(entry) {
-  const { vendor: v, model: m, channels, path, slug } = entry;
-  const sourceUrl = SOURCES[v.source];
-  const hasCache = m.cache != null;
-  const pctLine = channelPctLine(channels);
-  const best = bestTitleChannel(channels);
-  const bestInput = m.in * best.pct;
-  const bestPct = pctOf(best.pct);
-  const bestShort = shortChannelLabel(best.label);
-  const sol = m.id === "gpt-5.6-sol";
-  const title = sol
-    ? `GPT-5.6 Sol API Pricing and Docs | ${BRAND}`
-    : `${m.id} API Pricing: ${fmt(bestInput)}/1M Input (${bestPct} Official Rate via ${bestShort}) | ${BRAND}`;
-  const description = sol
-    ? "GPT-5.6 Sol API pricing and docs: official list $5 input / $30 output per 1M tokens. Contact TokenDesk for a B2B quote. Model id gpt-5.6-sol."
-    : `${m.id} API pricing from ${fmt(bestInput)}/1M input (${bestPct} of official list via ${bestShort}). Official list ${fmt(m.in)} in / ${fmt(m.out)} out per 1M${hasCache ? `; cached input ${fmt(m.cache)}` : ""}. Other ${BRAND} channels: ${channels.map((c) => `${c.label} ${pctOf(c.pct)}`).join(", ")}. Supply labelled. Official list checked ${CHECKED}.`;
-  const solFaqs = sol ? [
-    ["What is the official GPT-5.6 Sol API price?", "OpenAI’s model page lists GPT-5.6 Sol standard short-context pricing at $5.00 per 1M input tokens, $0.50 cached input, and $30.00 output. Prompts over 272K input tokens use higher long-context rates. Confirm the live figures on OpenAI’s pricing and model docs."],
-    ["What is the GPT-5.6 Sol model id?", "The API model id is gpt-5.6-sol. OpenAI documents that the gpt-5.6 alias routes to GPT-5.6 Sol."],
-    ["Where are the GPT-5.6 Sol API docs?", "OpenAI publishes the model card at developers.openai.com/api/docs/models/gpt-5.6-sol and the family guide for using GPT-5.6. Context window, max output, and supported endpoints are on the model card."],
-    ["How do I get a TokenDesk quote for GPT-5.6 Sol?", `Contact TokenDesk. Pricing is quoted per model and supply type. See <a class="underline text-emerald-300" href="/pricing">/pricing</a> and <a class="underline text-emerald-300" href="/contact">/contact</a>.`],
-    ["Who can buy?", "B2B customers only. No minimum order. USDT or corporate bank transfer. The key is delivered immediately after payment. Unused prepaid balance is refundable."],
-  ] : null;
-  const solFaqHtml = solFaqs ? solFaqs.map(([q, a]) => `
-    <details class="group rounded-xl border border-white/10 bg-white/[0.02] px-5 py-4 open:bg-white/[0.04]">
-      <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-white">${q}<span class="text-slate-500 transition group-open:rotate-45 text-xl leading-none">+</span></summary>
-      <p class="mt-3 text-sm text-slate-400 leading-relaxed">${a}</p>
-    </details>`).join("") : "";
-  const solExtra = sol ? `
-<section class="mx-auto max-w-3xl px-5 pt-14">
-  <h2 class="text-2xl font-semibold text-white">GPT-5.6 Sol API docs and official pricing</h2>
-  <div class="prose-td mt-5">
-    <p>GPT-5.6 Sol is the flagship model in OpenAI’s GPT-5.6 family. The official model id is <code>gpt-5.6-sol</code>. OpenAI documents that the <code>gpt-5.6</code> alias routes requests to GPT-5.6 Sol. The model card lists text and image input, text output, a 1,050,000 token context window, 128,000 max output tokens, and a February 16, 2026 knowledge cutoff. Reasoning effort supports none, low, medium (default), high, xhigh, and max. Confirm those fields on the live model card before you hard-code them: <a href="https://developers.openai.com/api/docs/models/gpt-5.6-sol" target="_blank" rel="nofollow noopener">GPT-5.6 Sol model docs</a>.</p>
-    <p>Official standard short-context pricing on that model card and on OpenAI’s <a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="nofollow noopener">pricing page</a> is $5.00 per 1M input tokens, $0.50 cached input, $6.25 for a 30-minute cache write, and $30.00 per 1M output tokens. OpenAI states that prompts with more than 272K input tokens are priced at 2× input and 1.5× output for the full request. Batch and Flex rates, Fast mode rates, and long-context rates are listed separately on the pricing page. A 2026 promotional price ended; use the current official page, not an old announcement.</p>
-    <p>The family guide <a href="https://developers.openai.com/api/docs/guides/latest-model/gpt-5.6" target="_blank" rel="nofollow noopener">Using GPT-5.6</a> says to use <code>gpt-5.6-sol</code> for flagship capability, <code>gpt-5.6-terra</code> for a lower price, and <code>gpt-5.6-luna</code> for high-volume work. Rate limits for this model depend on the OpenAI usage tier. The model card lists tier RPM and TPM; your organization’s Limits page is the authority for the account you call. See <a href="/openai-api-usage-tiers">OpenAI API usage tiers</a> and <a href="/openai-api-rate-limits">OpenAI API rate limits</a>.</p>
-    <p>${BRAND} does not replace those official docs. ${BRAND} sells prepaid GPT-5.6 Sol access to B2B customers only, with no minimum order. Pricing is quoted per model and supply type — contact TokenDesk for a quote rather than treating a catalog row as a custom offer. Payment is USDT or corporate bank transfer. The API key is delivered immediately after payment. Billing is prepaid and unused balance is refundable. Official-relay keys can receive about $10 of test credit; official keys have no trial. On ${BRAND}'s side there is no TPM limit and no region limit. Account tiers are T3–T6. Contracts and bill reconciliation are available.</p>
-    <p>After you receive a key, call the model id from the quote, then verify the returned model. Related guides: <a href="/cheap-openai-api">cheap OpenAI API</a>, <a href="/buy-ai-api-tokens">buy AI API tokens</a>, and <a href="/cursor-openai-compatible-api">Cursor OpenAI-compatible API</a>. Channel tables: <a href="/pricing">/pricing</a>. Reseller program: <a href="/resellers">/resellers</a>.</p>
-  </div>
-</section>
-<section class="mx-auto max-w-3xl px-5 pt-14">
-  <h2 class="text-2xl font-semibold text-white">GPT-5.6 Sol FAQ</h2>
-  <div class="mt-6 space-y-3">${solFaqHtml}</div>
-</section>` : "";
-
-  const priceCards = channels.map((c) => `
-    <div class="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
-      <div class="flex flex-wrap items-center gap-2">${badges(c.supply)}</div>
-      <h2 class="mt-3 text-lg font-semibold text-white">${c.label}</h2>
-      <p class="mt-1 text-sm text-emerald-300 font-semibold">${pctOf(c.pct)} of official list</p>
-      <dl class="mt-4 space-y-2 text-sm">
-        <div class="flex justify-between gap-4"><dt class="text-slate-500">Input / 1M</dt><dd class="text-white font-mono">${fmt(m.in * c.pct)}</dd></div>
-        <div class="flex justify-between gap-4"><dt class="text-slate-500">Output / 1M</dt><dd class="text-white font-mono">${fmt(m.out * c.pct)}</dd></div>
-        ${hasCache ? `<div class="flex justify-between gap-4"><dt class="text-slate-500">Cached input / 1M</dt><dd class="text-white font-mono">${fmt(m.cache * c.pct)}</dd></div>` : ""}
-      </dl>
-      <p class="mt-3 text-xs text-slate-500">${c.note || c.covers}</p>
-    </div>`).join("");
-
-  const body = `
-<section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
-  <a href="/models" class="text-sm text-emerald-300 hover:text-emerald-200">← Models</a>
-  <div class="mt-4 text-xs font-semibold uppercase tracking-[0.18em] text-emerald-400">${v.name}</div>
-  <h1 class="mt-3 text-3xl md:text-5xl font-semibold tracking-tight text-white leading-tight"><span class="font-mono">${m.id}</span> API pricing</h1>
-  <p class="mt-4 text-slate-400 max-w-2xl leading-relaxed">${m.id} API pricing versus the official list (${fmt(m.in)} in / ${fmt(m.out)} out per 1M tokens${hasCache ? `; cached input ${fmt(m.cache)}` : ""}). Best listed channel rate: <strong class="text-emerald-300">${fmt(bestInput)}/1M input</strong> (${bestPct} via ${bestShort}). All ${BRAND} channel rates: ${pctLine} of official list. Supply type is labelled on every channel. Prices are quoted per model and supply type.${sourceUrl ? ` Official list source: <a class="underline text-emerald-300" href="${sourceUrl}" target="_blank" rel="noopener">${v.sourceName}</a>.` : ""}</p>
-  ${checkedBanner(channels)}
-  ${m.note ? `<p class="mt-3 text-sm text-amber-200/90">Note: ${m.note}</p>` : ""}
-  <div class="mt-8 flex flex-wrap gap-3"><a href="/contact" class="btn-primary">Get a quote →</a><a href="/pricing#${v.id}" class="btn-ghost">Family pricing</a></div>
-</section>
-
-<section class="mx-auto max-w-6xl px-5 pt-14">
-  <h2 class="text-xl font-semibold text-white">Official list (USD per 1M tokens)</h2>
-  <div class="mt-4 overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.02]">
-    <table class="w-full min-w-[480px] text-sm">
-      <thead class="text-left text-xs uppercase tracking-wider text-slate-400"><tr>
-        <th class="py-3 pl-4 pr-3 font-medium">Input</th><th class="px-3 py-3 font-medium">Output</th>${hasCache ? `<th class="px-3 py-3 pr-4 font-medium">Cached input</th>` : `<th class="px-3 py-3 pr-4"></th>`}
-      </tr></thead>
-      <tbody><tr class="border-t border-white/5">
-        <td class="py-3 pl-4 pr-3 font-mono text-slate-300 line-through">${fmt(m.in)}</td>
-        <td class="px-3 py-3 font-mono text-slate-300 line-through">${fmt(m.out)}</td>
-        <td class="px-3 py-3 pr-4 font-mono text-slate-300">${hasCache ? `<span class="line-through">${fmt(m.cache)}</span>` : "—"}</td>
-      </tr></tbody>
-    </table>
-  </div>
-  <p class="mt-3 text-sm text-slate-500">${v.footnote}</p>
-</section>
-
-<section class="mx-auto max-w-6xl px-5 pt-14">
-  <h2 class="text-xl font-semibold text-white">${BRAND} channels</h2>
-  <div class="mt-6 grid gap-5 md:grid-cols-2">${priceCards}</div>
-  <p class="mt-6 text-sm text-slate-400">${sol ? "Pricing is quoted per model and supply type. Contact TokenDesk for a quote. Payment: USDT or corporate bank transfer." : "GPT, Claude and Gemini rates exclude tax. Payment: USDT or corporate bank transfer. No TPM limit and no region limit on TokenDesk's side; account tiers T3–T6; contracts and bill reconciliation available."}</p>
-</section>
-
-<section class="mx-auto max-w-3xl px-5 pt-14">
-  <h2 class="text-xl font-semibold text-white">Prompt caching</h2>
-  <p class="mt-3 text-sm text-slate-400 leading-relaxed">${hasCache
-    ? "This model lists a cached-input rate on the official schedule. Channel prices apply the same percentage of list to cache hits as to standard tokens (see family footnote)."
-    : "No separate cached-input list price is published for this model id in our catalog. If upstream supports caching on your quote, it will be stated in writing."}</p>
-</section>
-
-<section class="mx-auto max-w-3xl px-5 pt-14">
-  <h2 class="text-xl font-semibold text-white">Client setup (placeholders)</h2>
-  <p class="mt-3 text-sm text-slate-400 leading-relaxed">There is no public API hostname on this site. After you prepay you receive a base URL, API key and the model id for your channel. Replace the placeholders — do not invent a host.</p>
-  <pre class="mt-4 overflow-x-auto rounded-xl border border-white/10 bg-black/40 p-4 text-sm text-emerald-100 font-mono">from openai import OpenAI
-
-client = OpenAI(
-    api_key="REPLACE_WITH_YOUR_KEY",          # issued after prepay
-    base_url="https://BASE_URL/v1",  # issued after prepay
-)
-
-r = client.chat.completions.create(
-    model="${m.id}",
-    messages=[{"role": "user", "content": "ping"}],
-)
-print(r.choices[0].message.content)</pre>
-  <p class="mt-4 text-sm text-slate-500">More: <a class="underline text-emerald-300" href="/docs/openai-compatible">OpenAI-compatible setup</a> · <a class="underline text-emerald-300" href="/docs/quickstart">Quickstart</a> · <a class="underline text-emerald-300" href="/verify">Verify the model</a>.</p>
-</section>
-${solExtra}
-${ctaBlock()}`;
-
-  return {
-    file: `models/${slug}.html`,
-    path,
-    title,
-    description,
-    body,
-    jsonld: solFaqs ? [productLd(entry), faqPageLd(solFaqs)] : productLd(entry),
-    faqs: solFaqs,
-  };
-}
-
-export function allModelPageEntries() {
-  return listOverseasModels().map(modelPage);
-}
-
-/** Model sold at official list price only: no channel %, no published USD rate yet. */
-export function listOnlyModelPage(entry) {
-  const { id, path, vendorName, pct, note, anchor } = entry;
-  const name = entry.displayName || id;
-  const pctLabel = pctOf(pct);
-  const gptChannels = VENDORS.find((v) => v.id === "gpt").channels;
-  const channelPct = (cid) => pctOf(gptChannels.find((c) => c.id === cid).pct);
-  const title = `${name} API Access at Official List Price | ${BRAND}`;
-  const description = `${name} is available at ${pctLabel} of the official list price — no channel discount yet. Prepaid USDT or corporate bank transfer; USD rate confirmed in your quote.`;
-  const faqs = [
-    [`Is there a channel discount on ${name} yet?`, `No. ${name} is currently listed at ${pctLabel} of the official list price. Discounted official-relay, official-key and pool channels are not available for this model yet, so it is priced at list.`],
-    ["Why is there no USD amount on this page?", "The official per-1M list price is still being confirmed. Rather than publish a number that can change, we state the exact USD amount at 100% of list in your written quote."],
-    ["How do I verify the model and the bill?", `Replay 50–200 of your real requests, compare the returned model id and token counts with an official baseline, then reconcile the bill at the rate in your quote. The checklist is on <a class="underline text-emerald-300" href="/verify">/verify</a>.`],
-  ];
-  const faqHtml = faqs.map(([q, a]) => `
+function faqHtml(faqs) {
+  return faqs.map(([q, a]) => `
     <details class="group rounded-xl border border-white/10 bg-white/[0.02] px-5 py-4 open:bg-white/[0.04]">
       <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-white">${q}<span class="text-slate-500 transition group-open:rotate-45 text-xl leading-none">+</span></summary>
       <p class="mt-3 text-sm text-slate-400 leading-relaxed">${a}</p>
     </details>`).join("");
+}
+
+function channelRows(entry) {
+  if (entry.kind === "reference") {
+    return `<tr class="border-t border-white/5">
+      <td class="py-3 pl-4 pr-3 text-white">OpenRouter reference</td>
+      <td class="px-3 py-3 text-slate-400">Competitor reference</td>
+      <td class="px-3 py-3 text-right font-mono">${fmt(OPENROUTER_ASTRA.in)}</td>
+      <td class="px-3 py-3 text-right font-mono">${fmt(OPENROUTER_ASTRA.out)}</td>
+      <td class="px-3 py-3 text-slate-500">—</td>
+      <td class="px-3 py-3 text-slate-500">—</td>
+      <td class="px-3 py-3 text-xs text-slate-400">Reference only. TokenDesk price on quote.</td>
+      <td class="px-3 py-3 text-xs text-slate-500">—</td>
+      <td class="px-3 py-3 pr-4"><a class="text-emerald-300 underline" href="${quoteHref(entry)}">Quote</a></td>
+    </tr>`;
+  }
+  return entry.channels.map((c) => {
+    const relay = (c.supply || []).includes("relay");
+    const key = (c.supply || []).includes("key");
+    const test = relay ? "About $10 test credit" : key ? "No trial" : "—";
+    return `<tr class="border-t border-white/5" data-supply="${(c.supply || []).join(" ")}">
+      <td class="py-3 pl-4 pr-3 text-white">${c.label}</td>
+      <td class="px-3 py-3">${badges(c.supply)}</td>
+      <td class="px-3 py-3 text-right font-mono">${fmt(c.price.input)}</td>
+      <td class="px-3 py-3 text-right font-mono">${fmt(c.price.output)}</td>
+      <td class="px-3 py-3 text-right font-mono">${c.price.cacheRead != null ? fmt(c.price.cacheRead) : "—"}</td>
+      <td class="px-3 py-3 text-slate-500">—</td>
+      <td class="px-3 py-3 text-xs text-slate-400">${c.note || c.covers || ""}</td>
+      <td class="px-3 py-3 text-xs text-slate-400">${test}</td>
+      <td class="px-3 py-3 pr-4"><a class="text-emerald-300 underline" href="${quoteHref(entry, (c.supply || [])[0] === "key" ? "official-key" : (c.supply || [])[0] === "pool" ? "pool" : "official-relay")}">Quote</a></td>
+    </tr>`;
+  }).join("");
+}
+
+function relatedGuides(entry) {
+  if (entry.vendorId === "gpt") {
+    return [
+      ["/openai-api-rate-limits", "OpenAI API rate limits"],
+      ["/azure-openai-quota", "Azure OpenAI quota"],
+      ["/cheap-openai-api", "Cheap OpenAI API"],
+      ["/blog/gpt-api-pricing-by-channel-2026", "GPT API pricing by channel"],
+    ];
+  }
+  if (entry.vendorId === "claude") {
+    return [
+      ["/tpm-rate-limit", "TPM rate limit"],
+      ["/claude-bedrock-relay", "Claude Bedrock relay"],
+      ["/blog/claude-api-pricing-2026", "Claude API pricing"],
+    ];
+  }
+  return [
+    ["/tpm-rate-limit", "TPM rate limit"],
+    ["/blog/gemini-nano-banana-api-pricing", "Gemini API pricing"],
+    ["/buy-ai-api-tokens", "Buy AI API tokens"],
+  ];
+}
+
+export function modelPage(entryOrCatalog) {
+  const entry = entryOrCatalog.kind ? entryOrCatalog : catalogBySlug(entryOrCatalog.slug);
+  const specs = specsFor(entry);
+  const title = modelTitle(entry);
+  const description = modelDescription(entry);
+  const sourceUrl = entry.kind === "reference" ? OPENROUTER_ASTRA.sourceUrl : SOURCES[entry.vendor?.source];
+  const faqs = [
+    [`What does ${entry.displayName} cost on TokenDesk?`, entry.kind === "reference"
+      ? `This page shows an OpenRouter reference of ${fmt(OPENROUTER_ASTRA.in)} input and ${fmt(OPENROUTER_ASTRA.out)} output per 1M tokens. That figure is not a TokenDesk quote. Ask for a written TokenDesk rate.`
+      : `The title rate is ${fmt(entry.titleInput)} input and ${fmt(entry.titleOutput)} output per 1M tokens on ${entry.best.label}. Other labelled channels are listed in the table. Prices are quoted per model and supply type.`],
+    ["How do official key, official relay and pool differ?", `Official key is issued on the official platform. Official relay forwards traffic through the TokenDesk gateway to the named upstream. Pool shares capacity across accounts. Compare them on <a class="underline text-emerald-300" href="/compare/supply-types">/compare/supply-types</a>.`],
+    ["How do I call this model?", `After payment you receive a base URL, API key and the model id from the quote. Use the placeholders on this page. There is no public API hostname on this site.`],
+    ["Who can buy?", "B2B customers only. No minimum order. USDT or corporate bank transfer. The key is delivered immediately after payment. Unused prepaid balance is refundable."],
+  ];
+  const siblings = modelsForVendor(entry.vendorId).filter((m) => m.path !== entry.path);
+  const supplies = [...new Set((entry.channels || []).flatMap((c) => c.supply || []))];
+
+  const priceLead = entry.kind === "reference"
+    ? `OpenRouter reference ${fmt(OPENROUTER_ASTRA.in)} in / ${fmt(OPENROUTER_ASTRA.out)} out per 1M tokens, checked ${OPENROUTER_ASTRA.checked}. <a class="underline text-emerald-300" href="${OPENROUTER_ASTRA.sourceUrl}" target="_blank" rel="nofollow noopener">OpenRouter source</a>. Reference only — TokenDesk price on quote.`
+    : `TokenDesk ${fmt(entry.titleInput)} in / ${fmt(entry.titleOutput)} out per 1M tokens on ${entry.best.label}. Official list ${fmt(entry.model.in)} / ${fmt(entry.model.out)}. Source: TokenDesk channel rates and ${entry.vendor.sourceName}, checked ${CHECKED}.`;
 
   const body = `
-<section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
-  <a href="/models" class="text-sm text-emerald-300 hover:text-emerald-200">← Models</a>
-  <div class="mt-4 text-xs font-semibold uppercase tracking-[0.18em] text-emerald-400">${vendorName}</div>
-  <h1 class="mt-3 text-3xl md:text-5xl font-semibold tracking-tight text-white leading-tight">${name} API access at <span class="bg-gradient-to-r from-amber-200 to-amber-400 bg-clip-text text-transparent">official list price</span></h1>
-  <p class="mt-4 text-slate-400 max-w-2xl leading-relaxed">${name} is listed at <strong class="text-emerald-300">${pctLabel} of the official list price</strong> for now. No channel discount is applied yet, so this page does not publish a USD per-1M figure — the exact amount at 100% of list is stated in your written quote. API model id: <span class="font-mono text-slate-300">${id}</span>. Prices are quoted per model and supply type.</p>
-  <div class="mt-8 flex flex-wrap gap-3"><a href="/contact" class="btn-primary">Get a quote →</a><a href="/pricing#${anchor}" class="btn-ghost">See it on Pricing</a><a href="/contact#test-credit" class="btn-ghost">Get free test credit</a></div>
-  <aside class="mt-8 rounded-2xl border border-amber-400/30 bg-amber-400/[0.06] px-5 py-4">
-    <p class="text-sm font-semibold text-white">Pricing status: official list price only</p>
-    <p class="mt-2 text-sm text-slate-300 leading-relaxed">No discounted channel is available for ${name} yet. The rate is ${pctLabel} of list; the USD amount follows the official list price and is confirmed in writing. This is a temporary listing and will move to discounted channels when they are available.</p>
-  </aside>
+<section class="mx-auto max-w-6xl px-5 pt-10 md:pt-14">
+  <div class="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-400">${entry.vendorName}</div>
+  <h1 class="mt-3 text-3xl md:text-5xl font-semibold tracking-tight text-white leading-tight">${entry.displayName} API</h1>
+  <p class="mt-3 font-mono text-sm text-slate-400">Model id: <span class="text-slate-200">${entry.model.id}</span> <button type="button" class="ml-2 text-emerald-300 underline" data-copy="${entry.model.id}">Copy</button></p>
+  <p class="mt-4 max-w-3xl text-slate-400 leading-relaxed">${entry.displayName} is sold as prepaid B2B capacity. ${priceLead}</p>
+  <div class="mt-6 flex flex-wrap gap-3">
+    <a href="${quoteHref(entry)}" class="btn-primary">Get a quote →</a>
+    <a href="/models" class="btn-ghost">Compare</a>
+    <a href="#api" class="btn-ghost">API</a>
+  </div>
 </section>
 
-<section class="mx-auto max-w-6xl px-5 pt-14">
-  <h2 class="text-2xl md:text-3xl font-semibold text-white">What "official list price" means here</h2>
-  <div class="prose-td mt-6 max-w-3xl">
-    <p>Every other GPT model on this site is sold at a fixed percentage of OpenAI's published list — Azure official relay ${channelPct("az")}, Azure official key ${channelPct("az-key")}, OpenAI official relay ${channelPct("oai")}, OpenAI official key ${channelPct("oai-key")}, and OpenAI pool ${channelPct("oai-pool")}. ${name} is the exception: it is billed at <strong>${pctLabel} of list</strong>.</p>
-    <p>That means the price tracks OpenAI's official schedule exactly, with no channel discount and no hidden markup. When discounted capacity for ${name} is available, this page and the <a href="/pricing">pricing tables</a> will show the new percentage and the USD rate.</p>
+<section class="mx-auto max-w-6xl px-5 pt-8">
+  <dl class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="rounded-2xl border border-white/10 bg-white/[0.02] p-4"><dt class="text-xs uppercase tracking-wider text-slate-500">Modalities</dt><dd class="mt-2 text-sm text-white">${specs.inputModality} in · ${specs.outputModality} out</dd></div>
+    <div class="rounded-2xl border border-white/10 bg-white/[0.02] p-4"><dt class="text-xs uppercase tracking-wider text-slate-500">Price</dt><dd class="mt-2 text-sm text-white font-mono">${entry.kind === "reference" ? `Ref. ${fmt(entry.titleInput)} / ${fmt(entry.titleOutput)}` : `${fmt(entry.titleInput)} / ${fmt(entry.titleOutput)}`}</dd><dd class="mt-1 text-xs text-slate-500">${entry.kind === "reference" ? "OpenRouter reference" : `TokenDesk · ${entry.titleChannel} · ${CHECKED}`}</dd></div>
+    ${specs.context ? `<div class="rounded-2xl border border-white/10 bg-white/[0.02] p-4"><dt class="text-xs uppercase tracking-wider text-slate-500">Context</dt><dd class="mt-2 text-sm text-white">${specs.context}</dd></div>` : ""}
+    ${specs.maxOutput ? `<div class="rounded-2xl border border-white/10 bg-white/[0.02] p-4"><dt class="text-xs uppercase tracking-wider text-slate-500">Max output</dt><dd class="mt-2 text-sm text-white">${specs.maxOutput}</dd></div>` : ""}
+  </dl>
+</section>
+
+<nav class="sticky top-16 z-30 mt-8 border-y border-white/5 bg-[#070a12]/90 backdrop-blur" aria-label="On this page">
+  <div class="mx-auto flex max-w-6xl gap-4 overflow-x-auto px-5 py-3 text-sm">
+    ${[["channels", "Channels"], ["pricing", "Pricing"], ["specs", "Specs"], ["api", "API"], ["guides", "Guides"], ["faq", "FAQ"], ["related", "Related"]].map(([id, label]) => `<a class="whitespace-nowrap text-slate-400 hover:text-white" href="#${id}">${label}</a>`).join("")}
   </div>
-  <div class="mt-8 overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.02]">
-    <table class="w-full min-w-[680px] text-sm">
+</nav>
+
+<section id="channels" class="mx-auto max-w-6xl px-5 pt-14 scroll-mt-32">
+  <h2 class="text-2xl font-semibold text-white">Supply channels</h2>
+  ${supplies.length ? `<div class="mt-4 flex flex-wrap gap-2 text-sm">${["all", ...supplies].map((s) => `<button type="button" class="chip" data-channel-filter="${s}">${s === "all" ? "All" : SUPPLY[s].label}</button>`).join("")}</div>` : ""}
+  <div class="mt-4 overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.02]">
+    <table class="w-full min-w-[880px] text-sm">
       <thead class="text-left text-xs uppercase tracking-wider text-slate-400"><tr>
-        <th class="py-3 pl-4 pr-3 font-medium">Model</th><th class="px-3 py-3 font-medium">Family</th>
-        <th class="px-3 py-3 font-medium">You pay</th><th class="px-3 py-3 font-medium">USD per 1M tokens</th><th class="px-3 py-3 pr-4 font-medium">Status</th></tr></thead>
-      <tbody><tr class="border-t border-white/5 align-top">
-        <td class="py-3.5 pl-4 pr-3 font-mono text-white">${id}</td>
-        <td class="px-3 py-3.5 text-slate-300">${vendorName}</td>
-        <td class="px-3 py-3.5 text-emerald-300 font-semibold">${pctLabel} of official list <span class="text-slate-500 font-normal">(原价)</span></td>
-        <td class="px-3 py-3.5 text-slate-400">Confirmed in your quote</td>
-        <td class="px-3 py-3.5 pr-4 text-amber-200/90">List price only — no channel discount yet</td>
-      </tr></tbody>
+        <th class="py-3 pl-4 pr-3 font-medium">Channel</th><th class="px-3 py-3 font-medium">Supply type</th>
+        <th class="px-3 py-3 font-medium text-right">Input /1M</th><th class="px-3 py-3 font-medium text-right">Output /1M</th>
+        <th class="px-3 py-3 font-medium text-right">Cache read /1M</th><th class="px-3 py-3 font-medium">Cache write</th>
+        <th class="px-3 py-3 font-medium">Notes</th><th class="px-3 py-3 font-medium">Test credit</th><th class="px-3 py-3 pr-4 font-medium">Quote</th>
+      </tr></thead>
+      <tbody>${channelRows(entry)}</tbody>
     </table>
   </div>
-  <p class="mt-3 text-sm text-slate-500">${note} Official list prices checked ${CHECKED}. GPT prices exclude tax.</p>
 </section>
 
-<section class="mx-auto max-w-6xl px-5 pt-14">
-  <h2 class="text-2xl md:text-3xl font-semibold text-white">How to buy ${name} at list price</h2>
-  <ol class="mt-8 grid gap-5 md:grid-cols-3">
-    ${[
-      ["Request a quote", `Tell us the model (${name}, API id <span class="font-mono">${id}</span>), expected monthly volume and peak TPM/RPM, plus region and payment method.`],
-      ["Agree terms", "We confirm the channel and the 100%-of-list rate in writing. Prices are quoted per model and supply type. No minimum order."],
-      ["Prepay and call", `Top up by USDT or corporate bank transfer, then point an OpenAI-compatible client at the base URL and model id <span class="font-mono">${id}</span>. See <a class="underline text-emerald-300" href="/docs/openai-compatible">OpenAI-compatible setup</a>.`],
-    ].map(([t, d], i) => `<li class="rounded-2xl border border-white/10 bg-white/[0.02] p-6"><div class="font-mono text-sm text-emerald-400">0${i + 1}</div><h3 class="mt-2 font-semibold text-white">${t}</h3><p class="mt-2 text-sm text-slate-400 leading-relaxed">${d}</p></li>`).join("")}
-  </ol>
-  <p class="mt-6 text-sm text-slate-400">Related: <a class="underline text-emerald-300" href="/gpt-api">GPT API channels</a> · <a class="underline text-emerald-300" href="/pricing#${anchor}">Pricing</a> · <a class="underline text-emerald-300" href="/openai-api-proxy">OpenAI API proxy guide</a> · <a class="underline text-emerald-300" href="/models">All models</a>.</p>
+<section id="pricing" class="mx-auto max-w-6xl px-5 pt-14 scroll-mt-32">
+  <h2 class="text-2xl font-semibold text-white">Pricing by tier</h2>
+  <p class="mt-3 text-sm text-slate-400">${entry.kind === "reference" ? "No TokenDesk USD channel price is published for this model yet. The OpenRouter figure is a competitor reference only and is not a TokenDesk offer." : `Official list and TokenDesk channel rates, USD per 1M tokens. GPT, Claude and Gemini prices exclude tax. Checked ${CHECKED}.`}</p>
+  ${entry.kind === "tokendesk" ? `<div class="mt-4 overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.02]"><table class="w-full min-w-[640px] text-sm"><thead class="text-left text-xs uppercase tracking-wider text-slate-400"><tr><th class="py-3 pl-4 pr-3">Source</th><th class="px-3 py-3 text-right">Input</th><th class="px-3 py-3 text-right">Output</th><th class="px-3 py-3 pr-4 text-right">Cache read</th></tr></thead><tbody>
+    <tr class="border-t border-white/5"><td class="py-3 pl-4 pr-3">Official list · ${entry.vendor.sourceName} · ${CHECKED}</td><td class="px-3 py-3 text-right font-mono">${fmt(entry.model.in)}</td><td class="px-3 py-3 text-right font-mono">${fmt(entry.model.out)}</td><td class="px-3 py-3 pr-4 text-right font-mono">${entry.model.cache != null ? fmt(entry.model.cache) : "—"}</td></tr>
+    ${entry.channels.map((c) => `<tr class="border-t border-white/5"><td class="py-3 pl-4 pr-3">${c.label} · TokenDesk · ${CHECKED}</td><td class="px-3 py-3 text-right font-mono">${fmt(c.price.input)}</td><td class="px-3 py-3 text-right font-mono">${fmt(c.price.output)}</td><td class="px-3 py-3 pr-4 text-right font-mono">${c.price.cacheRead != null ? fmt(c.price.cacheRead) : "—"}</td></tr>`).join("")}
+  </tbody></table></div>` : `<p class="mt-4 text-sm text-slate-400">USD per 1M tokens from <a class="underline text-emerald-300" href="${OPENROUTER_ASTRA.sourceUrl}" target="_blank" rel="nofollow noopener">OpenRouter</a>, checked ${OPENROUTER_ASTRA.checked}. TokenDesk selling price is confirmed in the written quote. This model is currently listed at official list on TokenDesk until a channel rate is published.</p>`}
+  ${sourceUrl && entry.kind === "tokendesk" ? `<p class="mt-3 text-xs text-slate-500">Official list source: <a class="underline" href="${sourceUrl}" target="_blank" rel="noopener">${entry.vendor.sourceName}</a>.</p>` : ""}
 </section>
 
-<section class="mx-auto max-w-3xl px-5 pt-14">
-  <h2 class="text-xl font-semibold text-white">FAQ</h2>
-  <div class="mt-8 space-y-3">${faqHtml}</div>
+<section id="specs" class="mx-auto max-w-6xl px-5 pt-14 scroll-mt-32">
+  <h2 class="text-2xl font-semibold text-white">Specifications</h2>
+  <dl class="mt-4 grid gap-3 sm:grid-cols-2 text-sm">
+    <div><dt class="text-slate-500">Input modality</dt><dd class="text-white">${specs.inputModality}</dd></div>
+    <div><dt class="text-slate-500">Output modality</dt><dd class="text-white">${specs.outputModality}</dd></div>
+    ${specs.context ? `<div><dt class="text-slate-500">Context</dt><dd class="text-white">${specs.context}</dd></div>` : ""}
+    ${specs.maxOutput ? `<div><dt class="text-slate-500">Max output</dt><dd class="text-white">${specs.maxOutput}</dd></div>` : ""}
+    <div><dt class="text-slate-500">Protocol</dt><dd class="text-white">OpenAI-compatible Chat Completions where the quote says so</dd></div>
+    ${specs.docs ? `<div><dt class="text-slate-500">Official docs</dt><dd><a class="text-emerald-300 underline" href="${specs.docs}" target="_blank" rel="nofollow noopener">Model card</a></dd></div>` : ""}
+  </dl>
+  ${entry.model.note ? `<p class="mt-3 text-sm text-amber-200/90">${entry.model.note}</p>` : ""}
 </section>
-${ctaBlock()}`;
+
+<section id="api" class="mx-auto max-w-6xl px-5 pt-14 scroll-mt-32">
+  <h2 class="text-2xl font-semibold text-white">API</h2>
+  <p class="mt-3 text-sm text-slate-400">Placeholders only. After payment you receive the base URL, API key and model id. Do not invent a hostname from this site.</p>
+  <div class="mt-4 flex flex-wrap gap-2">
+    <button type="button" class="chip" data-api-tab="curl">cURL</button>
+    <button type="button" class="chip" data-api-tab="python">Python</button>
+    <button type="button" class="chip" data-api-tab="ts">TypeScript</button>
+  </div>
+  <pre class="mt-4 overflow-x-auto rounded-xl border border-white/10 bg-black/40 p-4 text-sm text-emerald-100 font-mono" data-api-panel="curl">curl https://BASE_URL/v1/chat/completions \\
+  -H "Authorization: Bearer REPLACE_WITH_YOUR_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{"model":"${entry.model.id}","messages":[{"role":"user","content":"ping"}]}'</pre>
+  <pre class="mt-4 hidden overflow-x-auto rounded-xl border border-white/10 bg-black/40 p-4 text-sm text-emerald-100 font-mono" data-api-panel="python">from openai import OpenAI
+client = OpenAI(api_key="REPLACE_WITH_YOUR_KEY", base_url="https://BASE_URL/v1")
+r = client.chat.completions.create(model="${entry.model.id}", messages=[{"role":"user","content":"ping"}])
+print(r.choices[0].message.content)</pre>
+  <pre class="mt-4 hidden overflow-x-auto rounded-xl border border-white/10 bg-black/40 p-4 text-sm text-emerald-100 font-mono" data-api-panel="ts">const r = await fetch("https://BASE_URL/v1/chat/completions", {
+  method: "POST",
+  headers: { Authorization: "Bearer REPLACE_WITH_YOUR_KEY", "Content-Type": "application/json" },
+  body: JSON.stringify({ model: "${entry.model.id}", messages: [{ role: "user", content: "ping" }] }),
+});</pre>
+  <p class="mt-4 text-sm text-slate-400">Tools: <a class="underline text-emerald-300" href="/docs/cursor">Cursor docs</a> · <a class="underline text-emerald-300" href="/docs/claude-code">Claude Code docs</a> · <a class="underline text-emerald-300" href="/cursor-openai-compatible-api">Cursor guide</a>.</p>
+</section>
+
+<section id="guides" class="mx-auto max-w-6xl px-5 pt-14 scroll-mt-32">
+  <h2 class="text-2xl font-semibold text-white">Related guides</h2>
+  <ul class="mt-4 grid gap-2 sm:grid-cols-2 text-sm">${relatedGuides(entry).map(([href, label]) => `<li><a class="text-emerald-300 hover:text-emerald-200" href="${href}">${label}</a></li>`).join("")}</ul>
+</section>
+
+<section id="faq" class="mx-auto max-w-3xl px-5 pt-14 scroll-mt-32">
+  <h2 class="text-2xl font-semibold text-white">FAQ</h2>
+  <div class="mt-6 space-y-3">${faqHtml(faqs)}</div>
+</section>
+
+<section id="related" class="mx-auto max-w-6xl px-5 pt-14 scroll-mt-32">
+  <h2 class="text-2xl font-semibold text-white">More models from ${entry.vendorName}</h2>
+  <ul class="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3 text-sm">${siblings.map((m) => `<li><a class="text-emerald-300 hover:text-emerald-200 font-mono" href="${m.path}">${m.displayName}</a></li>`).join("")}</ul>
+</section>
+${ctaBlock()}
+<script>
+(() => {
+  document.querySelectorAll("[data-copy]").forEach((btn) => btn.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(btn.getAttribute("data-copy")); btn.textContent = "Copied"; } catch (e) {}
+  }));
+  document.querySelectorAll("[data-channel-filter]").forEach((btn) => btn.addEventListener("click", () => {
+    const want = btn.getAttribute("data-channel-filter");
+    document.querySelectorAll("#channels tbody tr").forEach((row) => {
+      row.hidden = want !== "all" && !(row.getAttribute("data-supply") || "").split(" ").includes(want);
+    });
+  }));
+  document.querySelectorAll("[data-api-tab]").forEach((btn) => btn.addEventListener("click", () => {
+    const id = btn.getAttribute("data-api-tab");
+    document.querySelectorAll("[data-api-panel]").forEach((panel) => panel.classList.toggle("hidden", panel.getAttribute("data-api-panel") !== id));
+  }));
+})();
+</script>`;
+
+  const jsonld = entry.kind === "tokendesk"
+    ? [productLd({ vendor: entry.vendor, model: entry.model, channels: entry.channels, path: entry.path }), faqPageLd(faqs)]
+    : faqPageLd(faqs);
 
   return {
     file: `models/${entry.slug}.html`,
-    path,
+    path: entry.path,
     title,
     description,
     body,
-    jsonld: faqPageLd(faqs),
+    jsonld,
+    faqs,
   };
+}
+
+export function allModelPageEntries() {
+  return catalogModels().filter((m) => m.kind === "tokendesk").map(modelPage);
+}
+
+export function listOnlyModelPage(entry) {
+  return modelPage(catalogBySlug(entry.slug));
 }
 
 export function allListOnlyModelPages() {

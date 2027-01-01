@@ -15,6 +15,7 @@ import { gptAdaPage } from "./gpt-ada-page.mjs";
 import { allSeoModelPages } from "./seo-model-pages.mjs";
 import { allGeoPages } from "./geo-pages.mjs";
 import { allKeywordPages } from "./keyword-pages.mjs";
+import { channelsIndex, allChannelPages } from "./channel-pages.mjs";
 import p1 from "./posts/p1.mjs"; import p2 from "./posts/p2.mjs"; import p3 from "./posts/p3.mjs";
 import p4 from "./posts/p4.mjs"; import p5 from "./posts/p5.mjs"; import p6 from "./posts/p6.mjs";
 import p7 from "./posts/p7.mjs"; import p8 from "./posts/p8.mjs"; import p9 from "./posts/p9.mjs";
@@ -29,6 +30,7 @@ mkdirSync(OUT + "docs", { recursive: true });
 mkdirSync(OUT + "compare", { recursive: true });
 mkdirSync(OUT + "use-cases", { recursive: true });
 mkdirSync(OUT + "models", { recursive: true });
+mkdirSync(OUT + "channels", { recursive: true });
 
 const words = (h) => h.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
 const posts = [p1, p2, p6, p7, p8, p9, p3, p4, p5, p10, p11, p12, p13, p14, p15].map((p) => ({
@@ -87,6 +89,8 @@ const out = [
   ["claude-api.html", "/claude-api", `Claude API channels for B2B — ${BRAND}`, "Prepaid Claude API via official relays: AWS Bedrock 65–70%, Anthropic enterprise-subscription 85%, ccmax 30% of list. USDT or bank transfer.", S.claudeApi(), faqPageLd(S.CLAUDE_API_FAQS)],
   ["gemini-api.html", "/gemini-api", `Gemini API channels for B2B — ${BRAND}`, "Prepaid Gemini API via Google Cloud relay at 45% of list, including Nano Banana image models. Official relay.", S.geminiApi(), faqPageLd(S.GEMINI_API_FAQS)],
   ["models.html", "/models", `Models and channels index — ${BRAND}`, "Browse GPT, Claude, Gemini and Chinese-model families TokenDesk sells. Live rates on Pricing.", S.modelsIndex()],
+  ["channels.html", "/channels", channelsIndex().title, channelsIndex().description, channelsIndex().html, faqPageLd(channelsIndex().faqs)],
+  ...allChannelPages().map((p) => [p.file, p.path, p.title, p.description, p.html, faqPageLd(p.faqs)]),
   ["compare/supply-types.html", "/compare/supply-types", `Official key vs relay vs pool — ${BRAND}`, "Compare official API key, official relay and pool supply types before you buy GPT, Claude or Gemini capacity.", S.compareSupplyTypes()],
   ["compare/openrouter.html", "/compare/openrouter", `OpenRouter alternative for B2B — ${BRAND}`, "Prepaid OpenRouter alternative with USDT or bank transfer, labelled supply types and written quotes.", S.compareOpenrouter()],
   ["compare/azure-openai.html", "/compare/azure-openai", `Azure OpenAI vs OpenAI API — ${BRAND}`, "Compare Azure OpenAI and OpenAI API paths. Azure official relay 40% and official key 60%; OpenAI official relay 68%, official key 70%, and pool 10%.", S.compareAzureOpenai()],
