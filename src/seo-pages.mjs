@@ -1,6 +1,7 @@
 import { BRAND, CHECKED, SOURCES, SUPPLY, VENDORS, LIST_ONLY_MODELS, CONTACT, pctOf, fmt, channelById } from "./data.mjs";
 import { listOverseasModels } from "./models-catalog.mjs";
 import { sectionHead, ctaBlock, channelTable, modelTable, badge, badges, listOnlyTable, listOnlyForVendor, listOnlyFeature } from "./pages.mjs";
+import { keyFactsBlock } from "./buyer-facts.mjs";
 
 const vendor = (id) => VENDORS.find((v) => v.id === id);
 const ch = (vendorOrId, id) => channelById(vendorOrId, id);
@@ -12,20 +13,20 @@ const faqBlock = (items) => items.map(([q, a]) => `
   </details>`).join("");
 
 export const GPT_API_FAQS = [
-  ["Are you an official OpenAI partner?", `No. ${BRAND} is an independent supplier. Channels are labelled Official key or Official relay. See the footer disclaimer.`],
-  ["What does Official relay mean here?", "We forward your requests to Azure OpenAI or OpenAI's API. You call our gateway with the key we issue after prepay."],
-  ["Do you publish TPM/RPM on this page?", "No. Peak TPM/RPM are contracted per quote. Ask for the capacity you need on the contact form."],
+  ["Is there a minimum order?", `No minimum order; ${BRAND} serves business (B2B) customers only. Channels are labelled Official key or Official relay.`],
+  ["What does Official relay mean here?", "We forward your requests to Azure OpenAI or OpenAI's API. You call our gateway with the key we issue after prepay. Testing: about $10 test credit available for official-relay keys only; no trial for official keys."],
+  ["Do you publish TPM/RPM on this page?", "No TPM limit and no region limit on TokenDesk's side; account tiers T3–T6; contracts and bill reconciliation available."],
   ["Can I verify the model before scaling?", `Yes — run the checklist on <a class="underline text-emerald-300" href="/verify">/verify</a> and <a class="underline text-emerald-300" href="/docs/verify-model">/docs/verify-model</a>.`],
 ];
 
 export const CLAUDE_API_FAQS = [
-  ["Is this an Anthropic partnership?", `No. Channels are Official relay to AWS Bedrock. ${BRAND} does not claim endorsement by Anthropic or AWS.`],
+  ["Is this an Anthropic partnership?", `Channels are Official relay to AWS Bedrock. Prices are quoted per model and supply type.`],
   ["Why Bedrock relay?", "Two listed channels forward to AWS Bedrock (channel A and B differ in coverage and % of list). We also offer Anthropic enterprise-subscription and ccmax official relays — see the table above."],
   ["Does prompt caching apply?", "Where the upstream supports it, cache hits and writes are billed at the same percentage of their official rate. Confirm on your quote."],
 ];
 
 export const GEMINI_API_FAQS = [
-  ["Are you a Google Cloud partner?", `No. This is an Official relay channel. ${BRAND} is independent of Google.`],
+  ["Is there a minimum order for Gemini?", `No minimum order; ${BRAND} serves business (B2B) customers only. This is an Official relay channel.`],
   ["Do image models use the same %?", "Yes — the channel % applies to listed text and image models. Output image tokens are priced from Google's list at that percentage."],
 ];
 
@@ -49,7 +50,7 @@ export function gptApi() {
   const v = vendor("gpt");
   return `
 <section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
-  ${sectionHead("GPT API", "GPT API channels for B2B teams", `Prepaid GPT capacity through labelled channels. Azure official relay ${pctOf(ch(v, "az").pct)} of list; Azure official key ${pctOf(ch(v, "az-key").pct)}; OpenAI official relay ${pctOf(ch(v, "oai").pct)}; OpenAI official key ${pctOf(ch(v, "oai-key").pct)}; OpenAI pool ${pctOf(ch(v, "oai-pool").pct)}. Supply type is stated on every row — we are not affiliated with OpenAI or Microsoft.`, "h1")}
+  ${sectionHead("GPT API", "GPT API channels for B2B teams", `Prepaid GPT capacity through labelled channels. Azure official relay ${pctOf(ch(v, "az").pct)} of list; Azure official key ${pctOf(ch(v, "az-key").pct)}; OpenAI official relay ${pctOf(ch(v, "oai").pct)}; OpenAI official key ${pctOf(ch(v, "oai-key").pct)}; OpenAI pool ${pctOf(ch(v, "oai-pool").pct)}. Supply type is stated on every row. Prices are quoted per model and supply type.`, "h1")}
   ${secondaryCta("/pricing", "Full pricing tables")}
 </section>
 
@@ -59,8 +60,8 @@ ${listOnlyFeature()}
   ${sectionHead("What you get", "Prepaid GPT capacity, not a self-serve marketplace")}
   <div class="mt-8 grid gap-5 md:grid-cols-3">
     ${[
-      ["Written quote", "Channel, % of list, contracted TPM/RPM and minimum top-up are confirmed before you pay."],
-      ["Key + base URL", "Issued after USDT or corporate bank transfer. Point OpenAI-compatible clients at the base URL."],
+      ["Written quote", "Channel, % of list and supply type are confirmed before you pay. Prices are quoted per model and supply type. No minimum order."],
+      ["Key + base URL", "Delivery: API key delivered immediately after payment. Payment: USDT or corporate bank transfer. Point OpenAI-compatible clients at the base URL."],
       ["Supply labelled", "Every channel shows Official key, Official relay or Pool — no vague “official partnership” claims."],
     ].map(([t,d]) => `<div class="rounded-2xl border border-white/10 bg-white/[0.02] p-6"><h3 class="font-semibold text-white">${t}</h3><p class="mt-2 text-sm text-slate-400 leading-relaxed">${d}</p></div>`).join("")}
   </div>
@@ -68,7 +69,7 @@ ${listOnlyFeature()}
 
 <section class="mx-auto max-w-6xl px-5 pt-16">
   <h2 class="text-2xl md:text-3xl font-semibold text-white">GPT channels</h2>
-  <p class="mt-3 text-slate-400 max-w-2xl">Rates are a fixed percentage of <a class="underline text-emerald-300" href="${SOURCES.openai}" rel="noopener" target="_blank">OpenAI's published list</a>. Checked ${CHECKED}. Tax and invoice notes are on <a class="underline text-emerald-300" href="/pricing">Pricing</a>.</p>
+  <p class="mt-3 text-slate-400 max-w-2xl">Rates are a fixed percentage of <a class="underline text-emerald-300" href="${SOURCES.openai}" rel="noopener" target="_blank">OpenAI's published list</a>. Checked ${CHECKED}. Tax notes are on <a class="underline text-emerald-300" href="/pricing">Pricing</a>.</p>
   <div class="mt-6">${channelTable(v)}</div>
   <h3 class="mt-10 text-lg font-semibold text-white">Sample per-model prices</h3>
   <div class="mt-4">${modelTable(v, 6)}</div>
@@ -106,7 +107,7 @@ export function claudeApi() {
   const v = vendor("claude");
   return `
 <section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
-  ${sectionHead("Claude API", "Claude API channels for B2B", `Prepaid Claude capacity via official relays: AWS Bedrock at ${pctOf(ch(v, "bra").pct)}–${pctOf(ch(v, "brb").pct)} of Anthropic list, Anthropic enterprise-subscription official relay at ${pctOf(ch(v, "an-ent").pct)}, and Anthropic ccmax official relay at ${pctOf(ch(v, "an-ccmax").pct)}. ${BRAND} is not affiliated with Anthropic or AWS.`, "h1")}
+  ${sectionHead("Claude API", "Claude API channels for B2B", `Prepaid Claude capacity via official relays: AWS Bedrock at ${pctOf(ch(v, "bra").pct)}–${pctOf(ch(v, "brb").pct)} of Anthropic list, Anthropic enterprise-subscription official relay at ${pctOf(ch(v, "an-ent").pct)}, and Anthropic ccmax official relay at ${pctOf(ch(v, "an-ccmax").pct)}. Prices are quoted per model and supply type.`, "h1")}
   ${secondaryCta("/pricing", "Full Claude pricing")}
 </section>
 
@@ -139,7 +140,7 @@ export function geminiApi() {
   const v = vendor("gemini");
   return `
 <section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
-  ${sectionHead("Gemini API", "Gemini API channels for B2B", `Prepaid Gemini capacity via Google Cloud relay at ${pctOf(ch(v, "gcp").pct)} of Google's published list. Supply type: Official relay. ${BRAND} is not affiliated with Google.`, "h1")}
+  ${sectionHead("Gemini API", "Gemini API channels for B2B", `Prepaid Gemini capacity via Google Cloud relay at ${pctOf(ch(v, "gcp").pct)} of Google's published list. Supply type: Official relay. Prices are quoted per model and supply type.`, "h1")}
   ${secondaryCta("/pricing", "Full Gemini pricing")}
 </section>
 
@@ -224,14 +225,15 @@ ${ctaBlock()}`;
 // ---------- 5. Supply types ----------
 export function compareSupplyTypes() {
   const cols = [
-    ["Official key", "key", "A key issued on the official platform (for example an Azure OpenAI resource key) and handed to you.", "When you need the key itself and accept platform account rules."],
-    ["Official relay", "relay", "We forward your requests to the official API or cloud endpoint. You call our gateway.", "When you want contracted % of list with a single prepaid balance."],
+    ["Official key", "key", "A key issued on the official platform (for example an Azure OpenAI resource key) and handed to you. No trial for official keys.", "When you need the key itself and accept platform account rules."],
+    ["Official relay", "relay", "We forward your requests to the official API or cloud endpoint. You call our gateway. About $10 test credit is available for official-relay keys only.", "When you want a quoted % of list with a single prepaid balance."],
     ["Pool", "pool", "Shared capacity across many accounts or subscription plans behind one gateway.", "Cost-sensitive or bursty workloads that tolerate more variability."],
   ];
   return `
 <section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
-  ${sectionHead("Compare", "Official key vs relay vs pool", "Three supply types buyers meet when shopping for GPT, Claude or Gemini API access. Pick the type that matches your risk and ops model — none is “zero risk”.", "h1")}
+  ${sectionHead("Compare", "Official key vs relay vs pool", "Three supply types buyers meet when shopping for GPT, Claude or Gemini API access. Pick the type that matches your risk and ops model — none is “zero risk”. Prices are quoted per model and supply type.", "h1")}
 </section>
+${keyFactsBlock()}
 
 <section class="mx-auto max-w-6xl px-5 pt-12">
   <div class="grid gap-5 lg:grid-cols-3">
@@ -248,8 +250,9 @@ export function compareSupplyTypes() {
 <section class="mx-auto max-w-3xl px-5 pt-16">
   ${sectionHead("What TokenDesk sells", "Honest labelling")}
   ${proseWrap(`<p>Overseas Gemini channels on this site are <strong>Official relay</strong> unless a quote says otherwise. GPT includes Azure and OpenAI official relay, official key, and an OpenAI <strong>pool</strong>. Claude includes AWS Bedrock, Anthropic enterprise-subscription and ccmax official relays. Some Chinese-model rows are Official key, Pool or Self-hosted — see <a href="/chinese-models">Chinese models</a>.</p>
-  <p>We do not claim partnership with OpenAI, Anthropic, Google, Microsoft or AWS. Buying here does not grant you resale rights from those companies.</p>
-  <p>Full narrative guide: <a href="/blog/official-api-key-vs-relay-vs-pool">Official API key vs relay vs pool</a>. Next step: <a href="/verify">verify the model</a> before you scale.</p>`)}
+  <p>No minimum order; TokenDesk serves business (B2B) customers only. Payment: USDT or corporate bank transfer. Delivery: API key delivered immediately after payment. Billing: prepaid; unused balance is refundable.</p>
+  <p>Testing: about $10 test credit available for official-relay keys only; no trial for official keys. No TPM limit and no region limit on TokenDesk's side; account tiers T3–T6; contracts and bill reconciliation available.</p>
+  <p>Full narrative guide: <a href="/blog/official-api-key-vs-relay-vs-pool">Official API key vs relay vs pool</a>. Next step: <a href="/verify">verify the model</a> before you scale. Rates: <a href="/pricing">/pricing</a>.</p>`)}
 </section>
 ${ctaBlock()}`;
 }
@@ -258,7 +261,7 @@ ${ctaBlock()}`;
 export function compareOpenrouter() {
   return `
 <section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
-  ${sectionHead("Compare", "OpenRouter alternative for B2B", `${BRAND} is an independent prepaid supplier — not a clone of OpenRouter and not affiliated with it. Use this page when you need USDT or corporate bank transfer, written quotes and labelled supply types.`, "h1")}
+  ${sectionHead("Compare", "OpenRouter alternative for B2B", `${BRAND} is a prepaid B2B supplier with a different catalog from OpenRouter. Use this page when you need USDT or corporate bank transfer, written quotes and labelled supply types.`, "h1")}
   ${secondaryCta("/pricing", "Our channel rates")}
 </section>
 
@@ -266,8 +269,8 @@ export function compareOpenrouter() {
   <h2 class="text-2xl font-semibold text-white">When an alternative is justified</h2>
   <ul class="mt-6 list-disc pl-6 space-y-2 text-slate-400 text-sm max-w-3xl">
     <li>Finance requires prepaid USDT or corporate wire instead of card/credits alone.</li>
-    <li>You want a written quote with contracted TPM/RPM and a named supply type.</li>
-    <li>Procurement needs invoice notes and a single B2B contact path.</li>
+    <li>You want a written quote with a named supply type. Prices are quoted per model and supply type.</li>
+    <li>Procurement needs contracts, bill reconciliation and a single B2B contact path.</li>
   </ul>
 </section>
 
@@ -284,7 +287,7 @@ export function compareOpenrouter() {
         ${[
           ["Billing", "Pay-as-you-go, credits, or prepaid balance?", "Prepaid balance only (USDT or bank transfer)."],
           ["Supply type", "Official key, relay, or pool — labelled?", "Labelled per channel; overseas hubs are Official relay."],
-          ["Payment", "Card, crypto, wire, invoice?", "USDT and corporate bank transfer; quote first."],
+          ["Payment", "Card, crypto, wire, or other rails?", "USDT and corporate bank transfer; quote first."],
           ["Support", "Ticket only or named B2B contact?", "Quote form + email + X; written channel terms."],
           ["Migration", "Can clients keep OpenAI SDK shape?", "OpenAI-compatible base URL after prepay."],
         ].map(([a,b,c]) => `<tr class="border-t border-white/5 align-top"><td class="py-3 pl-4 pr-3 text-white font-medium">${a}</td><td class="px-3 py-3 text-slate-400">${b}</td><td class="px-3 py-3 pr-4 text-slate-300">${c}</td></tr>`).join("")}
@@ -345,12 +348,12 @@ export function compareBuyersChecklist() {
     ["Independence disclaimer", "No fake “official partner” claims.", "Footer disclaimer on every page; same wording in Terms."],
     ["% of list transparent", "Know the base list and the percentage.", "Tables cite official list sources; % shown per channel."],
     ["TPM/RPM contracted", "Do not assume public unlimited capacity.", "We only state contracted or quoted figures — ask on the form."],
-    ["Payment fit", "USDT / wire / invoice vs card-only.", "Prepaid USDT or corporate bank transfer."],
+    ["Payment fit", "USDT / wire vs card-only.", "Prepaid USDT or corporate bank transfer."],
     ["Verify before scale", "Side-by-side against an official baseline.", "See /verify and /docs/verify-model; test credit for qualified buyers."],
     ["Refund / unused balance", "Written policy before large top-ups.", "Refund & Balance Policy is public."],
     ["Key hygiene", "Per-customer keys and spend caps if you resell.", "Reseller page covers per-key caps."],
     ["Model id stability", "No silent swaps on the wire.", "Checklist asks you to assert the returned model field."],
-    ["Invoice / tax notes", "Know whether tax is included.", "Overseas catalog excludes tax; CN includes 6% where noted."],
+    ["Tax notes", "Know whether tax is included.", "Overseas catalog excludes tax; CN includes 6% where noted."],
     ["Support path", "Named contact for outages and top-ups.", "Email, X, and the quote form."],
     ["Red flags", "Guaranteed SLA with no contract; “zero compliance risk”; fake reviews.", "We publish no fake testimonials or SLA on marketing pages."],
   ];
@@ -379,7 +382,7 @@ ${ctaBlock()}`;
 export const PAY_USDT_FAQS = [
   ["Does TokenDesk accept USDT?", `Yes. Bulk prepaid balances for GPT, Claude, Gemini and Chinese-model channels support USDT or corporate bank transfer. Small test packs, the price sheet, and onboarding also support immediate online checkout.`],
   ["Which USDT networks does TokenDesk support?", `Supported networks and the deposit address are confirmed on your written quote. This page does not publish a fixed chain list. Do not send USDT to addresses from third-party pages. Contact us for the current network and minimum.`],
-  ["What is the minimum USDT top-up?", `The minimum top-up is confirmed on the written quote. The site does not publish a fixed public minimum. Contact us for the current amount.`],
+  ["What is the minimum USDT top-up?", `No minimum order; ${BRAND} serves business (B2B) customers only.`],
   ["How does paying with USDT work?", `Submit the quote form, receive written payment instructions, transfer USDT as instructed, then receive a key and base URL. Usage deducts from the prepaid balance.`],
   ["Can I buy OpenAI API credits with USDT?", `Yes. After a quote you can top up a prepaid GPT (or multi-model) balance in USDT. Channel rates are on <a class="underline text-emerald-300" href="/pricing">/pricing</a>. Reseller buying: <a class="underline text-emerald-300" href="/resellers">/resellers</a>.`],
   ["Are unused USDT balances refundable?", `Unused prepaid balance is refundable on request. Network or currency-conversion fees may be deducted. See the <a class="underline text-emerald-300" href="/refund">Refund &amp; Balance Policy</a>.`],
@@ -388,9 +391,9 @@ export const PAY_USDT_FAQS = [
 export function payWithUsdt() {
   return `
 <section class="mx-auto max-w-3xl px-5 pt-16 md:pt-24">
-  ${sectionHead("Payment", "Pay for AI API capacity with USDT", `${BRAND} is an independent prepaid API supplier for businesses and resellers. Bulk GPT, Claude, Gemini and Chinese-model balances can be topped up in USDT. Chain, address and minimum top-up are confirmed on your written quote — we do not publish a fixed chain list here.`, "h1")}
+  ${sectionHead("Payment", "Pay for AI API capacity with USDT", `${BRAND} is a prepaid API supplier for businesses and resellers. Payment: USDT or corporate bank transfer. Chain and address are confirmed on your written quote — we do not publish a fixed chain list here. No minimum order.`, "h1")}
   ${secondaryCta("/contact", "Request a USDT quote")}
-  <p class="mt-5 text-xs text-slate-500">Independent supplier — not affiliated with OpenAI, Anthropic, Google, Microsoft or AWS.</p>
+  <p class="mt-5 text-xs text-slate-500">No minimum order; TokenDesk serves business (B2B) customers only. Delivery: API key delivered immediately after payment.</p>
   <nav class="mt-6 flex flex-wrap gap-2 text-sm" aria-label="Buying cluster"><a class="chip" href="/resellers">Reseller hub</a><a class="chip" href="/bulk-api-credits">Bulk API credits</a><a class="chip" href="/openai-api-proxy">OpenAI API proxy</a><a class="chip" href="/pay-with-bank-transfer">Bank transfer</a></nav>
 </section>
 
@@ -401,7 +404,7 @@ export function payWithUsdt() {
     <h2>Prepaid flow</h2>
     <ol>
       <li>Submit the <a href="/contact">quote form</a> with models, supply type, volume and peak TPM/RPM.</li>
-      <li>Receive a written quote: channel, % of list, capacity, minimum top-up and USDT payment instructions.</li>
+      <li>Receive a written quote: channel, % of list, and USDT payment instructions. Prices are quoted per model and supply type.</li>
       <li>Transfer USDT as instructed. Do not send to addresses from third-party pages.</li>
       <li>Receive API key, base URL and model ids. Start with the <a href="/docs/quickstart">quickstart</a>.</li>
     </ol>
@@ -427,12 +430,12 @@ export function payWithBankTransfer() {
   ${proseWrap(`
     <h2>Prepaid corporate flow</h2>
     <ol>
-      <li>Send models, monthly volume, peak TPM/RPM, invoice entity and tax needs via <a href="/contact">contact</a>.</li>
-      <li>We reply with channel, % of list, minimum top-up and wire instructions for your entity.</li>
-      <li>After funds clear, we issue key + base URL and activate the balance.</li>
+      <li>Send models, monthly volume and tax needs via <a href="/contact">contact</a>.</li>
+      <li>We reply with channel, % of list and wire instructions. Prices are quoted per model and supply type. No minimum order.</li>
+      <li>Delivery: API key delivered immediately after payment. We also issue the base URL and activate the balance.</li>
     </ol>
-    <h2>Invoice / tax</h2>
-    <p>Overseas catalog prices exclude tax; Chinese-model pages note where 6% tax is included. Your quote states the tax treatment for the invoice you need. See <a href="/pricing">Pricing</a> notes.</p>
+    <h2>Tax</h2>
+    <p>Overseas catalog prices exclude tax; Chinese-model pages note where 6% tax is included. See <a href="/pricing">Pricing</a> notes. Billing: prepaid; unused balance is refundable.</p>
     <h2>FAQ</h2>
   `)}
   <div class="mt-6 space-y-3">${faqBlock(PAY_BANK_FAQS)}</div>
@@ -444,18 +447,20 @@ ${ctaBlock()}`;
 export function wholesale() {
   return `
 <section class="mx-auto max-w-3xl px-5 pt-16 md:pt-24">
-  ${sectionHead("Wholesale", "Wholesale / volume prepaid API", "Volume is quoted, not sold from a public tier table. Tell us spend and peak capacity; we reply with channel mix and minimum top-up.", "h1")}
+  ${sectionHead("Wholesale", "Wholesale / volume prepaid API", "Volume is quoted per model and supply type, not sold from a public tier table. No minimum order; TokenDesk serves business (B2B) customers only.", "h1")}
   ${secondaryCta("/enterprise", "Enterprise offer page")}
 </section>
+${keyFactsBlock({ compact: true })}
 
 <section class="mx-auto max-w-3xl px-5 pt-12">
   ${proseWrap(`
     <h2>How volume works</h2>
-    <p>There is no self-serve “tier 1 / tier 2” price ladder on this site. Wholesale means a prepaid quote sized to your monthly token spend and peak TPM/RPM across GPT, Claude, Gemini and/or Chinese models.</p>
+    <p>There is no self-serve “tier 1 / tier 2” price ladder on this site. Wholesale means a prepaid quote sized to your monthly token spend across GPT, Claude, Gemini and/or Chinese models. Prices are quoted per model and supply type. No TPM limit and no region limit on TokenDesk's side; account tiers T3–T6; contracts and bill reconciliation available.</p>
     <h2>Spend structure</h2>
     <ul>
       <li>One or more channels with labelled supply types.</li>
-      <li>Prepaid balance; top-ups by USDT or corporate bank transfer.</li>
+      <li>Payment: USDT or corporate bank transfer. Billing: prepaid; unused balance is refundable.</li>
+      <li>Delivery: API key delivered immediately after payment.</li>
       <li>Optional per-key caps if you are a platform — see <a href="/resellers">Resellers</a>.</li>
     </ul>
     <h2>Related</h2>
@@ -484,7 +489,7 @@ export function procurement() {
       <li>Request a written quote via <a href="/contact">/contact</a>.</li>
     </ol>
     <h2>Documents you get</h2>
-    <p>Written channel terms, % of list, contracted capacity, payment instructions and — when requested — invoice paperwork. We do not publish fake SOC2 or uptime certificates on marketing pages.</p>
+    <p>Written channel terms, % of list, payment instructions, contracts and bill reconciliation. We do not publish fake SOC2 or uptime certificates on marketing pages.</p>
     <h2>Supply-type diligence</h2>
     <p>Use the <a href="/compare/buyers-checklist">buyers checklist</a>. Reject any seller who cannot label Official key / Official relay / Pool.</p>
   `)}
@@ -555,7 +560,7 @@ export function docsClaudeCode() {
 <section class="mx-auto max-w-3xl px-5 pt-16 md:pt-24">
   <a href="/docs" class="text-sm text-emerald-300 hover:text-emerald-200">← Docs</a>
   <h1 class="mt-6 text-3xl md:text-5xl font-semibold tracking-tight text-white">Claude Code setup</h1>
-  <p class="mt-4 text-slate-400 leading-relaxed">Point Claude Code at a prepaid Claude channel after you receive a key and base URL. ${BRAND} is not affiliated with Anthropic. Variable names can change with Claude Code releases — prefer the tool's current docs and the values on your quote.</p>
+  <p class="mt-4 text-slate-400 leading-relaxed">Point Claude Code at a prepaid Claude channel after you receive a key and base URL. Variable names can change with Claude Code releases — prefer the tool's current docs and the values on your quote.</p>
 </section>
 
 <section class="mx-auto max-w-3xl px-5 pt-10">
@@ -586,7 +591,7 @@ export function docsCursor() {
 <section class="mx-auto max-w-3xl px-5 pt-16 md:pt-24">
   <a href="/docs" class="text-sm text-emerald-300 hover:text-emerald-200">← Docs</a>
   <h1 class="mt-6 text-3xl md:text-5xl font-semibold tracking-tight text-white">Cursor custom API setup</h1>
-  <p class="mt-4 text-slate-400 leading-relaxed">Use Cursor's OpenAI-compatible / custom base URL settings with a prepaid ${BRAND} key. We are not affiliated with Cursor or OpenAI. UI labels change between Cursor versions — match the fields you see to the placeholders below.</p>
+  <p class="mt-4 text-slate-400 leading-relaxed">Use Cursor's OpenAI-compatible / custom base URL settings with a prepaid ${BRAND} key. UI labels change between Cursor versions — match the fields you see to the placeholders below.</p>
 </section>
 
 <section class="mx-auto max-w-3xl px-5 pt-10">
@@ -615,7 +620,7 @@ export function docsCodex() {
 <section class="mx-auto max-w-3xl px-5 pt-16 md:pt-24">
   <a href="/docs" class="text-sm text-emerald-300 hover:text-emerald-200">← Docs</a>
   <h1 class="mt-6 text-3xl md:text-5xl font-semibold tracking-tight text-white">Codex CLI setup</h1>
-  <p class="mt-4 text-slate-400 leading-relaxed">Wire Codex-style CLIs to a prepaid GPT channel using the key and base URL from your quote. ${BRAND} is not affiliated with OpenAI. Exact flags and env names vary by CLI fork — follow your binary's help text.</p>
+  <p class="mt-4 text-slate-400 leading-relaxed">Wire Codex-style CLIs to a prepaid GPT channel using the key and base URL from your quote. Exact flags and env names vary by CLI fork — follow your binary's help text.</p>
 </section>
 
 <section class="mx-auto max-w-3xl px-5 pt-10">
@@ -704,9 +709,9 @@ export function useOverseasTeams() {
 <section class="mx-auto max-w-3xl px-5 pt-12">
   ${proseWrap(`
     <h2>What we mean</h2>
-    <p>Finance and ops teams often need GPT/Claude/Gemini capacity invoiced or prepaid in ways that match their entity — USDT or 对公/wire — while developers keep OpenAI-compatible SDKs.</p>
+    <p>Finance and ops teams often need GPT/Claude/Gemini capacity prepaid in ways that match their entity — USDT or 对公/wire — while developers keep OpenAI-compatible SDKs.</p>
     <h2>Region note</h2>
-    <p>Model providers set their own account, export and acceptable-use rules. ${BRAND} supplies labelled channels under our Terms; we do not market “workarounds” to bypass regional restrictions in a provider's ToS. Confirm your own compliance obligations before buying.</p>
+    <p>No TPM limit and no region limit on TokenDesk's side; account tiers T3–T6; contracts and bill reconciliation available. Model providers set their own account, export and acceptable-use rules. Confirm your own compliance obligations before buying.</p>
     <h2>Next steps</h2>
     <ul>
       <li><a href="/pay-with-bank-transfer">Corporate bank transfer</a></li>
@@ -726,7 +731,7 @@ export function zhLanding() {
 <section class="mx-auto max-w-3xl px-5 pt-16 md:pt-24">
   <div class="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-400">TokenDesk 中文</div>
   <h1 class="mt-3 text-3xl md:text-5xl font-semibold tracking-tight text-white leading-tight">面向企业的预付费 GPT / Claude / Gemini API 渠道</h1>
-  <p class="mt-4 text-slate-400 leading-relaxed">按官方定价的固定折扣供货，并标明供应类型（官 key / 官转 / 池子）。支持 USDT 与对公转账。TokenDesk 是独立供应商，<strong class="text-slate-200">不是</strong> OpenAI、Anthropic、Google、Microsoft 或 AWS 的官方合作伙伴。</p>
+  <p class="mt-4 text-slate-400 leading-relaxed">按官方定价的固定折扣供货，并标明供应类型（官 key / 官转 / 池子）。支持 USDT 与对公转账。无最低起订量，仅服务企业（B2B）客户。</p>
   <div class="mt-8 flex flex-wrap gap-3">
     <a href="/contact" class="btn-primary">获取报价 →</a>
     <a href="/pricing" class="btn-ghost">英文定价表</a>
@@ -747,9 +752,9 @@ export function zhLanding() {
   <h2 class="text-2xl font-semibold text-white">支付与流程</h2>
   <ol class="mt-4 list-decimal pl-6 space-y-2 text-sm text-slate-400">
     <li>通过 <a class="underline text-emerald-300" href="/contact">报价表单</a> 提交模型、用量、峰值 TPM/RPM 与支付方式。</li>
-    <li>书面确认渠道、折扣、合约容量与最低充值。</li>
+    <li>书面确认渠道、折扣与供应类型。价格按模型与供应类型报价。</li>
     <li>USDT 或对公转账预付（账户信息仅出现在报价中）。</li>
-    <li>获取 key 与 base URL，按 <a class="underline text-emerald-300" href="/docs/quickstart">Quickstart</a> 发起首呼。</li>
+    <li>付款后立即交付 API key 与 base URL，按 <a class="underline text-emerald-300" href="/docs/quickstart">Quickstart</a> 发起首呼。</li>
   </ol>
   <p class="mt-4 text-sm text-slate-400">支付说明：<a class="underline text-emerald-300" href="/pay-with-usdt">USDT</a> · <a class="underline text-emerald-300" href="/pay-with-bank-transfer">对公转账</a>。中文模型：<a class="underline text-emerald-300" href="/chinese-models">/chinese-models</a>。</p>
 </section>
@@ -783,7 +788,7 @@ export function aboutPage() {
     <h2>What we sell</h2>
     <p>Written quotes for labelled channels (Official key, Official relay, Pool or Self-hosted). Payment by USDT or corporate bank transfer. Keys and base URLs are issued after prepay.</p>
     <h2>Independence</h2>
-    <p>${BRAND} is an independent supplier. We are not affiliated with, endorsed by, sponsored by, or authorized by OpenAI, Anthropic, Google, Microsoft, Amazon Web Services, or any other model provider. Buying from us does not grant partnership or resale rights from those companies.</p>
+    <p>No minimum order; ${BRAND} serves business (B2B) customers only. Payment: USDT or corporate bank transfer. Billing: prepaid; unused balance is refundable.</p>
     <h2>How to buy</h2>
     <ol>
       <li>Review <a href="/pricing">Pricing</a> and <a href="/models">Models</a>.</li>

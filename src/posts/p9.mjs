@@ -69,6 +69,6 @@ export default {
 <li><strong>Bulk / offline jobs:</strong> Batch API where the agent supports it, or a separate lower-priority key.</li>
 <li><strong>Payment:</strong> prepaid USDT or corporate bank transfer so a card decline never stops the team mid-sprint.</li>
 </ul>
-<p><a href="/contact">Request a quote</a> with “Claude Code / Cursor agents”, your peak concurrent sessions, and whether you need Anthropic Messages, OpenAI-compatible, or both. Limited test credit is available for qualified business buyers.</p>
+<p><a href="/contact">Request a quote</a> with “Claude Code / Cursor agents”, your peak concurrent sessions, and whether you need Anthropic Messages, OpenAI-compatible, or both. Testing: about $10 test credit available for official-relay keys only; no trial for official keys.</p>
 `,
 };

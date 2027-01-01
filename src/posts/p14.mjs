@@ -4,10 +4,10 @@ export default {
   description: "Why 429s are often TPM reservation, not raw QPS: Azure OpenAI T3–T6 default TPM/RPM (4M–15M) versus OpenAI usage tiers, production backoff and multi-region design, and how to contract Azure T3–T6 official relay (40%) or official key (60%) capacity in writing.",
   date: "2026-12-08",
   faqs: [
-    ["What are Azure OpenAI T3–T6 default quotas?", "On the gpt-5.5 Global Standard reference table we publish on the homepage, Tier 3 is 4M TPM / 4K RPM, Tier 4 7M / 7K, Tier 5 10M / 10K, Tier 6 15M / 15K. Exact entitlements depend on model, deployment type and Microsoft’s current documentation — your TokenDesk quote states contracted TPM/RPM per model."],
+    ["What are Azure OpenAI T3–T6 default quotas?", "On the gpt-5.5 Global Standard reference table we publish on the homepage, Tier 3 is 4M TPM / 4K RPM, Tier 4 7M / 7K, Tier 5 10M / 10K, Tier 6 15M / 15K. Exact entitlements depend on model, deployment type and Microsoft’s current documentation. TokenDesk has no TPM limit on its side; account tiers T3–T6."],
     ["How is this different from OpenAI Build / Launch / Grow tiers?", "OpenAI’s usage tiers are spend-and-history gated on the OpenAI platform. Azure OpenAI uses a separate quota-tier ladder on the Azure resource. Raising OpenAI tier does not automatically raise Azure quota (and the reverse). See our OpenAI rate-limits guide for Build/Launch/Grow detail."],
     ["Does creating more API keys raise TPM?", "No. TPM and RPM are enforced at the project / deployment / resource scope the upstream defines. Extra keys in the same quota pool share the same ceiling. Split traffic across regions or contracted channels instead."],
-    ["Can TokenDesk promise Microsoft will approve my own T5 application?", "No. Direct Microsoft quota increases are not guaranteed and can take weeks. What we can do is quote prepaid Azure official-relay (40%) or official-key (60%) capacity with contracted TPM/RPM in writing when that capacity is available on our channels."],
+    ["Can TokenDesk promise Microsoft will approve my own T5 application?", "No. Direct Microsoft quota increases are not guaranteed and can take weeks. TokenDesk can quote prepaid Azure official-relay (40%) or official-key (60%) access. No TPM limit and no region limit on TokenDesk's side; account tiers T3–T6; contracts and bill reconciliation available."],
   ],
   html: `
 <aside class="rounded-2xl border border-emerald-400/30 bg-emerald-400/[0.08] px-5 py-4 mb-10">
@@ -47,7 +47,7 @@ export default {
 <li><strong>T5</strong> — 10M TPM / 10K RPM</li>
 <li><strong>T6</strong> — 15M TPM / 15K RPM</li>
 </ul>
-<p>Asking Microsoft to jump you from a low tier to T5/T6 for a product launch is possible but slow and not guaranteed. Model-specific quotas differ; always treat the table as a planning anchor, then lock <strong>contracted TPM/RPM per model</strong> on the quote. Side-by-side of Azure vs OpenAI product paths: <a href="/compare/azure-openai">Azure OpenAI vs OpenAI API</a> and <a href="/blog/azure-openai-vs-openai-api">the blog comparison</a>.</p>
+<p>Asking Microsoft to jump you from a low tier to T5/T6 for a product launch is possible but slow and not guaranteed. Model-specific quotas differ; treat the table as a planning anchor for Azure itself. TokenDesk has no TPM limit on its side; account tiers T3–T6. Side-by-side of Azure vs OpenAI product paths: <a href="/compare/azure-openai">Azure OpenAI vs OpenAI API</a> and <a href="/blog/azure-openai-vs-openai-api">the blog comparison</a>.</p>
 
 <h2>Production architecture that survives spikes</h2>
 <ol>
@@ -64,16 +64,16 @@ export default {
 <p>Pool capacity (OpenAI pool at 10% of list) can absorb overflow for non-critical batch, but it is the wrong primary for a launch where you need predictable identity and written TPM. Label the SKU in your runbook the same way TokenDesk labels the channel.</p>
 
 <h2>Contracting capacity instead of hoping for a portal approval</h2>
-<p>TokenDesk sells <strong>Azure official relay at 40%</strong> of OpenAI list and <strong>Azure official key at 60%</strong>, prepaid. We are not Microsoft; we do not rubber-stamp Azure Portal quota tickets. When capacity is available, your quote can include <strong>written contracted TPM/RPM</strong> aligned with T3–T6-class needs (4M–15M TPM reference range for gpt-5.5-class Global Standard defaults). OpenAI official relay (68%), official key (70%) and pool (10%) remain separate products with their own limits — pool is not a substitute for launch guarantees.</p>
+<p>TokenDesk sells <strong>Azure official relay at 40%</strong> of OpenAI list and <strong>Azure official key at 60%</strong>, prepaid. TokenDesk does not rubber-stamp Azure Portal quota tickets. No TPM limit and no region limit on TokenDesk's side; account tiers T3–T6; contracts and bill reconciliation available. OpenAI official relay (68%), official key (70%) and pool (10%) remain separate products — pool is a different supply type from official relay.</p>
 <p>Live model pages (example <a href="/models/gpt-5-5">gpt-5.5</a>, <a href="/models/gpt-6-2-sol">gpt-6.2-sol</a>) show channel percentages. Homepage tier cards: <a href="/#tiers">/#tiers</a>.</p>
 <h2>Checklist the week before launch</h2>
 <ul>
 <li>Freeze expected peak TPM/RPM per model from a load test, not from hope.</li>
 <li>Confirm Azure deployment type (Global Standard vs regional) matches the quota table you planned against.</li>
 <li>Turn on backoff + dual-channel runbooks; page a human when 429 rate exceeds budget for N minutes.</li>
-<li>Put contracted TPM/RPM and supply type in the same PDF as pricing — verbal Slack promises evaporate at 2 a.m.</li>
+<li>Put supply type and quoted rates in the same written quote as pricing — verbal Slack promises evaporate at 2 a.m.</li>
 </ul>
 
-<p><a href="/contact">Request a quote</a> with target launch TPM/RPM per model, region preference, and whether you need Azure relay, Azure key, or dual-channel failover. Prepaid USDT or corporate bank transfer; limited test credit for qualified business buyers.</p>
+<p><a href="/contact">Request a quote</a> with models, supply type, and whether you need Azure relay, Azure key, or dual-channel failover. Payment: USDT or corporate bank transfer. Testing: about $10 test credit available for official-relay keys only; no trial for official keys.</p>
 `,
 };

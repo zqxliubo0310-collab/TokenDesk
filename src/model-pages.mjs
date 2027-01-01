@@ -51,7 +51,7 @@ export function modelPage(entry) {
   <a href="/models" class="text-sm text-emerald-300 hover:text-emerald-200">← Models</a>
   <div class="mt-4 text-xs font-semibold uppercase tracking-[0.18em] text-emerald-400">${v.name}</div>
   <h1 class="mt-3 text-3xl md:text-5xl font-semibold tracking-tight text-white leading-tight"><span class="font-mono">${m.id}</span> API pricing</h1>
-  <p class="mt-4 text-slate-400 max-w-2xl leading-relaxed">${m.id} API pricing versus the official list (${fmt(m.in)} in / ${fmt(m.out)} out per 1M tokens${hasCache ? `; cached input ${fmt(m.cache)}` : ""}). Best listed channel rate: <strong class="text-emerald-300">${fmt(bestInput)}/1M input</strong> (${bestPct} via ${bestShort}). All ${BRAND} channel rates: ${pctLine} of official list. Supply type is labelled on every channel. ${BRAND} is an independent supplier — not affiliated with the model maker.${sourceUrl ? ` Official list source: <a class="underline text-emerald-300" href="${sourceUrl}" target="_blank" rel="noopener">${v.sourceName}</a>.` : ""}</p>
+  <p class="mt-4 text-slate-400 max-w-2xl leading-relaxed">${m.id} API pricing versus the official list (${fmt(m.in)} in / ${fmt(m.out)} out per 1M tokens${hasCache ? `; cached input ${fmt(m.cache)}` : ""}). Best listed channel rate: <strong class="text-emerald-300">${fmt(bestInput)}/1M input</strong> (${bestPct} via ${bestShort}). All ${BRAND} channel rates: ${pctLine} of official list. Supply type is labelled on every channel. Prices are quoted per model and supply type.${sourceUrl ? ` Official list source: <a class="underline text-emerald-300" href="${sourceUrl}" target="_blank" rel="noopener">${v.sourceName}</a>.` : ""}</p>
   ${checkedBanner(channels)}
   ${m.note ? `<p class="mt-3 text-sm text-amber-200/90">Note: ${m.note}</p>` : ""}
   <div class="mt-8 flex flex-wrap gap-3"><a href="/contact" class="btn-primary">Get a quote →</a><a href="/pricing#${v.id}" class="btn-ghost">Family pricing</a></div>
@@ -77,7 +77,7 @@ export function modelPage(entry) {
 <section class="mx-auto max-w-6xl px-5 pt-14">
   <h2 class="text-xl font-semibold text-white">${BRAND} channels</h2>
   <div class="mt-6 grid gap-5 md:grid-cols-2">${priceCards}</div>
-  <p class="mt-6 text-sm text-slate-400">GPT, Claude and Gemini rates exclude tax; 6% is added if you need an invoice. Prepaid by USDT or corporate bank transfer. Peak TPM/RPM are contracted per quote — not published here.</p>
+  <p class="mt-6 text-sm text-slate-400">GPT, Claude and Gemini rates exclude tax. Payment: USDT or corporate bank transfer. No TPM limit and no region limit on TokenDesk's side; account tiers T3–T6; contracts and bill reconciliation available.</p>
 </section>
 
 <section class="mx-auto max-w-3xl px-5 pt-14">
@@ -145,7 +145,7 @@ export function listOnlyModelPage(entry) {
   <a href="/models" class="text-sm text-emerald-300 hover:text-emerald-200">← Models</a>
   <div class="mt-4 text-xs font-semibold uppercase tracking-[0.18em] text-emerald-400">${vendorName}</div>
   <h1 class="mt-3 text-3xl md:text-5xl font-semibold tracking-tight text-white leading-tight">${name} API access at <span class="bg-gradient-to-r from-amber-200 to-amber-400 bg-clip-text text-transparent">official list price</span></h1>
-  <p class="mt-4 text-slate-400 max-w-2xl leading-relaxed">${name} is listed at <strong class="text-emerald-300">${pctLabel} of the official list price</strong> for now. No channel discount is applied yet, so this page does not publish a USD per-1M figure — the exact amount at 100% of list is stated in your written quote. API model id: <span class="font-mono text-slate-300">${id}</span>. ${BRAND} is an independent supplier and is not affiliated with or authorized by OpenAI or Microsoft.</p>
+  <p class="mt-4 text-slate-400 max-w-2xl leading-relaxed">${name} is listed at <strong class="text-emerald-300">${pctLabel} of the official list price</strong> for now. No channel discount is applied yet, so this page does not publish a USD per-1M figure — the exact amount at 100% of list is stated in your written quote. API model id: <span class="font-mono text-slate-300">${id}</span>. Prices are quoted per model and supply type.</p>
   <div class="mt-8 flex flex-wrap gap-3"><a href="/contact" class="btn-primary">Get a quote →</a><a href="/pricing#${anchor}" class="btn-ghost">See it on Pricing</a><a href="/contact#test-credit" class="btn-ghost">Get free test credit</a></div>
   <aside class="mt-8 rounded-2xl border border-amber-400/30 bg-amber-400/[0.06] px-5 py-4">
     <p class="text-sm font-semibold text-white">Pricing status: official list price only</p>
@@ -173,7 +173,7 @@ export function listOnlyModelPage(entry) {
       </tr></tbody>
     </table>
   </div>
-  <p class="mt-3 text-sm text-slate-500">${note} Official list prices checked ${CHECKED}. GPT prices exclude tax; 6% is added if you need an invoice.</p>
+  <p class="mt-3 text-sm text-slate-500">${note} Official list prices checked ${CHECKED}. GPT prices exclude tax.</p>
 </section>
 
 <section class="mx-auto max-w-6xl px-5 pt-14">
@@ -181,7 +181,7 @@ export function listOnlyModelPage(entry) {
   <ol class="mt-8 grid gap-5 md:grid-cols-3">
     ${[
       ["Request a quote", `Tell us the model (${name}, API id <span class="font-mono">${id}</span>), expected monthly volume and peak TPM/RPM, plus region and payment method.`],
-      ["Agree terms", "We confirm the channel, the 100%-of-list rate, the contracted TPM/RPM and the minimum top-up in writing."],
+      ["Agree terms", "We confirm the channel and the 100%-of-list rate in writing. Prices are quoted per model and supply type. No minimum order."],
       ["Prepay and call", `Top up by USDT or corporate bank transfer, then point an OpenAI-compatible client at the base URL and model id <span class="font-mono">${id}</span>. See <a class="underline text-emerald-300" href="/docs/openai-compatible">OpenAI-compatible setup</a>.`],
     ].map(([t, d], i) => `<li class="rounded-2xl border border-white/10 bg-white/[0.02] p-6"><div class="font-mono text-sm text-emerald-400">0${i + 1}</div><h3 class="mt-2 font-semibold text-white">${t}</h3><p class="mt-2 text-sm text-slate-400 leading-relaxed">${d}</p></li>`).join("")}
   </ol>
