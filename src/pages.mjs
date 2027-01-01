@@ -2,6 +2,8 @@ import { glmFeature } from "./glm-page.mjs";
 import { BRAND, CHECKED, SITE_URL, SOURCES, SUPPLY, VENDORS, CN_MODELS, LIST_ONLY_MODELS, CONTACT, fmt, pctOf } from "./data.mjs";
 import { CHECKOUT_PAGE, quickCheckoutBanner, selfServeCheckoutBlock } from "./checkout.mjs";
 import { BUYER_FAQS, faqDetailsHtml, keyFactsBlock } from "./buyer-facts.mjs";
+import { modelSlug } from "./models-catalog.mjs";
+import { pricingRelatedGuides, resellersRelatedGuides } from "./ia.mjs";
 
 export const badge = (k) => `<span class="${SUPPLY[k].cls}">${SUPPLY[k].label}</span>`;
 export const badges = (arr) => arr.map(badge).join(" ");
@@ -70,7 +72,7 @@ export function modelTable(v, limit) {
       return `<td class="px-3 py-3 text-right whitespace-nowrap"><span class="text-white">${fmt(m.in * c.pct)}</span><span class="text-slate-500"> / </span><span class="text-white">${fmt(m.out * c.pct)}</span></td>`;
     }).join("");
     return `<tr class="border-t border-white/5 hover:bg-white/[0.02]">
-      <td class="py-3 pl-4 pr-3"><div class="font-mono text-[13px] text-white">${m.id}</div>${m.note ? `<div class="text-xs text-slate-500">${m.note}</div>` : ""}</td>
+      <td class="py-3 pl-4 pr-3"><div class="font-mono text-[13px]"><a class="text-emerald-300 hover:text-emerald-200" href="/models/${modelSlug(m.id)}">${m.id}</a></div>${m.note ? `<div class="text-xs text-slate-500">${m.note}</div>` : ""}</td>
       <td class="px-3 py-3 text-right whitespace-nowrap text-slate-500"><span class="line-through">${fmt(m.in)} / ${fmt(m.out)}</span></td>${cells}</tr>`;
   }).join("");
   return `
@@ -353,6 +355,7 @@ ${VENDORS.map((v) => {
   ${sectionHead("FAQ", "Pricing and buyer questions")}
   <div class="mt-8 space-y-3">${faqDetailsHtml(PRICING_FAQS)}</div>
 </section>
+${pricingRelatedGuides()}
 ${ctaBlock()}`;
 }
 
@@ -371,7 +374,7 @@ export function chinese() {
 <section class="mx-auto max-w-6xl px-5 pt-16 md:pt-24">
   ${sectionHead("Chinese models", "GLM, DeepSeek, Kimi, Qwen, Seedance and Wan", "Leading Chinese models through TokenDesk channels (Zhipu, Volcano Engine, Alibaba Cloud, China Mobile Cloud, Moonshot), plan capacity and self-hosted deployments. You pay the percentage shown of the model's official list price. Prices include 6% tax.", "h1")}
   <div class="mt-8 rounded-2xl border border-emerald-400/20 bg-emerald-400/5 px-5 py-4 text-sm text-slate-300 leading-relaxed">
-    <strong class="text-white">For overseas teams.</strong> Buy prepaid access to the Chinese models we list without opening each Chinese cloud console yourself — request a written quote and settle by <a class="underline text-emerald-300" href="/pay-with-usdt">USDT</a> or <a class="underline text-emerald-300" href="/pay-with-bank-transfer">corporate / international bank transfer</a>. We are an independent supplier; we do not claim to bypass any provider's account rules or Terms of Service. See also <a class="underline text-emerald-300" href="/use-cases/overseas-teams">overseas teams</a>, the dedicated <a class="underline text-emerald-300" href="/deepseek-v4-api">DeepSeek V4 API page</a>, <a class="underline text-emerald-300" href="/deepseek-v4-1-flash-1214-api-price">DeepSeek V4.1 Flash 1214 API price</a>, <a class="underline text-emerald-300" href="/glm-5-3">why security teams are testing GLM-5.3</a>, <a class="underline text-emerald-300" href="/glm-5-4-api-pricing">GLM 5.4 API pricing</a> and <a class="underline text-emerald-300" href="/compare/glm-5-4-vs-deepseek-v4-1-flash">GLM-5.4 vs DeepSeek V4.1 Flash</a>.
+    <strong class="text-white">For overseas teams.</strong> Buy prepaid access to the Chinese models we list without opening each Chinese cloud console yourself — request a written quote and settle by <a class="underline text-emerald-300" href="/pay-with-usdt">USDT</a> or <a class="underline text-emerald-300" href="/pay-with-bank-transfer">corporate / international bank transfer</a>. We are an independent supplier; we do not claim to bypass any provider's account rules or Terms of Service. See also <a class="underline text-emerald-300" href="/use-cases/overseas-teams">overseas teams</a>, the dedicated <a class="underline text-emerald-300" href="/deepseek-v4-api">DeepSeek V4 API page</a>, <a class="underline text-emerald-300" href="/deepseek-v4-1-flash-1214-api-price">DeepSeek V4.1 Flash 1214 API price</a>, <a class="underline text-emerald-300" href="/glm-5-3">why security teams are testing GLM-5.3</a>, <a class="underline text-emerald-300" href="/glm-5-4-api-pricing">GLM 5.4 API pricing</a> and <a class="underline text-emerald-300" href="/compare/glm-5-4-vs-deepseek-v4-1-flash">GLM-5.4 vs DeepSeek V4.1 Flash</a>. Related guides: <a class="underline text-emerald-300" href="/buy-ai-api-tokens">buy AI API tokens</a>, <a class="underline text-emerald-300" href="/tpm-rate-limit">TPM rate limits</a> and <a class="underline text-emerald-300" href="/ai-api-budget-limits">budget limits</a>.
   </div>
   <div class="mt-10 overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.02]">
     <table class="w-full min-w-[820px] text-sm">
@@ -634,7 +637,7 @@ export function docsHome() {
       ["Prepay", "Payment: USDT or corporate bank transfer. Billing: prepaid; unused balance is refundable per the <a class='underline text-emerald-300' href='/refund'>Refund &amp; Balance Policy</a>."],
       ["Receive key + base URL", "Delivery: API key delivered immediately after payment. You also get a base URL and the model ids for your channel. Keep them like passwords."],
       ["Call the API", "Point your OpenAI-compatible client at the base URL. See <a class='underline text-emerald-300' href='/docs/openai-compatible'>OpenAI-compatible setup</a>."],
-      ["Monitor usage", "Usage is deducted from your prepaid balance. Ask for a usage statement by key and model anytime."],
+      ["Monitor usage", "Usage is deducted from your prepaid balance. Ask for a usage statement by key and model anytime. See <a class='underline text-emerald-300' href='/openai-api-usage-tracking'>usage tracking</a> and <a class='underline text-emerald-300' href='/ai-api-budget-limits'>budget limits</a>."],
     ].map(([t,d],i)=>`<li class="rounded-2xl border border-white/10 bg-white/[0.02] p-6"><div class="font-mono text-sm text-emerald-400">0${i+1}</div><h2 class="mt-2 text-lg font-semibold text-white">${t}</h2><p class="mt-2 text-sm text-slate-400 leading-relaxed">${d}</p></li>`).join("")}
   </ol>
   <div class="mt-12 grid gap-4 sm:grid-cols-2">
@@ -693,6 +696,7 @@ print("model returned:", r.model)</pre>
     <li>Streaming works if you need it (<code class="text-emerald-200">stream: true</code>).</li>
   </ul>
   <p class="mt-6 text-sm text-slate-500">Base URLs are issued per account and can change if we migrate infrastructure. Always use the value in your latest quote or welcome message — do not hard-code a hostname from this page.</p>
+  <p class="mt-4 text-sm text-slate-400">What the compatible relay is: <a class="underline text-emerald-300" href="/openai-compatible-api-relay">OpenAI-compatible API relay</a>. Cursor setup: <a class="underline text-emerald-300" href="/cursor-openai-compatible-api">Cursor OpenAI-compatible API</a> and <a class="underline text-emerald-300" href="/docs/cursor">/docs/cursor</a>.</p>
 </section>
 ${ctaBlock()}`;
 }
@@ -723,7 +727,7 @@ export function enterprise() {
   <div class="mt-12 grid gap-5 md:grid-cols-3">
     ${[
       ["Named channels", "Azure and OpenAI official relay, official key and (for OpenAI) pool; Claude AWS Bedrock, enterprise-subscription and ccmax official relays; Gemini Google Cloud relay — each with a published % of official list price. Prices are quoted per model and supply type."],
-      ["Limits and tiers", "No TPM limit and no region limit on TokenDesk's side; account tiers T3–T6; contracts and bill reconciliation available."],
+      ["Limits and tiers", "No TPM limit and no region limit on TokenDesk's side; account tiers T3–T6; contracts and bill reconciliation available. Upstream limits are explained on <a class=\"underline text-emerald-300\" href=\"/openai-api-rate-limits\">OpenAI API rate limits</a> and <a class=\"underline text-emerald-300\" href=\"/azure-openai-quota\">Azure OpenAI quota</a>."],
       ["Finance-friendly payment", "Payment: USDT or corporate bank transfer. Billing: prepaid; unused balance is refundable."],
       ["Reseller-ready", "Separate keys per project or end customer, with per-key spend caps on request."],
       ["Test before you scale", `Testing: about $10 test credit available for official-relay keys only; no trial for official keys. <a class="underline text-emerald-300" href="/contact#test-credit">Request it with your quote</a>.`],
@@ -810,6 +814,7 @@ ${keyFactsBlock({ compact: true })}
   ${sectionHead("FAQ", "Reseller and wholesale questions")}
   <div class="mt-8 space-y-3">${faqHtml}</div>
 </section>
+${resellersRelatedGuides()}
 ${ctaBlock()}`;
 }
 

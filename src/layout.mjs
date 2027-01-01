@@ -1,17 +1,7 @@
 import { BRAND, SITE_URL, CONTACT } from "./data.mjs";
-import { CHECKOUT_PAGE, checkoutHydrationScript } from "./checkout.mjs";
-
-const NAV = [
-  ["/pricing", "Pricing"],
-  ["/models", "Models"],
-  ["/playground", "Playground"],
-  ["/chinese-models", "CN models"],
-  ["/docs", "Docs"],
-  ["/enterprise", "Enterprise"],
-  ["/resellers", "Resellers"],
-  ["/blog", "Blog"],
-  ["/faq", "FAQ"],
-];
+import { checkoutHydrationScript } from "./checkout.mjs";
+import { NAV_MENUS, footerColumns } from "./ia.mjs";
+import { breadcrumbHtml, breadcrumbLd } from "./breadcrumbs.mjs";
 
 export const DISCLAIMER = `No minimum order; ${BRAND} serves business (B2B) customers only. Payment: USDT or corporate bank transfer. Billing: prepaid; unused balance is refundable. Product and model names are trademarks of their respective owners and are used only to describe compatibility and supply.`;
 
@@ -70,8 +60,31 @@ function articleQuoteCta() {
 export function page({ title, description, keywords = "", path, body, type = "website", jsonld = null, lang = "en", altUrls = null }) {
   const url = SITE_URL + (path === "/" ? "/" : path);
   const articleCtaHtml = type === "article" ? articleQuoteCta() : "";
-  const nav = NAV.map(([href, label]) => `<a href="${href}" class="text-sm text-slate-300 hover:text-white transition whitespace-nowrap">${label}</a>`).join("");
+  const crumbs = breadcrumbHtml(path, title);
+  const crumbLd = breadcrumbLd(path, title);
   const ogLocale = String(lang).toLowerCase().startsWith("zh") ? "zh_CN" : "en_US";
+
+  const desktopNav = NAV_MENUS.map((menu) => {
+    if (menu.href) {
+      return `<a href="${menu.href}" class="text-sm text-slate-300 hover:text-white transition whitespace-nowrap">${menu.label}</a>`;
+    }
+    const items = menu.items.map(([href, label]) => `<a href="${href}" class="block rounded-lg px-3 py-2 text-sm text-slate-300 hover:bg-white/5 hover:text-white">${label}</a>`).join("");
+    return `<div class="relative group">
+      <button type="button" class="text-sm text-slate-300 hover:text-white transition whitespace-nowrap" aria-expanded="false" aria-haspopup="true" data-nav-toggle="${menu.id}">${menu.label}</button>
+      <div class="invisible absolute left-0 top-full z-50 mt-2 min-w-[14rem] rounded-xl border border-white/10 bg-[#0b1120] p-2 opacity-0 shadow-xl transition" data-nav-menu="${menu.id}">${items}</div>
+    </div>`;
+  }).join("");
+
+  const mobileNav = NAV_MENUS.map((menu) => {
+    if (menu.href) return `<a href="${menu.href}" class="block py-2 text-sm text-slate-200">${menu.label}</a>`;
+    return `<details class="border-b border-white/5 py-1"><summary class="cursor-pointer py-2 text-sm text-slate-200">${menu.label}</summary><div class="pb-2 pl-3">${menu.items.map(([href, label]) => `<a href="${href}" class="block py-1.5 text-sm text-slate-400">${label}</a>`).join("")}</div></details>`;
+  }).join("");
+
+  const footerHtml = footerColumns().map((col) => `
+      <details class="md:open" open>
+        <summary class="cursor-pointer text-xs uppercase tracking-wider text-slate-500 md:pointer-events-none">${col.title}</summary>
+        <ul class="mt-3 space-y-2 text-sm">${col.links.map(([href, label]) => `<li><a class="text-slate-300 hover:text-white" href="${href}">${label}</a></li>`).join("")}</ul>
+      </details>`).join("");
 
   const hreflangTags = altUrls
     ? Object.entries(altUrls)
@@ -82,7 +95,7 @@ export function page({ title, description, keywords = "", path, body, type = "we
         .join("\n")
     : "";
 
-  const graph = [organizationLd(), websiteLd(), ...asGraphNodes(jsonld)];
+  const graph = [organizationLd(), websiteLd(), ...asGraphNodes(jsonld), ...(crumbLd ? [crumbLd] : [])];
   const schemaScript = `<script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org",
     "@graph": graph,
@@ -136,57 +149,122 @@ ${schemaScript}
       <span class="grid place-items-center h-8 w-8 rounded-lg bg-gradient-to-br from-emerald-400 to-cyan-500 text-[#04110c] text-sm font-bold">TD</span>
       <span>${BRAND}</span>
     </a>
-    <nav class="hidden md:flex items-center gap-5 lg:gap-6" aria-label="Primary">${nav}</nav>
+    <div class="hidden lg:flex items-center gap-3 min-w-0 flex-1">
+      <label class="relative min-w-0 flex-1 max-w-xs">
+        <span class="sr-only">Search models and docs</span>
+        <input id="site-search" type="search" placeholder="Search models or docs" class="input py-2 text-sm" autocomplete="off" aria-autocomplete="list" aria-controls="site-search-results">
+        <div id="site-search-results" class="absolute left-0 right-0 top-full z-50 mt-1 hidden max-h-72 overflow-auto rounded-xl border border-white/10 bg-[#0b1120] p-2 shadow-xl"></div>
+      </label>
+      <nav class="flex items-center gap-4" aria-label="Primary">${desktopNav}</nav>
+    </div>
     <div class="flex items-center gap-2 shrink-0">
-      <a href="${CHECKOUT_PAGE}" class="btn-primary text-sm py-2 px-3 sm:px-4 whitespace-nowrap">Buy Test Pack ($20)</a>
-      <a href="/contact" class="btn-ghost text-sm py-2 px-3 hidden lg:inline-flex">Get a quote</a>
+      <button type="button" id="mobile-menu-btn" class="lg:hidden rounded-lg border border-white/15 px-3 py-2 text-sm text-slate-200" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+      <a href="/contact" class="btn-primary text-sm py-2 px-3 sm:px-4 whitespace-nowrap">Get a quote</a>
     </div>
   </div>
-  <nav class="md:hidden flex gap-5 overflow-x-auto px-5 pb-3 -mt-1" aria-label="Mobile">${nav}</nav>
+  <div id="mobile-menu" class="lg:hidden hidden border-t border-white/5 px-5 py-3">
+    <label class="block mb-3">
+      <span class="sr-only">Search models and docs</span>
+      <input id="site-search-mobile" type="search" placeholder="Search models or docs" class="input py-2 text-sm" autocomplete="off">
+      <div id="site-search-results-mobile" class="mt-1 hidden max-h-56 overflow-auto rounded-xl border border-white/10 bg-[#0b1120] p-2"></div>
+    </label>
+    <nav aria-label="Mobile">${mobileNav}<a href="/contact" class="mt-2 block py-2 text-sm text-emerald-300">Get a quote</a></nav>
+  </div>
 </header>
 <main>
+${crumbs}
 ${body}
 </main>
 <footer class="border-t border-white/5 mt-24">
-  <div class="mx-auto max-w-6xl px-5 py-12 grid gap-10 md:grid-cols-4">
-    <div class="md:col-span-2">
+  <div class="mx-auto max-w-6xl px-5 py-12">
+    <div class="mb-10 max-w-xl">
       <div class="font-semibold text-white">${BRAND}</div>
-      <p class="mt-3 text-sm text-slate-400 max-w-md">Prepaid API capacity for businesses and resellers: GPT, Claude, Gemini and leading Chinese models, with the supply type stated for every channel. No minimum order; TokenDesk serves business (B2B) customers only. Payment: USDT or corporate bank transfer.</p>
+      <p class="mt-3 text-sm text-slate-400">Prepaid API capacity for businesses and resellers: GPT, Claude, Gemini and leading Chinese models, with the supply type stated for every channel. No minimum order; TokenDesk serves business (B2B) customers only. Payment: USDT or corporate bank transfer.</p>
       <p class="mt-3 text-sm text-slate-400">Contact: <a class="underline hover:text-white" href="mailto:${CONTACT.email}">${CONTACT.email}</a> · <a class="underline hover:text-white" href="${CONTACT.xUrl}" rel="noopener" target="_blank">@${CONTACT.xHandle} on X</a> · <a class="underline hover:text-white" href="/contact">quote form</a></p>
-      <p class="mt-3 text-sm text-slate-400">Popular: <a class="underline hover:text-white" href="/openai-api-proxy">OpenAI API proxy</a> · <a class="underline hover:text-white" href="/resellers">Resellers</a> · <a class="underline hover:text-white" href="/openai-api-reseller">OpenAI API reseller</a> · <a class="underline hover:text-white" href="/bulk-api-credits">Bulk API credits</a> · <a class="underline hover:text-white" href="/pay-with-usdt">Pay with USDT</a> · <a class="underline hover:text-white" href="/claude-bedrock-relay">Claude Bedrock relay</a> · <a class="underline hover:text-white" href="/deepseek-v4-api">DeepSeek V4 API</a> · <a class="underline hover:text-white" href="/pricing">pricing</a></p>
     </div>
-    <div>
-      <div class="text-xs uppercase tracking-wider text-slate-500">Site</div>
-      <ul class="mt-3 space-y-2 text-sm">
-        <li><a class="text-slate-300 hover:text-white" href="/pricing">Pricing</a></li>
-        <li><a class="text-slate-300 hover:text-white" href="/models">Models</a></li>
-        <li><a class="text-slate-300 hover:text-white" href="/playground">Playground</a></li>
-        <li><a class="text-slate-300 hover:text-white" href="${CHECKOUT_PAGE}">Checkout</a></li>
-        <li><a class="text-slate-300 hover:text-white" href="/docs">Docs</a></li>
-        <li><a class="text-slate-300 hover:text-white" href="/enterprise">Enterprise</a></li>
-        <li><a class="text-slate-300 hover:text-white" href="/resellers">Resellers</a></li>
-        <li><a class="text-slate-300 hover:text-white" href="/chinese-models">Chinese models</a></li>
-        <li><a class="text-slate-300 hover:text-white" href="/about">About</a></li>
-        <li><a class="text-slate-300 hover:text-white" href="/zh">中文</a></li>
-        <li><a class="text-slate-300 hover:text-white" href="/blog">Blog</a></li>
-        <li><a class="text-slate-300 hover:text-white" href="/blog#guides">Guides</a></li>
-        <li><a class="text-slate-300 hover:text-white" href="/faq">FAQ</a></li>
-        <li><a class="text-slate-300 hover:text-white" href="/contact">Get a quote</a></li>
-      </ul>
-    </div>
-    <div>
-      <div class="text-xs uppercase tracking-wider text-slate-500">Legal</div>
-      <ul class="mt-3 space-y-2 text-sm">
-        <li><a class="text-slate-300 hover:text-white" href="/terms">Terms of Service</a></li>
-        <li><a class="text-slate-300 hover:text-white" href="/privacy">Privacy Policy</a></li>
-        <li><a class="text-slate-300 hover:text-white" href="/refund">Refund &amp; Balance Policy</a></li>
-      </ul>
-    </div>
+    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">${footerHtml}</div>
   </div>
   <div class="border-t border-white/5">
     <p class="mx-auto max-w-6xl px-5 py-6 text-xs leading-relaxed text-slate-500">${DISCLAIMER}</p>
   </div>
 </footer>
+<script>
+(() => {
+  const btn = document.getElementById("mobile-menu-btn");
+  const menu = document.getElementById("mobile-menu");
+  if (btn && menu) btn.addEventListener("click", () => {
+    const open = menu.classList.toggle("hidden") === false;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  const closeMenus = () => {
+    document.querySelectorAll("[data-nav-toggle]").forEach((toggle) => toggle.setAttribute("aria-expanded", "false"));
+    document.querySelectorAll("[data-nav-menu]").forEach((panel) => {
+      panel.classList.add("invisible", "opacity-0");
+      panel.classList.remove("visible", "opacity-100");
+    });
+  };
+  const openMenu = (id) => {
+    closeMenus();
+    const toggle = document.querySelector('[data-nav-toggle="' + id + '"]');
+    const panel = document.querySelector('[data-nav-menu="' + id + '"]');
+    if (toggle) toggle.setAttribute("aria-expanded", "true");
+    if (panel) {
+      panel.classList.remove("invisible", "opacity-0");
+      panel.classList.add("visible", "opacity-100");
+    }
+  };
+  document.querySelectorAll("[data-nav-toggle]").forEach((toggle) => {
+    const id = toggle.getAttribute("data-nav-toggle");
+    const wrap = toggle.parentElement;
+    toggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = toggle.getAttribute("aria-expanded") === "true";
+      if (open) closeMenus();
+      else openMenu(id);
+    });
+    if (wrap) {
+      wrap.addEventListener("click", (e) => e.stopPropagation());
+    }
+    toggle.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeMenus();
+      if (e.key === "ArrowDown") { e.preventDefault(); openMenu(id); }
+    });
+  });
+  document.addEventListener("click", () => closeMenus());
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenus(); });
+  const bindSearch = (inputId, boxId) => {
+    const input = document.getElementById(inputId);
+    const box = document.getElementById(boxId);
+    if (!input || !box) return;
+    let index = [];
+    const render = (q) => {
+      const query = q.trim().toLowerCase();
+      if (!query) { box.classList.add("hidden"); box.innerHTML = ""; return; }
+      const hits = index.filter((row) => (row.title + " " + row.path + " " + (row.extra || "")).toLowerCase().includes(query)).slice(0, 8);
+      box.innerHTML = hits.length
+        ? hits.map((row) => '<a class="block rounded-lg px-3 py-2 text-sm text-slate-300 hover:bg-white/5 hover:text-white" href="' + row.path + '">' + row.title + (row.english ? ' <span class="text-xs text-slate-500">English</span>' : "") + "</a>").join("")
+        : '<p class="px-3 py-2 text-sm text-slate-500">No matches. Try a model id or docs page.</p>';
+      box.classList.remove("hidden");
+    };
+    fetch("/search-index.json").then((r) => r.json()).then((data) => { index = data; }).catch(() => {});
+    input.addEventListener("input", () => render(input.value));
+    input.addEventListener("keydown", (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); input.focus(); }
+    });
+  };
+  bindSearch("site-search", "site-search-results");
+  bindSearch("site-search-mobile", "site-search-results-mobile");
+  document.addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      const input = document.getElementById("site-search") || document.getElementById("site-search-mobile");
+      if (input) { e.preventDefault(); input.focus(); }
+    }
+  });
+  if (window.matchMedia("(max-width: 767px)").matches) {
+    document.querySelectorAll("footer details").forEach((d) => { d.open = false; });
+  }
+})();
+</script>
 ${articleCtaHtml}
 ${checkoutHydrationScript()}
 </body>

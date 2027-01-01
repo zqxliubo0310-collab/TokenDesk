@@ -47,7 +47,7 @@ export default {
 <li><strong>T5</strong> — 10M TPM / 10K RPM</li>
 <li><strong>T6</strong> — 15M TPM / 15K RPM</li>
 </ul>
-<p>Asking Microsoft to jump you from a low tier to T5/T6 for a product launch is possible but slow and not guaranteed. Model-specific quotas differ; treat the table as a planning anchor for Azure itself. TokenDesk has no TPM limit on its side; account tiers T3–T6. Side-by-side of Azure vs OpenAI product paths: <a href="/compare/azure-openai">Azure OpenAI vs OpenAI API</a> and <a href="/blog/azure-openai-vs-openai-api">the blog comparison</a>.</p>
+<p>Quota assignment and S0 billing are separate topics: see <a href="/azure-openai-quota">Azure OpenAI quota</a>, <a href="/azure-openai-rate-limits">Azure OpenAI rate limits</a>, and <a href="/azure-openai-s0-pricing-tier">Azure OpenAI S0 pricing tier</a>. Asking Microsoft to jump you from a low tier to T5/T6 for a product launch is possible but slow and not guaranteed. Model-specific quotas differ; treat the table as a planning anchor for Azure itself. TokenDesk has no TPM limit on its side; account tiers T3–T6. Side-by-side of Azure vs OpenAI product paths: <a href="/compare/azure-openai">Azure OpenAI vs OpenAI API</a> and <a href="/blog/azure-openai-vs-openai-api">the blog comparison</a>.</p>
 
 <h2>Production architecture that survives spikes</h2>
 <ol>

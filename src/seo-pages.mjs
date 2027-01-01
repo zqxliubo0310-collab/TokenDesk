@@ -2,6 +2,7 @@ import { BRAND, CHECKED, SOURCES, SUPPLY, VENDORS, LIST_ONLY_MODELS, CONTACT, pc
 import { listOverseasModels } from "./models-catalog.mjs";
 import { sectionHead, ctaBlock, channelTable, modelTable, badge, badges, listOnlyTable, listOnlyForVendor, listOnlyFeature } from "./pages.mjs";
 import { keyFactsBlock } from "./buyer-facts.mjs";
+import { relatedGuidesBlock, vendorGuideLinks } from "./ia.mjs";
 
 const vendor = (id) => VENDORS.find((v) => v.id === id);
 const ch = (vendorOrId, id) => channelById(vendorOrId, id);
@@ -71,10 +72,11 @@ ${listOnlyFeature()}
   <h2 class="text-2xl md:text-3xl font-semibold text-white">GPT channels</h2>
   <p class="mt-3 text-slate-400 max-w-2xl">Rates are a fixed percentage of <a class="underline text-emerald-300" href="${SOURCES.openai}" rel="noopener" target="_blank">OpenAI's published list</a>. Checked ${CHECKED}. Tax notes are on <a class="underline text-emerald-300" href="/pricing">Pricing</a>.</p>
   <div class="mt-6">${channelTable(v)}</div>
-  <h3 class="mt-10 text-lg font-semibold text-white">Sample per-model prices</h3>
-  <div class="mt-4">${modelTable(v, 6)}</div>
+  <h3 class="mt-10 text-lg font-semibold text-white">All GPT models</h3>
+  <div class="mt-4">${modelTable(v)}</div>
   <p class="mt-4 text-sm text-slate-500">Full model list and footnotes: <a class="underline text-emerald-300" href="/pricing#gpt">/pricing#gpt</a>. Deeper channel write-up: <a class="underline text-emerald-300" href="/blog/gpt-api-pricing-by-channel-2026">GPT API pricing by channel</a>.</p>
 </section>
+${relatedGuidesBlock({ heading: "GPT limits, quota and pricing guides", items: vendorGuideLinks("gpt") })}
 
 <section class="mx-auto max-w-6xl px-5 pt-16">
   ${sectionHead("Billing", "Prepaid USDT or corporate bank transfer")}
@@ -89,7 +91,8 @@ ${listOnlyFeature()}
   <ul class="mt-6 list-disc pl-6 space-y-2 text-slate-400 text-sm max-w-3xl">
     <li>Product and agent teams that want GPT at a contracted % of list without card billing.</li>
     <li>Buyers comparing Azure OpenAI vs OpenAI API paths — see <a class="underline text-emerald-300" href="/compare/azure-openai">Azure OpenAI comparison</a>.</li>
-    <li>Coding tools that take a custom base URL (Cursor, Codex) — <a class="underline text-emerald-300" href="/use-cases/ai-coding-tools">AI coding tools use case</a>.</li>
+    <li>Coding tools that take a custom base URL (Cursor, Codex) — <a class="underline text-emerald-300" href="/use-cases/ai-coding-tools">AI coding tools use case</a> and <a class="underline text-emerald-300" href="/cursor-openai-compatible-api">Cursor OpenAI-compatible API</a>.</li>
+    <li>Buying prepaid GPT tokens — <a class="underline text-emerald-300" href="/buy-ai-api-tokens">buy AI API tokens</a>. Wholesale GPT supply — <a class="underline text-emerald-300" href="/openai-compatible-api-wholesale-supplier">OpenAI-compatible wholesale supplier</a>.</li>
     <li>Teams searching for an OpenAI API proxy — the dedicated <a class="underline text-emerald-300" href="/openai-api-proxy">OpenAI API proxy guide</a> explains the relay model, channels and verification.</li>
     <li>Platforms that resell GPT — <a class="underline text-emerald-300" href="/openai-api-reseller">OpenAI API reseller</a>. Volume GPT purchasing — <a class="underline text-emerald-300" href="/openai-api-wholesale">OpenAI API wholesale</a>.</li>
   </ul>
@@ -115,10 +118,11 @@ export function claudeApi() {
   <h2 class="text-2xl md:text-3xl font-semibold text-white">Claude channels</h2>
   <p class="mt-3 text-slate-400 max-w-2xl">Percentages of <a class="underline text-emerald-300" href="${SOURCES.anthropic}" rel="noopener" target="_blank">Anthropic's published Claude API rates</a>. Checked ${CHECKED}.</p>
   <div class="mt-6">${channelTable(v)}</div>
-  <h3 class="mt-10 text-lg font-semibold text-white">Sample per-model prices</h3>
-  <div class="mt-4">${modelTable(v, 6)}</div>
+  <h3 class="mt-10 text-lg font-semibold text-white">All Claude models</h3>
+  <div class="mt-4">${modelTable(v)}</div>
   <p class="mt-4 text-sm text-slate-500">Full tables: <a class="underline text-emerald-300" href="/pricing#claude">/pricing#claude</a> · Guide: <a class="underline text-emerald-300" href="/blog/claude-api-pricing-2026">Claude API pricing 2026</a>.</p>
 </section>
+${relatedGuidesBlock({ heading: "Claude buying and limits guides", items: vendorGuideLinks("claude") })}
 
 <section class="mx-auto max-w-6xl px-5 pt-16">
   <div class="grid gap-5 md:grid-cols-3">
@@ -148,10 +152,11 @@ export function geminiApi() {
   <h2 class="text-2xl md:text-3xl font-semibold text-white">Gemini channel</h2>
   <p class="mt-3 text-slate-400 max-w-2xl">Rates as a percentage of the <a class="underline text-emerald-300" href="${SOURCES.google}" rel="noopener" target="_blank">Gemini Developer API paid-tier list</a>. Google Cloud (Vertex) bases can differ; your quote states which base is used. Checked ${CHECKED}.</p>
   <div class="mt-6">${channelTable(v)}</div>
-  <h3 class="mt-10 text-lg font-semibold text-white">Sample per-model prices</h3>
-  <div class="mt-4">${modelTable(v, 6)}</div>
+  <h3 class="mt-10 text-lg font-semibold text-white">All Gemini models</h3>
+  <div class="mt-4">${modelTable(v)}</div>
   <p class="mt-4 text-sm text-slate-500">Image models (Nano Banana) are included in the channel coverage — see <a class="underline text-emerald-300" href="/blog/gemini-nano-banana-api-pricing">Gemini Nano Banana API pricing</a> and <a class="underline text-emerald-300" href="/pricing#gemini">/pricing#gemini</a>. Platforms that resell Gemini: <a class="underline text-emerald-300" href="/gemini-api-reseller">/gemini-api-reseller</a>.</p>
 </section>
+${relatedGuidesBlock({ heading: "Gemini buying and limits guides", items: vendorGuideLinks("gemini") })}
 
 <section class="mx-auto max-w-6xl px-5 pt-16">
   <div class="grid gap-5 md:grid-cols-2">
@@ -252,7 +257,8 @@ ${keyFactsBlock()}
   ${proseWrap(`<p>Overseas Gemini channels on this site are <strong>Official relay</strong> unless a quote says otherwise. GPT includes Azure and OpenAI official relay, official key, and an OpenAI <strong>pool</strong>. Claude includes AWS Bedrock, Anthropic enterprise-subscription and ccmax official relays. Some Chinese-model rows are Official key, Pool or Self-hosted — see <a href="/chinese-models">Chinese models</a>.</p>
   <p>No minimum order; TokenDesk serves business (B2B) customers only. Payment: USDT or corporate bank transfer. Delivery: API key delivered immediately after payment. Billing: prepaid; unused balance is refundable.</p>
   <p>Testing: about $10 test credit available for official-relay keys only; no trial for official keys. No TPM limit and no region limit on TokenDesk's side; account tiers T3–T6; contracts and bill reconciliation available.</p>
-  <p>Full narrative guide: <a href="/blog/official-api-key-vs-relay-vs-pool">Official API key vs relay vs pool</a>. Next step: <a href="/verify">verify the model</a> before you scale. Rates: <a href="/pricing">/pricing</a>.</p>`)}
+  <p>Full narrative guide: <a href="/blog/official-api-key-vs-relay-vs-pool">Official API key vs relay vs pool</a>. Next step: <a href="/verify">verify the model</a> before you scale. Rates: <a href="/pricing">/pricing</a>.</p>
+  <p>If you are comparing a multi-model gateway with labelled B2B channels, read <a href="/compare/openrouter">OpenRouter alternative for B2B</a>.</p>`)}
 </section>
 ${ctaBlock()}`;
 }
@@ -373,7 +379,7 @@ export function compareBuyersChecklist() {
         <p class="mt-1 text-sm text-slate-300"><span class="text-slate-500">${BRAND}:</span> ${us}</p>
       </li>`).join("")}
   </ol>
-  <p class="mt-8 text-sm text-slate-500">Expanded narrative: <a class="underline text-emerald-300" href="/blog/cheap-openai-api-alternative-checklist">Cheap OpenAI API alternative checklist</a>.</p>
+  <p class="mt-8 text-sm text-slate-500">Expanded narrative: <a class="underline text-emerald-300" href="/blog/cheap-openai-api-alternative-checklist">Cheap OpenAI API alternative checklist</a>. Gateway comparison: <a class="underline text-emerald-300" href="/compare/openrouter">OpenRouter alternative for B2B</a>.</p>
 </section>
 ${ctaBlock()}`;
 }

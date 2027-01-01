@@ -7,13 +7,14 @@ import { CHECKOUT_FALLBACKS } from "../src/playground-api.mjs";
 import { playgroundPage } from "../src/playground-page.mjs";
 
 describe("self-serve checkout CTAs", () => {
-  it("puts a Buy Test Pack button in the global header", () => {
+  it("puts Get a quote in the header and keeps Buy Test Pack in the Solutions menu", () => {
     const html = page({
       title: "Test",
       description: "Test",
       path: "/",
       body: "<p>body</p>",
     });
+    assert.match(html, /Get a quote/);
     assert.match(html, /Buy Test Pack \(\$20\)/);
     assert.match(html, /href="\/playground#tiers"/);
     assert.match(html, /data-checkout/);

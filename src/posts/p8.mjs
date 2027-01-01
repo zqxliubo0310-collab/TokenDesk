@@ -41,17 +41,17 @@ export default {
 <h2>How TokenDesk differs (factually)</h2>
 <ul>
 <li><strong>Channels are a fixed % of official list</strong>, published on <a href="/pricing">/pricing</a>: GPT Azure official relay 40%, Azure official key 60%, OpenAI official relay 68%, OpenAI official key 70%, OpenAI pool 10%; Claude AWS Bedrock 65–70%, enterprise-subscription official relay 85%, ccmax official relay 30%; Gemini Google Cloud relay 45%.</li>
-<li><strong>Supply type is labelled</strong> on every channel (Official relay, Official key, or Pool). Gemini is official relay; GPT includes Azure and OpenAI official relay, official key, and an OpenAI pool; Claude includes AWS Bedrock, enterprise-subscription and ccmax official relays. We do not claim to be an OpenAI, Anthropic or Google partner.</li>
+<li><strong>Supply type is labelled</strong> on every channel (Official relay, Official key, or Pool). Gemini is official relay; GPT includes Azure and OpenAI official relay, official key, and an OpenAI pool; Claude includes AWS Bedrock, enterprise-subscription and ccmax official relays.</li>
 <li><strong>Payment is prepaid</strong> by USDT or corporate bank transfer. Unused balance is refundable per our <a href="/refund">policy</a>.</li>
 <li><strong>Chinese models</strong> (DeepSeek, Kimi, GLM, Qwen, Seedance, Wan) are listed separately on <a href="/chinese-models">/chinese-models</a>.</li>
 <li><strong>Model catalog is smaller</strong> than OpenRouter by design — we sell contracted channels, not every model on the internet.</li>
 </ul>
-<p>TokenDesk is an independent supplier. Buying from us does not give you any rights from OpenAI, Anthropic, Google, Microsoft or AWS.</p>
+<p>Side-by-side criteria for B2B buyers are on <a href="/compare/openrouter">OpenRouter alternative for B2B</a>. Relay setup is explained on <a href="/openai-compatible-api-relay">OpenAI-compatible API relay</a>.</p>
 
 <h2>Who should stay on OpenRouter</h2>
 <ul>
 <li>You want the widest model catalog and public leaderboards.</li>
-<li>Card or OpenRouter invoicing works for your finance team.</li>
+<li>Card or OpenRouter billing works for your finance team.</li>
 <li>Near-list pricing plus a small credit fee is acceptable.</li>
 </ul>
 
