@@ -11,6 +11,7 @@ export default {
   date: "2026-12-05",
   html: `
 <p>Rate limits are the most common reason a working prototype falls over in production. For the keyword guides, read <a href="/openai-api-rate-limits">OpenAI API rate limits</a> and <a href="/openai-api-usage-tiers">OpenAI API usage tiers</a>. This article is the planning companion: how to estimate peak traffic, compare Azure quota tiers, and stop avoidable 429 errors. Live numbers stay on OpenAI's <a href="https://developers.openai.com/api/docs/guides/rate-limits" target="_blank" rel="nofollow noopener">rate limits guide</a>.</p>
+<p>Companion guides: <a href="/tpm-rate-limit">TPM rate limit</a>, <a href="/openai-scale-tier-priority">OpenAI Scale Tier and priority</a>, <a href="/azure-openai-quota">Azure OpenAI quota</a>, <a href="/azure-openai-rate-limits">Azure OpenAI rate limits</a>, and <a href="/azure-openai-s0-pricing-tier">Azure OpenAI S0 pricing tier</a>.</p>
 <p>See <a href="/pricing">pricing</a>, the <a href="/resellers">reseller program</a>, or <a href="/contact">contact</a> for a quote. Pricing is quoted per model and supply type.</p>
 
 

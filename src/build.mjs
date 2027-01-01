@@ -1,6 +1,6 @@
 import { mkdirSync, writeFileSync, rmSync, copyFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { BRAND, SITE_URL } from "./data.mjs";
+import { BRAND, SITE_URL, LIST_ONLY_MODELS } from "./data.mjs";
 import { page } from "./layout.mjs";
 import { buildLlmsTxt, buildLlmsFullTxt, buildRobotsTxt } from "./llms.mjs";
 import { allModelPageEntries, allListOnlyModelPages } from "./model-pages.mjs";
@@ -132,6 +132,19 @@ writeFileSync(OUT + "404.html", page({ title: `Not found — ${BRAND}`, descript
 const today = new Date().toISOString().slice(0, 10);
 writeFileSync(OUT + "sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${out.map(([, path]) => `  <url><loc>${SITE_URL}${path === "/" ? "/" : path}</loc><lastmod>${today}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 writeFileSync(OUT + "robots.txt", buildRobotsTxt());
+const searchIndex = [
+  ...listOverseasModels().map((e) => ({ title: e.model.id, path: e.path, extra: e.vendor.name })),
+  ...LIST_ONLY_MODELS.map((m) => ({ title: m.displayName || m.id, path: `/models/${m.slug}`, extra: m.id })),
+  { title: "Docs", path: "/docs", extra: "getting started" },
+  { title: "Quickstart", path: "/docs/quickstart", extra: "docs" },
+  { title: "OpenAI-compatible setup", path: "/docs/openai-compatible", extra: "docs curl python" },
+  { title: "Cursor setup", path: "/docs/cursor", extra: "docs" },
+  { title: "Claude Code setup", path: "/docs/claude-code", extra: "docs" },
+  { title: "Verify the model", path: "/docs/verify-model", extra: "docs" },
+  { title: "Models catalog", path: "/models", extra: "catalog" },
+  { title: "Pricing", path: "/pricing", extra: "rates" },
+];
+writeFileSync(OUT + "search-index.json", JSON.stringify(searchIndex));
 writeFileSync(OUT + "llms.txt", buildLlmsTxt());
 writeFileSync(OUT + "llms-full.txt", buildLlmsFullTxt());
 copyFileSync(new URL("./favicon.svg", import.meta.url), OUT + "favicon.svg");

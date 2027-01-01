@@ -1,5 +1,6 @@
 import { BRAND } from "./data.mjs";
 import { sectionHead } from "./pages.mjs";
+import { keywordNextSteps } from "./ia.mjs";
 
 const faqBlock = (items) => items.map(([q, a]) => `
   <details class="group rounded-xl border border-white/10 bg-white/[0.02] px-5 py-4 open:bg-white/[0.04]">
@@ -25,7 +26,7 @@ const ctaRow = () => `
     <a href="/contact" class="btn-ghost">Contact / quote</a>
   </div>`;
 
-function render({ eyebrow, h1, lead, sections, faqs, related }) {
+function render({ path, eyebrow, h1, lead, sections, faqs, related }) {
   const body = sections.map((s) => `
 <section class="mx-auto max-w-3xl px-5 pt-14">
   <h2 class="text-2xl md:text-3xl font-semibold text-white">${s.h}</h2>
@@ -39,6 +40,7 @@ ${body}
 <section class="mx-auto max-w-3xl px-5 pt-14">
   ${sectionHead("How TokenDesk helps", "Prepaid access for business buyers")}
   ${facts()}
+  <div class="prose-td mt-5">${keywordNextSteps(path)}</div>
   ${ctaRow()}
 </section>
 <section class="mx-auto max-w-3xl px-5 pt-16">
@@ -55,7 +57,7 @@ ${body}
 const pages = [];
 
 function add(meta, spec) {
-  const built = render(spec);
+  const built = render({ ...spec, path: meta.path });
   pages.push({ ...meta, html: built.html, faqs: built.faqs, file: meta.path.slice(1) + ".html" });
 }
 

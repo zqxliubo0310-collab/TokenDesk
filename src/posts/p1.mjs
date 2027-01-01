@@ -75,5 +75,6 @@ export default {
 <h2>Which should you choose?</h2>
 <p>Many teams mix them. A common pattern is an official key or official relay for user-facing traffic, and pool capacity for offline jobs where a retry costs nothing. Price the workload, not the token: if a 20% cheaper channel causes 2% failed requests in a checkout flow, it is not cheaper.</p>
 <p>On our <a href="/pricing">pricing page</a> every channel is labelled with its supply type and its percentage of the official list price, so you can make that trade-off explicitly. If you are unsure, <a href="/contact">ask for a quote</a> and tell us what the workload is — we will recommend a channel and put the contracted capacity in writing.</p>
+<p>Related guides: <a href="/openai-compatible-api-relay">OpenAI-compatible API relay</a>, <a href="/cheap-openai-api">cheap OpenAI API</a>, and <a href="/compare/openrouter">OpenRouter alternative for B2B</a>.</p>
 `,
 };
