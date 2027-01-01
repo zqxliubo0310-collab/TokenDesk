@@ -14,6 +14,7 @@ import { playgroundPage } from "./playground-page.mjs";
 import { gptAdaPage } from "./gpt-ada-page.mjs";
 import { allSeoModelPages } from "./seo-model-pages.mjs";
 import { allGeoPages } from "./geo-pages.mjs";
+import { allKeywordPages } from "./keyword-pages.mjs";
 import p1 from "./posts/p1.mjs"; import p2 from "./posts/p2.mjs"; import p3 from "./posts/p3.mjs";
 import p4 from "./posts/p4.mjs"; import p5 from "./posts/p5.mjs"; import p6 from "./posts/p6.mjs";
 import p7 from "./posts/p7.mjs"; import p8 from "./posts/p8.mjs"; import p9 from "./posts/p9.mjs";
@@ -62,6 +63,8 @@ const out = [
   ...allSeoModelPages().map((p) => [p.file, p.path, p.title, p.description, p.html, faqPageLd(p.faqs),
     undefined, p.keywords]),
   ...allGeoPages().map((p) => [p.file, p.path, p.title, p.description, p.html, faqPageLd(p.faqs),
+    undefined, p.keywords]),
+  ...allKeywordPages().map((p) => [p.file, p.path, p.title, p.description, p.html, faqPageLd(p.faqs),
     undefined, p.keywords]),
   ["playground.html", "/playground", `GPT-6.3 Astra Live Test Playground & Paid Packs | ${BRAND}`, "Buy a $20 GPT-6.3 Astra live test pack, request the private multi-supplier price sheet after payment, or upgrade to $200 production onboarding. Live playground calls stay locked to gpt-6.3-astra.", playgroundPage(),
     undefined, undefined, "gpt-6.3 astra playground, gpt-6.3 astra api test, llm api test pack"],

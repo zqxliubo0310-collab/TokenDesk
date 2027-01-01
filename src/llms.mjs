@@ -57,6 +57,29 @@ export function buildLlmsTxt() {
   ]) p(`- [${label}](${SITE_URL}${path})`);
   p("");
 
+  p(`## Guides`);
+  p("");
+  for (const [label, path] of [
+    ["OpenAI-compatible API relay", "/openai-compatible-api-relay"],
+    ["OpenAI-compatible API wholesale supplier", "/openai-compatible-api-wholesale-supplier"],
+    ["Cheap OpenAI API", "/cheap-openai-api"],
+    ["Buy AI API tokens", "/buy-ai-api-tokens"],
+    ["Resell AI API access", "/resell-ai-api"],
+    ["OpenAI API alternative pricing", "/openai-api-alternative-pricing"],
+    ["Azure OpenAI quota", "/azure-openai-quota"],
+    ["Azure OpenAI rate limits", "/azure-openai-rate-limits"],
+    ["Azure OpenAI S0 pricing tier", "/azure-openai-s0-pricing-tier"],
+    ["OpenAI API rate limits", "/openai-api-rate-limits"],
+    ["OpenAI API usage tiers", "/openai-api-usage-tiers"],
+    ["OpenAI Scale Tier and priority", "/openai-scale-tier-priority"],
+    ["TPM rate limit", "/tpm-rate-limit"],
+    ["AI API budget limits", "/ai-api-budget-limits"],
+    ["OpenAI API usage tracking", "/openai-api-usage-tracking"],
+    ["Cursor OpenAI-compatible API", "/cursor-openai-compatible-api"],
+    ["GPT-5.6 Sol API pricing", "/models/gpt-5-6-sol"],
+  ]) p(`- [${label}](${SITE_URL}${path})`);
+  p("");
+
   p(`## Overseas channel rates (% of official list; excl. tax)`);
   p("");
   for (const v of VENDORS) {

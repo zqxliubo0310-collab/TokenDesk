@@ -1,10 +1,17 @@
 export default {
   slug: "openai-api-rate-limits-usage-tiers",
-  title: "OpenAI API rate limits and usage tiers explained (December 2026)",
-  description: "How OpenAI's Build, Launch and Grow tiers work, what RPM and TPM really limit, how Azure OpenAI's Tier 1–6 quotas compare, and practical ways to stop hitting 429 errors.",
+  title: "Planning API capacity after 429 errors and tier changes",
+  description: "A planning method for peak RPM and TPM, backoff, and Azure quota comparisons, with links to the OpenAI rate-limit and usage-tier guides.",
+  faqs: [
+    ["Where are the OpenAI API rate limit guides?", "The keyword guides are /openai-api-rate-limits and /openai-api-usage-tiers. This article is the capacity-planning companion. OpenAI’s own rate limits guide remains the authority for live numbers."],
+    ["Do extra API keys raise OpenAI rate limits?", "No. Keys in the same organization or project share that scope’s limits."],
+    ["Are Azure quota tiers the same as OpenAI usage tiers?", "No. They are separate ladders. See /azure-openai-quota and /azure-openai-rate-limits."],
+    ["How does TokenDesk quote capacity?", "Pricing is quoted per model and supply type. On TokenDesk’s side there is no TPM limit and no region limit. Upstream platform limits can still apply."],
+  ],
   date: "2026-12-05",
   html: `
-<p>Rate limits are the most common reason a working prototype falls over in production. This guide summarises how OpenAI's limits work as of December 2026, using OpenAI's own <a href="https://developers.openai.com/api/docs/guides/rate-limits" target="_blank" rel="nofollow noopener">rate limits guide</a>, and compares them with Azure OpenAI's quota tiers.</p>
+<p>Rate limits are the most common reason a working prototype falls over in production. For the keyword guides, read <a href="/openai-api-rate-limits">OpenAI API rate limits</a> and <a href="/openai-api-usage-tiers">OpenAI API usage tiers</a>. This article is the planning companion: how to estimate peak traffic, compare Azure quota tiers, and stop avoidable 429 errors. Live numbers stay on OpenAI's <a href="https://developers.openai.com/api/docs/guides/rate-limits" target="_blank" rel="nofollow noopener">rate limits guide</a>.</p>
+<p>See <a href="/pricing">pricing</a>, the <a href="/resellers">reseller program</a>, or <a href="/contact">contact</a> for a quote. Pricing is quoted per model and supply type.</p>
 
 
 <div class="not-prose my-8 rounded-2xl border border-emerald-400/30 bg-emerald-400/10 p-5 md:p-6">

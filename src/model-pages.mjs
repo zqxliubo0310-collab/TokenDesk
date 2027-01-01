@@ -30,8 +30,40 @@ export function modelPage(entry) {
   const bestInput = m.in * best.pct;
   const bestPct = pctOf(best.pct);
   const bestShort = shortChannelLabel(best.label);
-  const title = `${m.id} API Pricing: ${fmt(bestInput)}/1M Input (${bestPct} Official Rate via ${bestShort}) | ${BRAND}`;
-  const description = `${m.id} API pricing from ${fmt(bestInput)}/1M input (${bestPct} of official list via ${bestShort}). Official list ${fmt(m.in)} in / ${fmt(m.out)} out per 1M${hasCache ? `; cached input ${fmt(m.cache)}` : ""}. Other ${BRAND} channels: ${channels.map((c) => `${c.label} ${pctOf(c.pct)}`).join(", ")}. Supply labelled. Official list checked ${CHECKED}.`;
+  const sol = m.id === "gpt-5.6-sol";
+  const title = sol
+    ? `GPT-5.6 Sol API Pricing and Docs | ${BRAND}`
+    : `${m.id} API Pricing: ${fmt(bestInput)}/1M Input (${bestPct} Official Rate via ${bestShort}) | ${BRAND}`;
+  const description = sol
+    ? "GPT-5.6 Sol API pricing and docs: official list $5 input / $30 output per 1M tokens. Contact TokenDesk for a B2B quote. Model id gpt-5.6-sol."
+    : `${m.id} API pricing from ${fmt(bestInput)}/1M input (${bestPct} of official list via ${bestShort}). Official list ${fmt(m.in)} in / ${fmt(m.out)} out per 1M${hasCache ? `; cached input ${fmt(m.cache)}` : ""}. Other ${BRAND} channels: ${channels.map((c) => `${c.label} ${pctOf(c.pct)}`).join(", ")}. Supply labelled. Official list checked ${CHECKED}.`;
+  const solFaqs = sol ? [
+    ["What is the official GPT-5.6 Sol API price?", "OpenAI’s model page lists GPT-5.6 Sol standard short-context pricing at $5.00 per 1M input tokens, $0.50 cached input, and $30.00 output. Prompts over 272K input tokens use higher long-context rates. Confirm the live figures on OpenAI’s pricing and model docs."],
+    ["What is the GPT-5.6 Sol model id?", "The API model id is gpt-5.6-sol. OpenAI documents that the gpt-5.6 alias routes to GPT-5.6 Sol."],
+    ["Where are the GPT-5.6 Sol API docs?", "OpenAI publishes the model card at developers.openai.com/api/docs/models/gpt-5.6-sol and the family guide for using GPT-5.6. Context window, max output, and supported endpoints are on the model card."],
+    ["How do I get a TokenDesk quote for GPT-5.6 Sol?", `Contact TokenDesk. Pricing is quoted per model and supply type. See <a class="underline text-emerald-300" href="/pricing">/pricing</a> and <a class="underline text-emerald-300" href="/contact">/contact</a>.`],
+    ["Who can buy?", "B2B customers only. No minimum order. USDT or corporate bank transfer. The key is delivered immediately after payment. Unused prepaid balance is refundable."],
+  ] : null;
+  const solFaqHtml = solFaqs ? solFaqs.map(([q, a]) => `
+    <details class="group rounded-xl border border-white/10 bg-white/[0.02] px-5 py-4 open:bg-white/[0.04]">
+      <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-white">${q}<span class="text-slate-500 transition group-open:rotate-45 text-xl leading-none">+</span></summary>
+      <p class="mt-3 text-sm text-slate-400 leading-relaxed">${a}</p>
+    </details>`).join("") : "";
+  const solExtra = sol ? `
+<section class="mx-auto max-w-3xl px-5 pt-14">
+  <h2 class="text-2xl font-semibold text-white">GPT-5.6 Sol API docs and official pricing</h2>
+  <div class="prose-td mt-5">
+    <p>GPT-5.6 Sol is the flagship model in OpenAI’s GPT-5.6 family. The official model id is <code>gpt-5.6-sol</code>. OpenAI documents that the <code>gpt-5.6</code> alias routes requests to GPT-5.6 Sol. The model card lists text and image input, text output, a 1,050,000 token context window, 128,000 max output tokens, and a February 16, 2026 knowledge cutoff. Reasoning effort supports none, low, medium (default), high, xhigh, and max. Confirm those fields on the live model card before you hard-code them: <a href="https://developers.openai.com/api/docs/models/gpt-5.6-sol" target="_blank" rel="nofollow noopener">GPT-5.6 Sol model docs</a>.</p>
+    <p>Official standard short-context pricing on that model card and on OpenAI’s <a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="nofollow noopener">pricing page</a> is $5.00 per 1M input tokens, $0.50 cached input, $6.25 for a 30-minute cache write, and $30.00 per 1M output tokens. OpenAI states that prompts with more than 272K input tokens are priced at 2× input and 1.5× output for the full request. Batch and Flex rates, Fast mode rates, and long-context rates are listed separately on the pricing page. A 2026 promotional price ended; use the current official page, not an old announcement.</p>
+    <p>The family guide <a href="https://developers.openai.com/api/docs/guides/latest-model/gpt-5.6" target="_blank" rel="nofollow noopener">Using GPT-5.6</a> says to use <code>gpt-5.6-sol</code> for flagship capability, <code>gpt-5.6-terra</code> for a lower price, and <code>gpt-5.6-luna</code> for high-volume work. Rate limits for this model depend on the OpenAI usage tier. The model card lists tier RPM and TPM; your organization’s Limits page is the authority for the account you call. See <a href="/openai-api-usage-tiers">OpenAI API usage tiers</a> and <a href="/openai-api-rate-limits">OpenAI API rate limits</a>.</p>
+    <p>${BRAND} does not replace those official docs. ${BRAND} sells prepaid GPT-5.6 Sol access to B2B customers only, with no minimum order. Pricing is quoted per model and supply type — contact TokenDesk for a quote rather than treating a catalog row as a custom offer. Payment is USDT or corporate bank transfer. The API key is delivered immediately after payment. Billing is prepaid and unused balance is refundable. Official-relay keys can receive about $10 of test credit; official keys have no trial. On ${BRAND}'s side there is no TPM limit and no region limit. Account tiers are T3–T6. Contracts and bill reconciliation are available.</p>
+    <p>After you receive a key, call the model id from the quote, then verify the returned model. Related guides: <a href="/cheap-openai-api">cheap OpenAI API</a>, <a href="/buy-ai-api-tokens">buy AI API tokens</a>, and <a href="/cursor-openai-compatible-api">Cursor OpenAI-compatible API</a>. Channel tables: <a href="/pricing">/pricing</a>. Reseller program: <a href="/resellers">/resellers</a>.</p>
+  </div>
+</section>
+<section class="mx-auto max-w-3xl px-5 pt-14">
+  <h2 class="text-2xl font-semibold text-white">GPT-5.6 Sol FAQ</h2>
+  <div class="mt-6 space-y-3">${solFaqHtml}</div>
+</section>` : "";
 
   const priceCards = channels.map((c) => `
     <div class="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
@@ -77,7 +109,7 @@ export function modelPage(entry) {
 <section class="mx-auto max-w-6xl px-5 pt-14">
   <h2 class="text-xl font-semibold text-white">${BRAND} channels</h2>
   <div class="mt-6 grid gap-5 md:grid-cols-2">${priceCards}</div>
-  <p class="mt-6 text-sm text-slate-400">GPT, Claude and Gemini rates exclude tax. Payment: USDT or corporate bank transfer. No TPM limit and no region limit on TokenDesk's side; account tiers T3–T6; contracts and bill reconciliation available.</p>
+  <p class="mt-6 text-sm text-slate-400">${sol ? "Pricing is quoted per model and supply type. Contact TokenDesk for a quote. Payment: USDT or corporate bank transfer." : "GPT, Claude and Gemini rates exclude tax. Payment: USDT or corporate bank transfer. No TPM limit and no region limit on TokenDesk's side; account tiers T3–T6; contracts and bill reconciliation available."}</p>
 </section>
 
 <section class="mx-auto max-w-3xl px-5 pt-14">
@@ -104,6 +136,7 @@ r = client.chat.completions.create(
 print(r.choices[0].message.content)</pre>
   <p class="mt-4 text-sm text-slate-500">More: <a class="underline text-emerald-300" href="/docs/openai-compatible">OpenAI-compatible setup</a> · <a class="underline text-emerald-300" href="/docs/quickstart">Quickstart</a> · <a class="underline text-emerald-300" href="/verify">Verify the model</a>.</p>
 </section>
+${solExtra}
 ${ctaBlock()}`;
 
   return {
@@ -112,7 +145,8 @@ ${ctaBlock()}`;
     title,
     description,
     body,
-    jsonld: productLd(entry),
+    jsonld: solFaqs ? [productLd(entry), faqPageLd(solFaqs)] : productLd(entry),
+    faqs: solFaqs,
   };
 }
 
