@@ -20,6 +20,7 @@ import { compareHub, allComparePairPages } from "./compare-pages.mjs";
 import { appsIndex, appsCursor, appsClaudeCode } from "./apps-pages.mjs";
 import { catalogModels } from "./price-catalog.mjs";
 import { fmt } from "./data.mjs";
+import { CORE_PATHS, LOCALES, PAGE_META, hreflangMap, localizedPath, rewriteLocaleLinks, translateHtml } from "./i18n.mjs";
 import p1 from "./posts/p1.mjs"; import p2 from "./posts/p2.mjs"; import p3 from "./posts/p3.mjs";
 import p4 from "./posts/p4.mjs"; import p5 from "./posts/p5.mjs"; import p6 from "./posts/p6.mjs";
 import p7 from "./posts/p7.mjs"; import p8 from "./posts/p8.mjs"; import p9 from "./posts/p9.mjs";
@@ -117,7 +118,6 @@ const out = [
   ["use-cases/ai-coding-tools.html", "/use-cases/ai-coding-tools", `AI coding tools on prepaid channels — ${BRAND}`, "Run Claude Code, Cursor and Codex on prepaid GPT/Claude channels with labelled supply types.", S.useAiCodingTools()],
   ["use-cases/agent-workloads.html", "/use-cases/agent-workloads", `Agent workloads on prepaid capacity — ${BRAND}`, "Multi-model agents and automation on prepaid GPT, Claude and Gemini capacity.", S.useAgentWorkloads()],
   ["use-cases/overseas-teams.html", "/use-cases/overseas-teams", `Overseas / multi-region teams — ${BRAND}`, "USDT or corporate bank transfer for GPT/Claude API capacity across regions. Honest region note.", S.useOverseasTeams()],
-  ["zh.html", "/zh", `TokenDesk 中文落地页 — 预付费 GPT / Claude / Gemini API`, "面向企业的预付费 AI API 渠道：官转/官key标明供应类型，支持 USDT 与对公转账。无最低起订量，仅服务企业客户。", S.zhLanding()],
   ["about.html", "/about", `About ${BRAND}`, "Who TokenDesk is: independent prepaid API supplier for GPT, Claude, Gemini and Chinese models.", S.aboutPage()],
 ];
 for (const p of posts) {
@@ -132,19 +132,62 @@ const modelPages = [...allModelPageEntries(), ...allListOnlyModelPages()];
 for (const mp of modelPages) {
   out.push([mp.file, mp.path, mp.title, mp.description, mp.body, mp.jsonld]);
 }
-const homeZhAlts = { en: "/", "zh-Hans": "/zh", "x-default": "/" };
 for (const [file, path, title, description, body, jsonld, type, keywords] of out) {
-  const altUrls = (path === "/" || path === "/zh") ? homeZhAlts : null;
+  const altUrls = CORE_PATHS.includes(path) ? hreflangMap(path) : null;
   writeFileSync(OUT + file, page({
     title, description, keywords, path, body, jsonld, type,
-    lang: path === "/zh" ? "zh-CN" : "en",
+    lang: "en",
+    locale: "en",
     altUrls,
   }));
+}
+for (const locale of LOCALES.filter((l) => l.id !== "en")) {
+  mkdirSync(OUT + locale.id, { recursive: true });
+  for (const path of CORE_PATHS) {
+    const row = out.find((item) => item[1] === path);
+    if (!row) continue;
+    const [, , title, description, body, jsonld, type, keywords] = row;
+    const meta = PAGE_META[path]?.[locale.id];
+    const locTitle = meta ? meta[0] : `${title} | ${locale.native}`;
+    const locDesc = meta ? meta[1] : `${description} (${locale.native})`;
+    let html = page({
+      title: locTitle,
+      description: locDesc,
+      keywords,
+      path,
+      body,
+      jsonld,
+      type,
+      lang: locale.htmlLang,
+      locale: locale.id,
+      altUrls: hreflangMap(path),
+    });
+    html = translateHtml(html, locale.id);
+    html = rewriteLocaleLinks(html, locale.id);
+    const file = path === "/" ? `${locale.id}/index.html` : `${locale.id}${path}.html`;
+    mkdirSync(OUT + file.split("/").slice(0, -1).join("/"), { recursive: true });
+    writeFileSync(OUT + file, html);
+  }
 }
 writeFileSync(OUT + "404.html", page({ title: `Not found — ${BRAND}`, description: "Page not found.", path: "/404", body: P.notFound() }).replace('<link rel="canonical"', '<meta name="robots" content="noindex"><link rel="canonical"'));
 
 const today = new Date().toISOString().slice(0, 10);
-writeFileSync(OUT + "sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${out.map(([, path]) => `  <url><loc>${SITE_URL}${path === "/" ? "/" : path}</loc><lastmod>${today}</lastmod></url>`).join("\n")}\n</urlset>\n`);
+mkdirSync(OUT + "sitemaps", { recursive: true });
+const sitemapIndex = LOCALES.map((l) => `  <sitemap><loc>${SITE_URL}/sitemaps/${l.id}.xml</loc></sitemap>`).join("\n");
+writeFileSync(OUT + "sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapIndex}\n</sitemapindex>\n`);
+for (const locale of LOCALES) {
+  const urls = locale.id === "en"
+    ? out.filter(([, path]) => path !== "/zh").map(([, path]) => path)
+    : CORE_PATHS;
+  const body = urls.map((path) => {
+    const loc = localizedPath(path, locale.id);
+    const alts = CORE_PATHS.includes(path)
+      ? LOCALES.map((l) => `    <xhtml:link rel="alternate" hreflang="${l.hreflang}" href="${SITE_URL}${localizedPath(path, l.id) === "/" ? "/" : localizedPath(path, l.id)}"/>`).join("\n") + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}${path === "/" ? "/" : path}"/>`
+      : "";
+    return `  <url>\n    <loc>${SITE_URL}${loc === "/" ? "/" : loc}</loc>\n    <lastmod>${today}</lastmod>\n${alts}\n  </url>`;
+  }).join("\n");
+  writeFileSync(OUT + `sitemaps/${locale.id}.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${body}\n</urlset>\n`);
+}
 writeFileSync(OUT + "robots.txt", buildRobotsTxt());
 const searchIndex = [
   ...listOverseasModels().map((e) => ({ title: e.model.id, path: e.path, extra: e.vendor.name })),
@@ -205,6 +248,7 @@ function vercelConfig() {
     { source: "/gpt-ada-api-pricing", destination: "/gpt-ada", statusCode: 308 },
     { source: "/api-pricing", destination: "/pricing", statusCode: 308 },
     { source: "/cursor-openai-compatible-api", destination: "/apps/cursor", statusCode: 301 },
+    { source: "/zh", destination: "/zh-CN", statusCode: 301 },
     ...listOverseasModels().map(({ slug, path }) => ({
       source: `/${slug}-api-pricing`,
       destination: path,

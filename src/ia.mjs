@@ -159,7 +159,7 @@ export function footerColumns() {
         ["/terms", "Terms of Service"],
         ["/privacy", "Privacy Policy"],
         ["/refund", "Refund & Balance Policy"],
-        ["/zh", "中文"],
+        ["/zh-CN", "简体中文"],
       ],
     },
   ];

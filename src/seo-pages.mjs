@@ -849,7 +849,7 @@ export function useOverseasTeams() {
       <li><a href="/pay-with-bank-transfer">Corporate bank transfer</a></li>
       <li><a href="/pay-with-usdt">USDT</a></li>
       <li><a href="/procurement">Procurement checklist</a></li>
-      <li><a href="/zh">中文落地页</a> for Chinese-speaking buyers</li>
+      <li><a href="/zh-CN">简体中文</a> for Chinese-speaking buyers</li>
     </ul>
   `)}
 </section>
